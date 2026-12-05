@@ -60,3 +60,44 @@ def test_camera_opens_only_when_the_person_chooses_it():
     assert "camera_input" in element_types(at.main)
     at.radio[0].set_value("Upload or take a photo with my phone").run()
     assert "camera_input" not in element_types(at.main)
+
+
+def test_back_to_home_appears_only_on_subpages():
+    at = AppTest.from_file(ROUTER, default_timeout=60).run()
+    assert not at.exception
+    home_links = [pl.proto.label for pl in at.get("page_link")]
+    assert not any("Back to Home" in lbl for lbl in home_links)
+
+    at = at.switch_page("views/borewell.py").run()
+    assert not at.exception
+    sub_links = [pl.proto.label for pl in at.get("page_link")]
+    assert any("Back to Home" in lbl for lbl in sub_links)
+    assert any("Home" in lbl for lbl in sub_links)
+
+    at.button(key="top_bar_kn").click().run()
+    assert not at.exception
+    kn_links = [pl.proto.label for pl in at.get("page_link")]
+    assert any("ಮುಖಪುಟ" in lbl for lbl in kn_links)
+
+
+def test_day_and_night_dark_mode_toggle():
+    at = AppTest.from_file(ROUTER, default_timeout=60).run()
+    assert not at.exception
+    assert at.session_state["theme_mode"] if "theme_mode" in at.session_state else "light" == "light"
+
+    # Toggle Night / Dark mode from top header
+    at.button(key="theme_toggle_top").click().run()
+    assert not at.exception
+    assert at.session_state["theme_mode"] == "dark"
+    md_text = " ".join(m.value for m in at.markdown)
+    assert "#0B120E" in md_text
+
+    # Switch to a subpage while in Night mode
+    at = at.switch_page("views/borewell.py").run()
+    assert not at.exception
+    assert at.session_state["theme_mode"] == "dark"
+
+    # Toggle back to Day / Light mode
+    at.button(key="theme_toggle_top").click().run()
+    assert not at.exception
+    assert at.session_state["theme_mode"] == "light"

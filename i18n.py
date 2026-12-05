@@ -4,6 +4,8 @@ from pathlib import Path
 
 import streamlit as st
 
+import ui
+
 HERE = Path(__file__).resolve().parent
 LANGS = {"en": "English", "kn": "ಕನ್ನಡ"}
 REVIEW_NOTICE = ("This Kannada translation was made with machine help and has not been checked by an expert. "
@@ -138,6 +140,37 @@ def language_picker(translated=True):
             st.caption(t(REVIEW_NOTICE))
             if not translated:
                 st.info(t(UNTRANSLATED))
+
+        # Day / Night Mode Selector in Sidebar
+        is_kn_side = (st.session_state["lang"] == "kn")
+        cur_theme = ui.current_theme()
+        theme_opts = {
+            "light": "☀️ ಹಗಲು" if is_kn_side else "☀️ Day",
+            "dark": "🌙 ರಾತ್ರಿ" if is_kn_side else "🌙 Night",
+        }
+        st.markdown(
+            "<div style='font-size:0.86rem; font-weight:700; margin-top:6px; margin-bottom:4px; display:flex; align-items:center; gap:6px;'>"
+            f"<span>{'🌗 ನೋಟ / Theme' if is_kn_side else '🌗 Display Mode'}</span>"
+            "</div>",
+            unsafe_allow_html=True,
+        )
+
+        def _on_theme_change():
+            val = st.session_state.get("theme_radio")
+            ui.set_theme("dark" if val == "dark" else "light")
+
+        t_kw = {
+            "label": "Display Mode",
+            "options": ["light", "dark"],
+            "format_func": lambda k: theme_opts[k],
+            "horizontal": True,
+            "key": "theme_radio",
+            "on_change": _on_theme_change,
+            "label_visibility": "collapsed",
+        }
+        if "theme_radio" not in st.session_state:
+            t_kw["index"] = 1 if cur_theme == "dark" else 0
+        st.radio(**t_kw)
         st.markdown("---")
     return st.session_state["lang"]
 
@@ -153,14 +186,14 @@ def top_language_bar():
             brand_sub = "ಬುದ್ಧಿವಂತ ಕೃಷಿಯ ಧ್ವನಿ" if is_kn else "AI Powered Farming Guidance"
             brand_title = "🌾 ಕೃಷಿನುಡಿ" if is_kn else "🌾 KrushiNudi"
             st.markdown(
-                f"<div style='display:flex; align-items:center; gap:8px; height:32px; padding-left:2px;'>"
-                f"<span style='font-size:1.1rem; font-weight:800; color:#1B5E20; letter-spacing:-0.3px;'>{brand_title}</span>"
-                f"<span style='font-size:0.72rem; font-weight:600; color:#2E7D32; background:#E8F5E9; border:1px solid #C8E6C9; padding:2px 8px; border-radius:12px;'>{brand_sub}</span>"
+                f"<div style='display:flex; align-items:center; flex-wrap:wrap; gap:8px; min-height:36px; padding:2px 4px;'>"
+                f"<span style='font-size:1.15rem; font-weight:800; color:#1B5E20; letter-spacing:-0.3px;'>{brand_title}</span>"
+                f"<span style='font-size:0.74rem; font-weight:700; color:#1B5E20; background:#E8F5E9; border:1px solid #C8E6C9; padding:3px 10px; border-radius:999px;'>{brand_sub}</span>"
                 f"</div>",
                 unsafe_allow_html=True
             )
         with col_l2:
-            b1, b2 = st.columns(2, gap="small")
+            b1, b2, b3 = st.columns([1.0, 1.0, 0.95], gap="small")
             with b1:
                 st.button(
                     "🇬🇧 English",
@@ -182,6 +215,22 @@ def top_language_bar():
                     use_container_width=True,
                     disabled=is_kn,
                     help="ಅಪ್ಲಿಕೇಶನ್ ಭಾಷೆಯನ್ನು ಕನ್ನಡಕ್ಕೆ ಬದಲಾಯಿಸಿ"
+                )
+            with b3:
+                is_dark = (ui.current_theme() == "dark")
+                if is_dark:
+                    t_lbl = "☀️ ಹಗಲು" if is_kn else "☀️ Day"
+                    t_help = "Switch to Day / Light Mode"
+                else:
+                    t_lbl = "🌙 ರಾತ್ರಿ" if is_kn else "🌙 Night"
+                    t_help = "Switch to Night / Dark Mode"
+                st.button(
+                    t_lbl,
+                    key="theme_toggle_top",
+                    type="secondary",
+                    on_click=ui.toggle_theme,
+                    use_container_width=True,
+                    help=t_help,
                 )
         st.markdown("<div style='border-bottom: 1px solid #E8F5E9; margin-bottom: 12px; margin-top: 2px;'></div>", unsafe_allow_html=True)
 

@@ -66,8 +66,8 @@ hero_desc = (
 st.markdown(
     f"""
     <div class="kn-hero-unified">
-        <div style="display:flex; align-items:center; gap:14px; margin-bottom:6px;">
-            <div style="background:rgba(255,255,255,0.15); padding:10px; border-radius:14px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,0.25);">
+        <div style="display:flex; align-items:center; gap:14px; margin-bottom:6px; position:relative; z-index:1;">
+            <div class="kn-hero-leaf" style="background:rgba(255,255,255,0.18); padding:11px; border-radius:16px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,0.28); box-shadow: 0 4px 16px rgba(0,0,0,0.16);">
                 <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#C8E6C9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
                     <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
@@ -123,17 +123,25 @@ with st.container(border=True):
     col_w1, col_w2 = st.columns([2.8, 1.2])
     with col_w1:
         st.markdown(
-            "⛅ **" + ("ಇಂದಿನ ಹವಾಮಾನ & ಸಿಂಪರಣಾ ಮುನ್ನೆಚ್ಚರಿಕೆ {Weather Alerts & Farmer Precautions}:" if is_kn else "Today's Hyperlocal Weather & Spray Alert:") + "**"
+            "<div style='height:4px; border-radius:4px; background:linear-gradient(90deg,#0288D1,#26C6DA,#2E7D32); margin-bottom:10px;'></div>"
+            "⛅ **" + ("ಇಂದಿನ ಹವಾಮಾನ & ಸಿಂಪರಣಾ ಮುನ್ನೆಚ್ಚರಿಕೆ {Weather Alerts & Farmer Precautions}:" if is_kn else "Today's Hyperlocal Weather & Spray Alert:") + "**",
+            unsafe_allow_html=True,
         )
         st.markdown(
             "### 28°C · ಭಾಗಶಃ ಮೋಡ {Partly Cloudy} | 💧 68% | 💨 14 km/h"
+            if is_kn
+            else "### 28°C · Partly Cloudy | 💧 68% Humidity | 💨 14 km/h Wind"
         )
         st.markdown(
             "🌱 **ಸಿಂಪರಣೆಗೆ ಉತ್ತಮ ದಿನ {Good Spray Day}:** ಮುಂದಿನ 6 ಗಂಟೆಗಳಲ್ಲಿ ಭಾರಿ ಮಳೆಯಿಲ್ಲ. ಬೆಳಿಗ್ಗೆ 11ರ ಮೊದಲು ಅಥವಾ ಸಂಜೆ 4ರ ನಂತರ ಸಿಂಪಡಿಸಿ."
             if is_kn else
             "🌱 **Good Day for Spraying:** No heavy rain in next 6 hours. Spray before 11 AM or after 4 PM."
         )
-        st.caption("✅ ನೀರು ಹರಿಸುವುದು: ಬೆಳಿಗ್ಗೆ ಅಥವಾ ಸಂಜೆ | ✅ ಒಣ ದಾಸ್ತಾನು: ಕೊಯ್ಲು ಮಾಡಿದ ಉತ್ಪನ್ನಗಳನ್ನು ಸುರಕ್ಷಿತವಾಗಿಡಿ")
+        st.caption(
+            "✅ ನೀರು ಹರಿಸುವುದು: ಬೆಳಿಗ್ಗೆ ಅಥವಾ ಸಂಜೆ | ✅ ಒಣ ದಾಸ್ತಾನು: ಕೊಯ್ಲು ಮಾಡಿದ ಉತ್ಪನ್ನಗಳನ್ನು ಸುರಕ್ಷಿತವಾಗಿಡಿ"
+            if is_kn
+            else "✅ Irrigation: Early morning or evening | ✅ Storage: Keep harvested produce dry"
+        )
     with col_w2:
         st.markdown("<br>", unsafe_allow_html=True)
         ui.page_link("views/weather.py", t("7-Day Forecast") if not is_kn else "7 ದಿನಗಳ ಮುನ್ಸೂಚನೆ", "⛈️")
@@ -155,7 +163,8 @@ c_r1_1, c_r1_2 = st.columns(2)
 with c_r1_1:
     with st.container(border=True):
         st.markdown(
-            "<span style='background:#2E7D32; color:#fff; font-size:0.75rem; font-weight:bold; padding:2px 8px; border-radius:10px; float:right;'>1</span>"
+            "<div style='height:4px; border-radius:4px; background:linear-gradient(90deg,#0F766E,#2E7D32); margin-bottom:10px;'></div>"
+            "<span style='background:linear-gradient(135deg,#0F766E,#2E7D32); color:#fff; font-size:0.75rem; font-weight:bold; padding:3px 9px; border-radius:999px; float:right;'>1</span>"
             "**🩺 " + t("Crop Doctor") + " 🔍**",
             unsafe_allow_html=True
         )
@@ -169,7 +178,8 @@ with c_r1_1:
 with c_r1_2:
     with st.container(border=True):
         st.markdown(
-            "<span style='background:#1565C0; color:#fff; font-size:0.75rem; font-weight:bold; padding:2px 8px; border-radius:10px; float:right;'>2</span>"
+            "<div style='height:4px; border-radius:4px; background:linear-gradient(90deg,#1D4ED8,#0284C7); margin-bottom:10px;'></div>"
+            "<span style='background:linear-gradient(135deg,#1D4ED8,#0284C7); color:#fff; font-size:0.75rem; font-weight:bold; padding:3px 9px; border-radius:999px; float:right;'>2</span>"
             "**⛅ " + t("Weather precautions") + "**",
             unsafe_allow_html=True
         )
@@ -185,7 +195,8 @@ c_r2_1, c_r2_2 = st.columns(2)
 with c_r2_1:
     with st.container(border=True):
         st.markdown(
-            "<span style='background:#E65100; color:#fff; font-size:0.75rem; font-weight:bold; padding:2px 8px; border-radius:10px; float:right;'>3</span>"
+            "<div style='height:4px; border-radius:4px; background:linear-gradient(90deg,#D97706,#EA580C); margin-bottom:10px;'></div>"
+            "<span style='background:linear-gradient(135deg,#D97706,#EA580C); color:#fff; font-size:0.75rem; font-weight:bold; padding:3px 9px; border-radius:999px; float:right;'>3</span>"
             "**🗓️ " + t("Season planner") + "**",
             unsafe_allow_html=True
         )
@@ -199,7 +210,8 @@ with c_r2_1:
 with c_r2_2:
     with st.container(border=True):
         st.markdown(
-            "<span style='background:#2E7D32; color:#fff; font-size:0.75rem; font-weight:bold; padding:2px 8px; border-radius:10px; float:right;'>4</span>"
+            "<div style='height:4px; border-radius:4px; background:linear-gradient(90deg,#15803D,#D97706); margin-bottom:10px;'></div>"
+            "<span style='background:linear-gradient(135deg,#15803D,#D97706); color:#fff; font-size:0.75rem; font-weight:bold; padding:3px 9px; border-radius:999px; float:right;'>4</span>"
             "**📈 " + ("ಮಾರುಕಟ್ಟೆ ದರ & ಮಾರಾಟ ಕೇಂದ್ರಗಳು {Market Rates & Selling}" if is_kn else "Market Rates & Best Price Selling") + "**",
             unsafe_allow_html=True
         )
@@ -215,7 +227,8 @@ c_r3_1, c_r3_2 = st.columns(2)
 with c_r3_1:
     with st.container(border=True):
         st.markdown(
-            "<span style='background:#0288D1; color:#fff; font-size:0.75rem; font-weight:bold; padding:2px 8px; border-radius:10px; float:right;'>5</span>"
+            "<div style='height:4px; border-radius:4px; background:linear-gradient(90deg,#0277BD,#00ACC1); margin-bottom:10px;'></div>"
+            "<span style='background:linear-gradient(135deg,#0277BD,#00ACC1); color:#fff; font-size:0.75rem; font-weight:bold; padding:3px 9px; border-radius:999px; float:right;'>5</span>"
             "**💧 " + t("Borewell advisory") + "**",
             unsafe_allow_html=True
         )
@@ -229,7 +242,8 @@ with c_r3_1:
 with c_r3_2:
     with st.container(border=True):
         st.markdown(
-            "<span style='background:#388E3C; color:#fff; font-size:0.75rem; font-weight:bold; padding:2px 8px; border-radius:10px; float:right;'>6</span>"
+            "<div style='height:4px; border-radius:4px; background:linear-gradient(90deg,#16A34A,#65A30D); margin-bottom:10px;'></div>"
+            "<span style='background:linear-gradient(135deg,#16A34A,#65A30D); color:#fff; font-size:0.75rem; font-weight:bold; padding:3px 9px; border-radius:999px; float:right;'>6</span>"
             "**🌱 " + t("Crop advisor") + "**",
             unsafe_allow_html=True
         )
@@ -245,7 +259,8 @@ c_r4_1, c_r4_2 = st.columns(2)
 with c_r4_1:
     with st.container(border=True):
         st.markdown(
-            "<span style='background:#FBC02D; color:#333; font-size:0.75rem; font-weight:bold; padding:2px 8px; border-radius:10px; float:right;'>7</span>"
+            "<div style='height:4px; border-radius:4px; background:linear-gradient(90deg,#0D9488,#65A30D); margin-bottom:10px;'></div>"
+            "<span style='background:linear-gradient(135deg,#0D9488,#65A30D); color:#fff; font-size:0.75rem; font-weight:bold; padding:3px 9px; border-radius:999px; float:right;'>7</span>"
             "**🌿 " + t("Weed & nutrient advisory") + "**",
             unsafe_allow_html=True
         )
@@ -259,7 +274,8 @@ with c_r4_1:
 with c_r4_2:
     with st.container(border=True):
         st.markdown(
-            "<span style='background:#7B1FA2; color:#fff; font-size:0.75rem; font-weight:bold; padding:2px 8px; border-radius:10px; float:right;'>8</span>"
+            "<div style='height:4px; border-radius:4px; background:linear-gradient(90deg,#5E35B1,#8E24AA); margin-bottom:10px;'></div>"
+            "<span style='background:linear-gradient(135deg,#5E35B1,#8E24AA); color:#fff; font-size:0.75rem; font-weight:bold; padding:3px 9px; border-radius:999px; float:right;'>8</span>"
             "**💊 " + t("Spray & nutrition prescription") + "**",
             unsafe_allow_html=True
         )
@@ -275,7 +291,8 @@ c_r5_1, c_r5_2 = st.columns(2)
 with c_r5_1:
     with st.container(border=True):
         st.markdown(
-            "<span style='background:#00838F; color:#fff; font-size:0.75rem; font-weight:bold; padding:2px 8px; border-radius:10px; float:right;'>9</span>"
+            "<div style='height:4px; border-radius:4px; background:linear-gradient(90deg,#2563EB,#0891B2); margin-bottom:10px;'></div>"
+            "<span style='background:linear-gradient(135deg,#2563EB,#0891B2); color:#fff; font-size:0.75rem; font-weight:bold; padding:3px 9px; border-radius:999px; float:right;'>9</span>"
             "**📋 " + t("Schemes and help") + "**",
             unsafe_allow_html=True
         )
@@ -289,7 +306,8 @@ with c_r5_1:
 with c_r5_2:
     with st.container(border=True):
         st.markdown(
-            "<span style='background:#455A64; color:#fff; font-size:0.75rem; font-weight:bold; padding:2px 8px; border-radius:10px; float:right;'>10</span>"
+            "<div style='height:4px; border-radius:4px; background:linear-gradient(90deg,#0F766E,#475569); margin-bottom:10px;'></div>"
+            "<span style='background:linear-gradient(135deg,#0F766E,#475569); color:#fff; font-size:0.75rem; font-weight:bold; padding:3px 9px; border-radius:999px; float:right;'>10</span>"
             "**📖 " + t("How to use") + "**",
             unsafe_allow_html=True
         )

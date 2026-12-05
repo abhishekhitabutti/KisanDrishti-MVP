@@ -135,3 +135,71 @@ def test_krama_spotlights():
     assert len(spots) >= 8
     spot_comms = {x["commodity_en"] for x in spots}
     assert "Paddy" in spot_comms or "Arecanut" in spot_comms
+
+
+def test_district_apmc_daily_data_and_filters():
+    import krishi_marata_vahini as kmv
+
+    bundle = kmv.fetch_district_apmc_daily_prices(force_refresh=False)
+    assert bundle["total_items"] >= 400
+    assert bundle["markets_count"] >= 50
+    assert bundle["districts_count"] >= 20
+
+    for row in bundle["data"]:
+        assert row["district"] != "Other / State", f"Unmapped market: {row['market']}"
+        assert row["min_price"] <= row["max_price"]
+        assert row["modal_price"] > 0
+
+    # Filter by district
+    belagavi_rows = kmv.search_district_apmc_prices(district="Belagavi", data_list=bundle["data"])
+    assert len(belagavi_rows) >= 1
+    assert all(r["district"] == "Belagavi" for r in belagavi_rows)
+
+    # Filter by district + market
+    mkts = kmv.get_district_apmc_markets("Bagalkote", bundle["data"])
+    assert "BAGALKOT" in mkts
+    bagalkot_rows = kmv.search_district_apmc_prices(
+        district="Bagalkote", market="BAGALKOT", data_list=bundle["data"]
+    )
+    assert len(bagalkot_rows) >= 1
+    assert all(r["market"] == "BAGALKOT" for r in bagalkot_rows)
+
+    # Summary table covers reporting districts
+    summary = kmv.get_district_apmc_summary(bundle["data"])
+    assert len(summary) >= 20
+
+
+def test_district_apmc_market_resolution_and_html_parser():
+    import krishi_marata_vahini as kmv
+
+    assert kmv.resolve_market_district("HUBBALLI") == "Dharwad"
+    assert kmv.resolve_market_district("YARAHALLI") == "Mysuru"
+    assert kmv.resolve_market_district("HAGARI BOMMANA HALLI") == "Vijayanagara"
+
+    sample_html = """
+    <html><body>
+    <table><tr><td>Commoditywise Daily Market Report For 05/12/2026</td></tr></table>
+    1] MARKET: HUBBALLI
+    <table>
+      <tr><td>Maize</td><td>Hybrid</td><td>Average</td><td>500</td><td>Quintal</td><td>2200</td><td>2500</td><td>2350</td></tr>
+    </table>
+    </body></html>
+    """
+    parsed = kmv.parse_krama_daily_market_html(sample_html)
+    assert parsed["total_items"] == 1
+    assert parsed["data"][0]["district"] == "Dharwad"
+    assert parsed["data"][0]["market"] == "HUBBALLI"
+    assert parsed["data"][0]["modal_price"] == 2350
+
+
+def test_market_rates_district_filters_and_kannada():
+    at = AppTest.from_file(str(ROOT / "views" / "market_rates.py"), default_timeout=60)
+    at.session_state["lang"] = "kn"
+    at.run()
+    assert not at.exception
+    # Verify district selector exists and works
+    dist_sb = [s for s in at.selectbox if "dist_apmc_filter_dist" in (s.key or "")]
+    assert len(dist_sb) == 1
+    dist_sb[0].set_value("Dharwad").run()
+    assert not at.exception
+

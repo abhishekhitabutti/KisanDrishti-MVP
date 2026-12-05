@@ -2,4 +2,5 @@ streamlit
 numpy
 pandas
 pillow
+requests
 scikit-learn==1.7.1

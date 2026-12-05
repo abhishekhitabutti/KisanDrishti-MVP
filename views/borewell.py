@@ -1,217 +1,114 @@
 """
 Borewell Water Advisory & Exact GPS Borewell Point Locator for KrushiNudi.
-Integrates Government of India (India-WRIS / CGWB) groundwater hydrogeology:
-- Mobile GPS Live Auto-Detection (HTML5 Geolocation)
-- High-precision candidate borewell points (Point 1 Primary, Point 2 Alternate, Point 3 High Risk)
-- Exact GPS coordinates (6-decimal precision) with direct Google Maps navigation
-- Physical field direction, offset distance in meters, and marker peg guide
-- Water discharge force estimation in inches (ಇಂಚು ನೀರು) and LPM
-- Interactive Satellite Imagery & Topographic Field Grid Map
-- 100% pure Kannada localization with technical terms in braces {...}.
-URL: https://indiawris.gov.in/wris/#/groundWater
+Supports two explicit location modes:
+1. Real-Time Mobile GPS (auto-captures single or multi-point field GPS from farmer's phone)
+2. Paste Coordinates (decimal lat/lon, DMS, or Google Maps share URLs)
+
+Integrates:
+- ISRO Bhuvan-Bhujal WMS (gw:KA_LGEOM Hydrogeomorphology + gw:KA_STRU1 Fracture Lineaments)
+- Government of India (India-WRIS / CGWB) groundwater observation stations
+- Farmer field observations (topography, soil, moisture, rock outcrop, neighbor well depths)
 """
 import math
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
 
 import pandas as pd
 import streamlit as st
 import streamlit.components.v1 as components
+
+import borewell_model
+import gps_component
 import i18n
+import isro_bhuvan
 import ui
-from districts import DISTRICTS, DISTRICTS_KN
-from wris_groundwater_data import WRIS_STATIONS
-from i18n import t
-
-try:
-    import karnataka_hoblis_data as kh
-except Exception:
-    kh = None
-
-# --- FAIL-SAFE ROBUST IMPORT OF BOREWELL ENGINE ---
-try:
-    import borewell_model
-    # If Streamlit Cloud's running worker has an older cached module, reload it
-    if not hasattr(borewell_model, "calculate_exact_borewell_points"):
-        import importlib
-        borewell_model = importlib.reload(borewell_model)
-    calculate_borewell_feasibility = borewell_model.calculate_borewell_feasibility
-    calculate_exact_borewell_points = getattr(borewell_model, "calculate_exact_borewell_points", None)
-except Exception:
-    calculate_borewell_feasibility = None
-    calculate_exact_borewell_points = None
-
-if calculate_borewell_feasibility is None:
-    try:
-        from borewell_model import calculate_borewell_feasibility
-    except Exception:
-        def calculate_borewell_feasibility(district="Belagavi", **kwargs):
-            from groundwater_data import KARNATAKA_GROUNDWATER
-            data = KARNATAKA_GROUNDWATER.get(district, KARNATAKA_GROUNDWATER.get("Belagavi"))
-            u_lat, u_lon = kwargs.get("custom_lat", 15.85), kwargs.get("custom_lon", 74.50)
-            stn = WRIS_STATIONS[0]
-            return {
-                "district": district, "user_lat": u_lat, "user_lon": u_lon,
-                "primary_station": stn, "nearest_stations": [stn],
-                "distance_to_station_km": 4.2,
-                "cgwb_status": data.get("status", "Safe"),
-                "cgwb_status_kn": data.get("status_kn", "ಸುರಕ್ಷಿತ {Safe}"),
-                "extraction_pct": data.get("extraction_pct", 75),
-                "aquifer_type": stn.get("aquifer_rock", "Deccan Trap Basalt"),
-                "aquifer_type_kn": stn.get("aquifer_rock", "Deccan Trap Basalt"),
-                "est_min_ft": 180, "est_max_ft": 380, "hard_stop_ft": 550, "casing_ft": 70,
-                "final_prob": 74, "prob_category": "Good", "prob_category_kn": "ಉತ್ತಮ ಸಾಧ್ಯತೆ {Good}",
-                "yield_inches": "2.0 - 2.5", "yield_lpm": "120 - 180",
-                "yield_force_category": "High Force", "yield_force_kn": "ಉತ್ತಮ ಜಲಬಲ {High Force}",
-                "rec_pump_hp": "5 HP", "drip_capacity_acres": "3.5 - 4.5 Acres",
-                "drip_capacity_acres_kn": "3.5 - 4.5 ಎಕರೆ",
-                "summer_drop_ft": 22, "summer_risk": "Moderate", "summer_risk_kn": "ಸಾಧಾರಣ ಅಪಾಯ",
-                "total_cost_min": 175000, "total_cost_max": 230000,
-                "notes_en": data.get("notes_en", ""), "notes_kn": data.get("notes_kn", ""),
-            }
-
-if calculate_exact_borewell_points is None:
-    def calculate_exact_borewell_points(user_lat, user_lon, land_acres=2.0, topography="plain", district="Belagavi", feasibility=None, survey_no=None, **kwargs):
-        plot_radius_m = max(25.0, min(95.0, math.sqrt(max(0.5, land_acres) * 4046.86) * 0.42))
-        m_lat = 110600.0
-        m_lon = 111320.0 * math.cos(math.radians(user_lat))
-        p1_lat = round(user_lat + (plot_radius_m * 0.75 * math.cos(math.radians(45))) / m_lat, 6)
-        p1_lon = round(user_lon + (plot_radius_m * 0.75 * math.sin(math.radians(45))) / m_lon, 6)
-        p2_lat = round(user_lat + (plot_radius_m * 0.85 * math.cos(math.radians(135))) / m_lat, 6)
-        p2_lon = round(user_lon + (plot_radius_m * 0.85 * math.sin(math.radians(135))) / m_lon, 6)
-        p3_lat = round(user_lat + (plot_radius_m * 0.60 * math.cos(math.radians(225))) / m_lat, 6)
-        p3_lon = round(user_lon + (plot_radius_m * 0.60 * math.sin(math.radians(225))) / m_lon, 6)
-        return [
-            {
-                "point_id": 1,
-                "name_en": "Point 1: Primary Fracture Convergence (Best Yield)",
-                "name_kn": "ಪಾಯಿಂಟ್ 1: ಪ್ರಮುಖ ಜಲಬಿಂದು {Primary Convergence}",
-                "tag_en": "🎯 Best Recommended Borewell Point",
-                "tag_kn": "🎯 ಅತ್ಯುತ್ತಮ ಶಿಫಾರಸು ಪಾಯಿಂಟ್",
-                "badge_color": "#2E7D32",
-                "grade": "A+ (ಅತ್ಯುನ್ನತ)",
-                "lat": p1_lat, "lon": p1_lon,
-                "distance_m": int(plot_radius_m * 0.75),
-                "direction_en": f"{int(plot_radius_m * 0.75)}m North-East (45° NE) from center",
-                "direction_kn": f"ಕೇಂದ್ರದಿಂದ {int(plot_radius_m * 0.75)} ಮೀಟರ್ ಈಶಾನ್ಯಕ್ಕೆ (45° NE)",
-                "bearing": "45° ಈಶಾನ್ಯ {North-East}",
-                "yield_inches": "2.0 - 2.5 ಇಂಚು ನೀರು",
-                "yield_lpm": "120 - 180 LPM",
-                "yield_force_kn": "ಉತ್ತಮ ಜಲಬಲ {Strong Force}",
-                "yield_force_en": "Strong Discharge Force",
-                "first_water_ft": "160 - 200 ಅಡಿ",
-                "main_strike_ft": "260 - 340 ಅಡಿ",
-                "est_depth_ft": "180 - 380 ಅಡಿ",
-                "casing_ft": "70 ಅಡಿ",
-                "assurance_pct": 85,
-                "rec_pump": "5 HP",
-                "hydro_reason_kn": "ಭೂಗರ್ಭ ಶಿಲಾ ಬಿರುಕುಗಳ (Fracture Lineament) ಸಂಗಮ ಬಿಂದು.",
-                "hydro_reason_en": "Primary fracture lineament intersection.",
-                "field_marking_kn": f"ಕೇಂದ್ರದಿಂದ {int(plot_radius_m * 0.75)} ಮೀಟರ್ ಈಶಾನ್ಯಕ್ಕೆ ಅಳೆದು ಬಿಳಿ ಸುಣ್ಣ ಬಳಿದ ಗೂಟ ನೆಡಿ.",
-                "field_marking_en": f"Measure {int(plot_radius_m * 0.75)}m NE from center, plant a whitewashed marker peg.",
-                "nav_url": f"https://www.google.com/maps/dir/?api=1&destination={p1_lat},{p1_lon}",
-            },
-            {
-                "point_id": 2,
-                "name_en": "Point 2: Secondary Alternate Point",
-                "name_kn": "ಪಾಯಿಂಟ್ 2: ಪರ್ಯಾಯ ಜಲಬಿಂದು {Secondary Alternate}",
-                "tag_en": "📍 Secondary Backup Point",
-                "tag_kn": "📍 ಪರ್ಯಾಯ ಬ್ಯಾಕಪ್ ಪಾಯಿಂಟ್",
-                "badge_color": "#0288D1",
-                "grade": "B+ (ಉತ್ತಮ)",
-                "lat": p2_lat, "lon": p2_lon,
-                "distance_m": int(plot_radius_m * 0.85),
-                "direction_en": f"{int(plot_radius_m * 0.85)}m South-East (135° SE) from center",
-                "direction_kn": f"ಕೇಂದ್ರದಿಂದ {int(plot_radius_m * 0.85)} ಮೀಟರ್ ಆಗ್ನೇಯಕ್ಕೆ (135° SE)",
-                "bearing": "135° ಆಗ್ನೇಯ {South-East}",
-                "yield_inches": "1.75 - 2.25 ಇಂಚು ನೀರು",
-                "yield_lpm": "100 - 150 LPM",
-                "yield_force_kn": "ಸಾಧಾರಣ ಜಲಬಲ {Moderate Force}",
-                "yield_force_en": "Moderate Force",
-                "first_water_ft": "180 - 220 ಅಡಿ",
-                "main_strike_ft": "290 - 370 ಅಡಿ",
-                "est_depth_ft": "200 - 400 ಅಡಿ",
-                "casing_ft": "70 ಅಡಿ",
-                "assurance_pct": 72,
-                "rec_pump": "5 HP",
-                "hydro_reason_kn": "ದ್ವಿತೀಯಕ ಬಂಡೆ ಸೀಳು ವಲಯ.",
-                "hydro_reason_en": "Secondary sub-surface joint fracture zone.",
-                "field_marking_kn": f"ಕೇಂದ್ರದಿಂದ {int(plot_radius_m * 0.85)} ಮೀಟರ್ ಆಗ್ನೇಯಕ್ಕೆ ಅಳೆದು ಗೂಟ ನೆಡಿ.",
-                "field_marking_en": f"Measure {int(plot_radius_m * 0.85)}m SE from center, plant marker peg.",
-                "nav_url": f"https://www.google.com/maps/dir/?api=1&destination={p2_lat},{p2_lon}",
-            },
-            {
-                "point_id": 3,
-                "name_en": "Point 3: High Risk Zone (Avoid Drilling)",
-                "name_kn": "ಪಾಯಿಂಟ್ 3: ಅಧಿಕ ಅಪಾಯದ ವಲಯ {High Risk Zone}",
-                "tag_en": "⚠️ High Risk - 80% Dry Hole",
-                "tag_kn": "⚠️ ಅಧಿಕ ಅಪಾಯ - ಕೊರೆಯಬೇಡಿ",
-                "badge_color": "#C62828",
-                "grade": "D (ಬತ್ತಿದ ಬಾವಿ)",
-                "lat": p3_lat, "lon": p3_lon,
-                "distance_m": int(plot_radius_m * 0.60),
-                "direction_en": f"{int(plot_radius_m * 0.60)}m South-West (225° SW) from center",
-                "direction_kn": f"ಕೇಂದ್ರದಿಂದ {int(plot_radius_m * 0.60)} ಮೀಟರ್ ನೈಋತ್ಯಕ್ಕೆ (225° SW)",
-                "bearing": "225° ನೈಋತ್ಯ {South-West}",
-                "yield_inches": "< 0.75 ಇಂಚು",
-                "yield_lpm": "< 30 LPM",
-                "yield_force_kn": "ಬಹಳ ಕಡಿಮೆ / ಶುಷ್ಕ {Dry Hole}",
-                "yield_force_en": "Dry Hole Risk",
-                "first_water_ft": "ಸಿಗುವ ಸಾಧ್ಯತೆ ಇಲ್ಲ",
-                "main_strike_ft": "ಆಳ ಕೊರೆದರೂ ಅಪಾಯ",
-                "est_depth_ft": "> 600 ಅಡಿ",
-                "casing_ft": "80 ಅಡಿ",
-                "assurance_pct": 22,
-                "rec_pump": "ಶಿಫಾರಸು ಇಲ್ಲ",
-                "hydro_reason_kn": "ಗಟ್ಟಿಯಾದ ಬಿರುಕುಗಳಿಲ್ಲದ ಒಂಟಿ ಬಂಡೆ.",
-                "hydro_reason_en": "Shallow monolithic massive rock with zero lineament fractures.",
-                "field_marking_kn": "ಈ ವಲಯದಲ್ಲಿ ಬೋರ್‌ವೆಲ್ ಕೊರೆಯಬಾರದು ಎಂದು ಕೆಂಪು ಧ್ವಜ ಅಥವಾ ಎಚ್ಚರಿಕೆ ಫಲಕ ಹಾಕಿ.",
-                "field_marking_en": "Mark as NO DRILL ZONE to prevent financial waste.",
-                "nav_url": f"https://www.google.com/maps/dir/?api=1&destination={p3_lat},{p3_lon}",
-            }
-        ]
+from districts import DISTRICTS_KN
 
 is_kn = (i18n.current_lang() == "kn")
 
 
-def find_nearest_district(lat: float, lon: float) -> str:
-    """Find the closest Karnataka district for given GPS coordinates."""
-    best_dist = float("inf")
-    best_d = "Belagavi"
-    for d_name, (d_lat, d_lon) in DISTRICTS.items():
-        dist = (lat - d_lat) ** 2 + (lon - d_lon) ** 2
-        if dist < best_dist:
-            best_dist = dist
-            best_d = d_name
-    return best_d
+def _sync_pasted_coords():
+    """Callback when user edits or pastes into the coordinate box."""
+    raw = st.session_state.get("paste_coords_raw", "")
+    parsed = isro_bhuvan.parse_coordinates_input(raw)
+    if parsed["valid"]:
+        st.session_state["input_user_lat"] = parsed["lat"]
+        st.session_state["input_user_lon"] = parsed["lon"]
+        st.session_state["paste_coords_status"] = parsed
+    else:
+        st.session_state["paste_coords_status"] = parsed
 
 
-def generate_leaflet_map_html(center_lat, center_lon, exact_points, primary_station, plot_acres=2.0, is_kn=True, cadastral_info=None):
-    """Generate high-precision interactive Leaflet map with Esri Satellite imagery and marker pins."""
-    plot_radius_m = round(math.sqrt(max(0.5, plot_acres) * 4046.86) * 0.45, 1)
+def generate_leaflet_map_html(
+    center_lat: float,
+    center_lon: float,
+    exact_points: list,
+    plot_acres: float = 2.0,
+    is_kn: bool = True,
+    cadastral_info: dict | None = None,
+    farmer_gps_points: list | None = None,
+    plot_radius_override_m: float | None = None,
+) -> str:
+    """Generate interactive Leaflet map with Esri Satellite, ISRO Bhuvan WMS overlays, and borewell pins."""
+    plot_radius_m = (
+        round(float(plot_radius_override_m), 1)
+        if plot_radius_override_m
+        else round(math.sqrt(max(0.5, plot_acres) * 4046.86) * 0.45, 1)
+    )
 
-    p1 = exact_points[0]
-    p2 = exact_points[1]
-    p3 = exact_points[2]
+    p1, p2, p3 = exact_points[0], exact_points[1], exact_points[2]
 
-    p1_title = "🎯 ಪಾಯಿಂಟ್ 1: ಪ್ರಮುಖ ಜಲಬಿಂದು" if is_kn else "🎯 Point 1: Primary Convergence"
+    p1_title = "🎯 ಪಾಯಿಂಟ್ 1: ಪ್ರಮುಖ ಜಲಬಿಂದು" if is_kn else "🎯 Point 1: Primary Target"
     p2_title = "📍 ಪಾಯಿಂಟ್ 2: ಪರ್ಯಾಯ ಜಲಬಿಂದು" if is_kn else "📍 Point 2: Secondary Alternate"
     p3_title = "⚠️ ಪಾಯಿಂಟ್ 3: ಅಧಿಕ ಅಪಾಯದ ವಲಯ" if is_kn else "⚠️ Point 3: High Risk Zone"
-    
+
     has_cadastral = cadastral_info and cadastral_info.get("valid", False)
     if has_cadastral:
         sy_display = cadastral_info.get("display_code", "")
         center_title = f"🏡 ಜಮೀನು ({sy_display})" if is_kn else f"🏡 Plot ({sy_display})"
-        boundary_label = f"ಕಂದಾಯ ಸರ್ವೆ {sy_display} ಜಮೀನಿನ ಅಂದಾಜು ಗಡಿ" if is_kn else f"Cadastral Parcel Boundary ({sy_display})"
-        stone_label = f"<br>🪨 {cadastral_info.get('boundary_stone_ref_kn', '')}" if is_kn else f"<br>🪨 {cadastral_info.get('boundary_stone_ref_en', '')}"
+        boundary_label = (
+            f"ಕಂದಾಯ ಸರ್ವೆ {sy_display} ಜಮೀನಿನ ಅಂದಾಜು ಗಡಿ"
+            if is_kn
+            else f"Cadastral Parcel Boundary ({sy_display})"
+        )
+        stone_label = (
+            f"<br>🪨 {cadastral_info.get('boundary_stone_ref_kn', '')}"
+            if is_kn
+            else f"<br>🪨 {cadastral_info.get('boundary_stone_ref_en', '')}"
+        )
     else:
-        center_title = "🏡 ನಿಮ್ಮ ಜಮೀನಿನ ಕೇಂದ್ರ" if is_kn else "🏡 Your Field Center"
-        boundary_label = "ಜಮೀನಿನ ಅಂದಾಜು ಗಡಿ" if is_kn else "Estimated Field Plot Boundary"
+        center_title = "🏡 ನಿಮ್ಮ ಜಮೀನಿನ ಕೇಂದ್ರ" if is_kn else "🏡 Your Field Anchor"
+        boundary_label = "ಜಮೀನಿನ ಅಂದಾಜು ಗಡಿ" if is_kn else "Field Plot Boundary"
         stone_label = ""
 
-    html_code = f"""<!DOCTYPE html>
+    gps_poly_js = "[]"
+    if farmer_gps_points and len(farmer_gps_points) >= 1:
+        pts_str = ", ".join(f"[{float(p['lat']):.6f}, {float(p['lon']):.6f}]" for p in farmer_gps_points)
+        gps_poly_js = f"[{pts_str}]"
+
+    sat_label = "🛰️ ಉಪಗ್ರಹ ನೋಟ {Satellite}" if is_kn else "🛰️ Satellite Imagery"
+    osm_label = "🗺️ ರಸ್ತೆ ನಕ್ಷೆ {Street Map}" if is_kn else "🗺️ Street Map"
+    isro_geom_label = "🏛️ ಇಸ್ರೋ ಭುವನ್ ಭೂರೂಪಶಾಸ್ತ್ರ {ISRO Geomorphology}" if is_kn else "🏛️ ISRO Bhuvan Hydrogeomorphology"
+    isro_stru_label = "⚡ ಇಸ್ರೋ ಶಿಲಾ ಬಿರುಕುಗಳು {ISRO Lineaments}" if is_kn else "⚡ ISRO Bhuvan Fracture Lineaments"
+
+    yield_lbl = "ಜಲಬಲ:" if is_kn else "Yield:"
+    depth_lbl = "ಆಳ:" if is_kn else "Depth:"
+    nav_lbl = "ಗೂಗಲ್ ಮ್ಯಾಪ್‌ನಲ್ಲಿ ನಡೆಯಿರಿ" if is_kn else "Navigate in Google Maps"
+    area_lbl = "ವಿಸ್ತೀರ್ಣ:" if is_kn else "Area:"
+    acres_unit = "ಎಕರೆ" if is_kn else "Acres"
+    avoid_badge = "ಕೊರೆಯಬೇಡಿ - ಅಧಿಕ ವಿಫಲತೆ" if is_kn else "Avoid - High Failure Risk"
+    avoid_desc = "ಗಟ್ಟಿಯಾದ ಒಂಟಿ ಬಂಡೆ, ಬಿರುಕುಗಳಿಲ್ಲದ ಪ್ರದೇಶ." if is_kn else "Shallow monolithic rock, dry hole risk."
+
+    p1_yield = p1.get("yield_inches_kn" if is_kn else "yield_inches_en", p1["yield_inches"])
+    p2_yield = p2.get("yield_inches_kn" if is_kn else "yield_inches_en", p2["yield_inches"])
+    p1_depth = p1.get("est_depth_ft_kn" if is_kn else "est_depth_ft_en", p1["est_depth_ft"])
+    p2_depth = p2.get("est_depth_ft_kn" if is_kn else "est_depth_ft_en", p2["est_depth_ft"])
+
+    return f"""<!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8" />
@@ -220,7 +117,7 @@ def generate_leaflet_map_html(center_lat, center_lon, exact_points, primary_stat
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <style>
         body {{ margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }}
-        #map {{ height: 460px; width: 100%; border-radius: 12px; }}
+        #map {{ height: 470px; width: 100%; border-radius: 12px; }}
         .leaflet-popup-content-wrapper {{ border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.25); }}
         .popup-box {{ padding: 4px; font-size: 13px; line-height: 1.4; }}
         .popup-title {{ font-weight: bold; font-size: 14px; margin-bottom: 4px; }}
@@ -245,36 +142,70 @@ def generate_leaflet_map_html(center_lat, center_lon, exact_points, primary_stat
             maxZoom: 20
         }});
 
-        // Satellite Basemap (Esri World Imagery)
         var esriSat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{{z}}/{{y}}/{{x}}', {{
             maxZoom: 19,
             attribution: 'Esri Satellite'
         }}).addTo(map);
 
-        // OpenStreetMap Street Layer
         var osmStreet = L.tileLayer('https://{{s}}.tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png', {{
             maxZoom: 19,
             attribution: 'OpenStreetMap'
         }});
 
-        // Layer Control
+        var isroLgeom = L.tileLayer.wms('https://bhuvan-vec1.nrsc.gov.in/bhuvan/wms', {{
+            layers: 'gw:KA_LGEOM',
+            format: 'image/png',
+            transparent: true,
+            opacity: 0.45,
+            attribution: 'ISRO Bhuvan-Bhujal'
+        }});
+
+        var isroStru = L.tileLayer.wms('https://bhuvan-vec1.nrsc.gov.in/bhuvan/wms', {{
+            layers: 'gw:KA_STRU1',
+            format: 'image/png',
+            transparent: true,
+            opacity: 0.85,
+            attribution: 'ISRO Bhuvan Lineaments'
+        }}).addTo(map);
+
         var baseMaps = {{
-            "{'🛰️ ಉಪಗ್ರಹ ನೋಟ {Satellite}' if is_kn else '🛰️ Satellite Imagery'}": esriSat,
-            "{'🗺️ ರಸ್ತೆ ನಕ್ಷೆ {Street Map}' if is_kn else '🗺️ Street Map'}": osmStreet
+            "{sat_label}": esriSat,
+            "{osm_label}": osmStreet
         }};
-        L.control.layers(baseMaps).addTo(map);
+        var overlayMaps = {{
+            "{isro_stru_label}": isroStru,
+            "{isro_geom_label}": isroLgeom
+        }};
+        L.control.layers(baseMaps, overlayMaps).addTo(map);
 
-        // Field Boundary Circle
-        L.circle([centerLat, centerLon], {{
-            radius: {plot_radius_m},
-            color: '#2E7D32',
-            weight: 2,
-            dashArray: '6, 6',
-            fillColor: '#81C784',
-            fillOpacity: 0.15
-        }}).addTo(map).bindPopup("<b>{boundary_label}</b><br>{'ವಿಸ್ತೀರ್ಣ:' if is_kn else 'Area:'} {plot_acres} {'ಎಕರೆ' if is_kn else 'Acres'} (~{int(plot_radius_m*2)}m ತ್ರಿಜ್ಯ)");
+        var farmerPts = {gps_poly_js};
+        if (farmerPts.length >= 3) {{
+            L.polygon(farmerPts, {{
+                color: '#FF9800',
+                weight: 2.5,
+                fillColor: '#FFE082',
+                fillOpacity: 0.18
+            }}).addTo(map).bindPopup("<b>{'ರೈತರ ಜಿಪಿಎಸ್ ಜಮೀನು ಗಡಿ' if is_kn else 'Farmer GPS Plot Boundary'}</b>");
+        }} else {{
+            L.circle([centerLat, centerLon], {{
+                radius: {plot_radius_m},
+                color: '#2E7D32',
+                weight: 2,
+                dashArray: '6, 6',
+                fillColor: '#81C784',
+                fillOpacity: 0.15
+            }}).addTo(map).bindPopup("<b>{boundary_label}</b><br>{area_lbl} {plot_acres} {acres_unit}");
+        }}
 
-        // Custom Icons
+        farmerPts.forEach(function(pt, idx) {{
+            L.circleMarker(pt, {{
+                radius: 5,
+                color: '#E65100',
+                fillColor: '#FFB300',
+                fillOpacity: 0.9
+            }}).addTo(map).bindPopup("📡 GPS #" + (idx + 1) + ": " + pt[0].toFixed(6) + ", " + pt[1].toFixed(6));
+        }});
+
         function makeDivIcon(emoji, bg, border, isPulse) {{
             var cls = isPulse ? 'pulse-pin' : '';
             return L.divIcon({{
@@ -286,593 +217,656 @@ def generate_leaflet_map_html(center_lat, center_lon, exact_points, primary_stat
             }});
         }}
 
-        // 1. Field Center Marker
         L.marker([centerLat, centerLon], {{ icon: makeDivIcon('🏡', '#1565C0', '#ffffff', false) }})
             .addTo(map)
-            .bindPopup("<div class='popup-box'><div class='popup-title' style='color:#1565C0;'>{center_title}</div>📍 {center_lat:.6f}° N, {center_lon:.6f}° E{stone_label}<br>{'ವಿಸ್ತೀರ್ಣ:' if is_kn else 'Plot:'} {plot_acres} {'ಎಕರೆ' if is_kn else 'Acres'}</div>");
+            .bindPopup("<div class='popup-box'><div class='popup-title' style='color:#1565C0;'>{center_title}</div>📍 {center_lat:.6f}° N, {center_lon:.6f}° E{stone_label}<br>{area_lbl} {plot_acres} {acres_unit}</div>");
 
-        // 2. Point 1 Marker (Primary Target)
         L.marker([{p1['lat']:.6f}, {p1['lon']:.6f}], {{ icon: makeDivIcon('🎯', '#2E7D32', '#A5D6A7', true) }})
             .addTo(map)
-            .bindPopup("<div class='popup-box'><div class='popup-title' style='color:#2E7D32;'>{p1_title}</div><span class='badge-tag' style='background:#2E7D32;'>{p1['grade']}</span><br><br>📍 <b>{p1['lat']:.6f}° N, {p1['lon']:.6f}° E</b><br>🌊 {'ಜಲಬಲ:' if is_kn else 'Yield:'} <b>{p1['yield_inches']}</b><br>⛏️ {'ಆಳ:' if is_kn else 'Depth:'} <b>{p1['est_depth_ft']}</b><br>📏 {p1['direction_kn' if is_kn else 'direction_en']}<br><a class='nav-btn' style='background:#2E7D32;' href='{p1['nav_url']}' target='_blank'>🧭 {'ಗೂಗಲ್ ಮ್ಯಾಪ್‌ನಲ್ಲಿ ನಡೆಯಿರಿ' if is_kn else 'Navigate in Google Maps'}</a></div>")
+            .bindPopup("<div class='popup-box'><div class='popup-title' style='color:#2E7D32;'>{p1_title}</div><span class='badge-tag' style='background:#2E7D32;'>{p1['grade']}</span><br><br>📍 <b>{p1['lat']:.6f}° N, {p1['lon']:.6f}° E</b><br>🌊 {yield_lbl} <b>{p1_yield}</b><br>⛏️ {depth_lbl} <b>{p1_depth}</b><br>📏 {p1['direction_kn' if is_kn else 'direction_en']}<br><a class='nav-btn' style='background:#2E7D32;' href='{p1['nav_url']}' target='_blank'>🧭 {nav_lbl}</a></div>")
             .openPopup();
 
-        // 3. Point 2 Marker (Alternate)
         L.marker([{p2['lat']:.6f}, {p2['lon']:.6f}], {{ icon: makeDivIcon('📍', '#0288D1', '#B3E5FC', false) }})
             .addTo(map)
-            .bindPopup("<div class='popup-box'><div class='popup-title' style='color:#0288D1;'>{p2_title}</div><span class='badge-tag' style='background:#0288D1;'>{p2['grade']}</span><br><br>📍 <b>{p2['lat']:.6f}° N, {p2['lon']:.6f}° E</b><br>🌊 {'ಜಲಬಲ:' if is_kn else 'Yield:'} <b>{p2['yield_inches']}</b><br>⛏️ {'ಆಳ:' if is_kn else 'Depth:'} <b>{p2['est_depth_ft']}</b><br>📏 {p2['direction_kn' if is_kn else 'direction_en']}<br><a class='nav-btn' style='background:#0288D1;' href='{p2['nav_url']}' target='_blank'>🧭 {'ಗೂಗಲ್ ಮ್ಯಾಪ್‌ನಲ್ಲಿ ನಡೆಯಿರಿ' if is_kn else 'Navigate in Google Maps'}</a></div>");
+            .bindPopup("<div class='popup-box'><div class='popup-title' style='color:#0288D1;'>{p2_title}</div><span class='badge-tag' style='background:#0288D1;'>{p2['grade']}</span><br><br>📍 <b>{p2['lat']:.6f}° N, {p2['lon']:.6f}° E</b><br>🌊 {yield_lbl} <b>{p2_yield}</b><br>⛏️ {depth_lbl} <b>{p2_depth}</b><br>📏 {p2['direction_kn' if is_kn else 'direction_en']}<br><a class='nav-btn' style='background:#0288D1;' href='{p2['nav_url']}' target='_blank'>🧭 {nav_lbl}</a></div>");
 
-        // 4. Point 3 Marker (Avoid)
         L.marker([{p3['lat']:.6f}, {p3['lon']:.6f}], {{ icon: makeDivIcon('⚠️', '#C62828', '#FFCDD2', false) }})
             .addTo(map)
-            .bindPopup("<div class='popup-box'><div class='popup-title' style='color:#C62828;'>{p3_title}</div><span class='badge-tag' style='background:#C62828;'>{'ಕೊರೆಯಬೇಡಿ - 80% ವಿಫಲತೆ' if is_kn else 'Avoid - 80% Failure'}</span><br><br>📍 <b>{p3['lat']:.6f}° N, {p3['lon']:.6f}° E</b><br>⚠️ {'ಗಟ್ಟಿಯಾದ ಒಂಟಿ ಬಂಡೆ, ಬಿರುಕುಗಳಿಲ್ಲದ ಪ್ರದೇಶ.' if is_kn else 'Shallow monolithic rock, dry hole risk.'}</div>");
+            .bindPopup("<div class='popup-box'><div class='popup-title' style='color:#C62828;'>{p3_title}</div><span class='badge-tag' style='background:#C62828;'>{avoid_badge}</span><br><br>📍 <b>{p3['lat']:.6f}° N, {p3['lon']:.6f}° E</b><br>⚠️ {avoid_desc}</div>");
     </script>
 </body>
 </html>"""
-    return html_code
 
 
 # --- HERO SECTION ---
-hero_title = "ಬೋರ್‌ವೆಲ್ ನೀರು ಲಭ್ಯತೆ & ಆಳ ಅಂದಾಜು {Borewell Water Advisory}" if is_kn else "Borewell Water Advisory"
+hero_title = "ಬೋರ್‌ವೆಲ್ ನೀರು ಲಭ್ಯತೆ & ಪಾಯಿಂಟ್ ಸಲಹೆಗಾರ {Borewell Water Advisory}" if is_kn else "Borewell Water Advisory & Point Locator"
 hero_sub = (
-    "ಮೊಬೈಲ್ ಜಿಪಿಎಸ್ {GPS} ಮೂಲಕ ನಿಮ್ಮ ಜಮೀನಿನ ನಿಖರ ಬೋರ್‌ವೆಲ್ ಪಾಯಿಂಟ್‌ಗಳು (🎯 ಪಾಯಿಂಟ್ 1 & 📍 ಪಾಯಿಂಟ್ 2), "
-    "ಭಾರತ ಸರ್ಕಾರದ {India-WRIS / CGWB} ಉಪಗ್ರಹ ಅಂತರ್ಜಲ ದತ್ತಾಂಶ, ನೀರಿನ ಜಲಬಲ (ಇಂಚುಗಳಲ್ಲಿ) ಮತ್ತು ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್ ನೇರ ಮಾರ್ಗದರ್ಶನ."
-    if is_kn else
-    "Pinpoint exact prospective borewell points on your field with mobile GPS, water force in inches, aquifer fracture depths, and Google Maps field navigation."
+    "ಮೊಬೈಲ್ ಲೈವ್ ಜಿಪಿಎಸ್ {GPS} ಅಥವಾ ನಿರ್ದೇಶಾಂಕ ಅಂಟಿಸುವಿಕೆ {Paste Coordinates}, ಇಸ್ರೋ ಭುವನ್-ಭೂಜಲ್ {ISRO Bhuvan-Bhujal} ಉಪಗ್ರಹ "
+    "ಭೂರೂಪಶಾಸ್ತ್ರ/ಬಿರುಕು ರೇಖೆಗಳು, India-WRIS ಅಂತರ್ಜಲ ದತ್ತಾಂಶ ಮತ್ತು ರೈತರ ಜಮೀನಿನ ವೀಕ್ಷಣೆಗಳನ್ನು ಒಗ್ಗೂಡಿಸಿ ನಿಖರ ವಿಶ್ಲೇಷಣೆ."
+    if is_kn
+    else
+    "Combines farmer real-time mobile GPS or pasted coordinates with ISRO Bhuvan-Bhujal satellite hydrogeomorphology, "
+    "lineament fractures, India-WRIS water table trends, and farmer field observations."
 )
 ui.hero(hero_title, hero_sub, "💧")
 
-st.markdown(
-    "💡 *" +
-    ("ರೈತರು ಕಣ್ಣುಮುಚ್ಚಿ ಬೋರ್‌ವೆಲ್ ಕೊರೆದು ₹2,00,000 ಸಾಲದ ಸುಳಿಗೆ ಸಿಲುಕುವುದನ್ನು ತಡೆಯಲು ಭಾರತ ಸರ್ಕಾರದ ಅಂತರ್ಜಲ ದತ್ತಾಂಶ ಮತ್ತು ಉಪಗ್ರಹ ಶಿಲಾ ಬಿರುಕುಗಳ ಮಾದರಿಯನ್ನು ಆಧರಿಸಿ ಈ ವೈಜ್ಞಾನಿಕ ಪಾಯಿಂಟ್ ಶೋಧಕ ರೂಪಿಸಲಾಗಿದೆ."
-     if is_kn else
-     "Designed to prevent failed dry borewells and debt traps using Government India-WRIS data and bedrock lineament convergence models.") +
-    "*"
-)
-
-# --- CHECK FOR DETECTED GPS IN URL QUERY PARAMS ---
-detected_lat = None
-detected_lon = None
-detected_acc = None
+# --- CHECK URL QUERY PARAMS FOR EXTERNAL GPS HANDOFF ---
+if "bw_gps_points" not in st.session_state:
+    st.session_state["bw_gps_points"] = []
+if "bw_last_gps_nonce" not in st.session_state:
+    st.session_state["bw_last_gps_nonce"] = None
 
 try:
-    if hasattr(st, "query_params"):
-        if "gps_lat" in st.query_params and "gps_lon" in st.query_params:
-            detected_lat = float(st.query_params["gps_lat"])
-            detected_lon = float(st.query_params["gps_lon"])
-            detected_acc = str(st.query_params.get("gps_acc", "3.0"))
+    if hasattr(st, "query_params") and "gps_lat" in st.query_params and "gps_lon" in st.query_params:
+        qlat = float(st.query_params["gps_lat"])
+        qlon = float(st.query_params["gps_lon"])
+        qacc = float(st.query_params.get("gps_acc", "5.0"))
+        if not st.session_state["bw_gps_points"]:
+            st.session_state["bw_gps_points"] = [{"lat": round(qlat, 6), "lon": round(qlon, 6), "acc": round(qacc, 1)}]
 except Exception:
     pass
 
-# --- LOCATION SELECTION & MOBILE GPS ---
-st.subheader("📍 ನಿಮ್ಮ ಜಮೀನಿನ ಜಿಪಿಎಸ್ ನಿರ್ದೇಶಾಂಕಗಳು {Field GPS Location}" if is_kn else "📍 Your Field Geographical Location & GPS")
+# --- LOCATION MODE SELECTION ---
+st.subheader(
+    "📍 1. ಜಮೀನಿನ ಸ್ಥಳ ಆಯ್ಕೆ ವಿಧಾನ {Choose Location Method}"
+    if is_kn
+    else "📍 1. Choose Location Input Method"
+)
 
-custom_lat, custom_lon = None, None
-district = "Belagavi"
+mode_labels = {
+    "gps": "📡 ಮೊಬೈಲ್ ಲೈವ್ ಜಿಪಿಎಸ್ {Real-Time Mobile GPS}" if is_kn else "📡 Real-Time Mobile GPS (Farmer On-Site)",
+    "coords": "📋 ನಿರ್ದೇಶಾಂಕ ಅಂಟಿಸಿ {Paste Coordinates / Map Link}" if is_kn else "📋 Paste Coordinates / Google Maps Link",
+}
 
-c1, c2 = st.columns(2)
+location_mode = st.radio(
+    "ಸ್ಥಳ ವಿಧಾನ" if is_kn else "Location Mode",
+    options=["gps", "coords"],
+    format_func=lambda m: mode_labels[m],
+    horizontal=True,
+    label_visibility="collapsed",
+    key="bw_location_mode",
+)
 
-with c1:
-    # Mobile GPS Coordinates Mode
-    if detected_lat is not None and detected_lon is not None:
-        st.success(
-            f"📡 **{'ಲೈವ್ ಜಿಪಿಎಸ್ ಮೂಲಕ ನಿಮ್ಮ ಜಮೀನಿನ ಸ್ಥಳ ಪತ್ತೆಯಾಗಿದೆ!' if is_kn else 'Live GPS Location Detected!'}** "
-            f"ಅಕ್ಷಾಂಶ: `{detected_lat:.6f}° N`, ರೇಖಾಂಶ: `{detected_lon:.6f}° E` (ನಿಖರತೆ: ±{detected_acc}m)"
-            if is_kn else
-            f"Latitude: `{detected_lat:.6f}° N`, Longitude: `{detected_lon:.6f}° E` (Accuracy: ±{detected_acc}m)"
+custom_lat = None
+custom_lon = None
+gps_points_active = []
+active_survey_no = ""
+is_ready_to_analyze = False
+
+c_loc, c_farm = st.columns([1.1, 1.0])
+
+with c_loc:
+    if location_mode == "gps":
+        st.info(
+            "📡 **ಜಿಪಿಎಸ್ ಮೋಡ್:** ಈ ವಿಧಾನದಲ್ಲಿ ಕೇವಲ ನಿಮ್ಮ ಮೊಬೈಲ್‌ನಿಂದ ತೆಗೆದ ಜಿಪಿಎಸ್ ಬಿಂದು(ಗಳು) ಮತ್ತು ಕೆಳಗೆ ನೀವು ನೀಡುವ ಜಮೀನಿನ ಮಾಹಿತಿಯನ್ನು ಮಾತ್ರ ಬಳಸಲಾಗುತ್ತದೆ."
+            if is_kn
+            else "📡 **GPS Mode:** Point detection uses **only** the GPS point(s) captured from your phone and the additional farmer field inputs you provide."
         )
 
-    # Interactive Mobile GPS Detection Component
-    gps_btn_html = f"""
-    <div style="background: #E8F5E9; border: 2px solid #2E7D32; border-radius: 10px; padding: 12px; margin-bottom: 10px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
-        <span style="font-size: 13px; font-weight: bold; color: #1B5E20; display: block; margin-bottom: 8px;">
-            {'📱 ನಿಮ್ಮ ಮೊಬೈಲ್‌ನ ಜಿಪಿಎಸ್ ಆನ್ ಮಾಡಿ, ಹೊಲದಲ್ಲಿ ನಿಂತು ಬಟನ್ ಒತ್ತಿ:' if is_kn else '📱 Turn on mobile GPS, stand in your field, and tap:'}
-        </span>
-        <button id="gpsBtn" onclick="getLocation()" style="background-color: #2E7D32; color: #ffffff; border: none; padding: 10px 22px; font-size: 14px; font-weight: bold; border-radius: 6px; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.25);">
-            {'📍 ನನ್ನ ಪ್ರಸ್ತುತ ಲೈವ್ ಜಿಪಿಎಸ್ ಪಡೆಯಿರಿ {Fetch Live GPS}' if is_kn else '📍 Fetch My Live GPS Location'}
-        </button>
-        <div id="gpsStatus" style="margin-top: 8px; font-size: 13px; color: #1B5E20; font-weight: 500;"></div>
-    </div>
-    <script>
-    function getLocation() {{
-        var btn = document.getElementById('gpsBtn');
-        var status = document.getElementById('gpsStatus');
-        if (!navigator.geolocation) {{
-            status.innerHTML = "{'❌ ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿ ಜಿಪಿಎಸ್ ಬೆಂಬಲಿತವಾಗಿಲ್ಲ.' if is_kn else '❌ Geolocation not supported on this device.'}";
-            return;
-        }}
-        btn.innerHTML = "{'⏳ ಜಿಪಿಎಸ್ ಸಂಪರ್ಕಿಸಲಾಗುತ್ತಿದೆ... {Acquiring GPS...}' if is_kn else '⏳ Acquiring GPS signal...'}";
-        btn.disabled = true;
-        navigator.geolocation.getCurrentPosition(
-            function(position) {{
-                var lat = position.coords.latitude.toFixed(6);
-                var lon = position.coords.longitude.toFixed(6);
-                var acc = position.coords.accuracy ? position.coords.accuracy.toFixed(1) : "3.0";
-                btn.innerHTML = "{'✅ ಜಿಪಿಎಸ್ ಲಭ್ಯವಾಗಿದೆ {GPS Ready}' if is_kn else '✅ GPS Acquired'}";
-                btn.style.backgroundColor = '#1B5E20';
-                status.innerHTML = "<div style='background:#C8E6C9; padding:8px; border-radius:6px; margin-top:6px;'>📍 <b>" + lat + "° N, " + lon + "° E</b> (±" + acc + "m)<br><small>{'ದಯವಿಟ್ಟು ಈ ನಿರ್ದೇಶಾಂಕಗಳನ್ನು ಕೆಳಗಿನ ಬಾಕ್ಸ್‌ಗಳಲ್ಲಿ ನಮೂದಿಸಿ:' if is_kn else 'Please enter coordinates in boxes below:'}</small></div>";
-            }},
-            function(error) {{
-                btn.innerHTML = "{'📍 ಪುನಃ ಪ್ರಯತ್ನಿಸಿ {Retry GPS}' if is_kn else '📍 Retry Live GPS Location'}";
-                btn.disabled = false;
-                var msg = "{'ಸ್ಥಳ ಪಡೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.' if is_kn else 'Unable to retrieve location.'}";
-                if (error.code === error.PERMISSION_DENIED) {{
-                    msg = "{'⚠️ ದಯವಿಟ್ಟು ಬ್ರೌಸರ್‌ನಲ್ಲಿ Location Permission ನೀಡಿ.' if is_kn else '⚠️ Please allow Location permission in your browser.'}";
-                }} else if (error.code === error.POSITION_UNAVAILABLE) {{
-                    msg = "{'⚠️ ಜಿಪಿಎಸ್ ಸಿಗ್ನಲ್ ದುರ್ಬಲವಾಗಿದೆ. ತೆರೆದ ಆಕಾಶದ ಕೆಳಗೆ ಪ್ರಯತ್ನಿಸಿ.' if is_kn else '⚠️ GPS signal unavailable. Try standing under open sky.'}";
-                }} else if (error.code === error.TIMEOUT) {{
-                    msg = "{'⚠️ ಜಿಪಿಎಸ್ ಸಮಯ ಮೀರಿದೆ. ಮರಳಿ ಪ್ರಯತ್ನಿಸಿ.' if is_kn else '⚠️ GPS request timed out.'}";
-                }}
-                status.innerHTML = "<span style='color:#C62828;'>❌ " + msg + "</span>";
-            }},
-            {{ enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }}
-        );
-    }}
-    </script>
-    """
-    components.html(gps_btn_html, height=135)
-
-    col_g1, col_g2 = st.columns(2)
-    with col_g1:
-        val_lat = detected_lat if detected_lat is not None else 15.8500
-        user_lat_val = st.number_input(
-            "ಅಕ್ಷಾಂಶ {Latitude °N}:", min_value=11.5, max_value=18.5, value=val_lat, step=0.0001, format="%.6f", key="input_user_lat"
+        gps_val = gps_component.render_gps_locator(
+            is_kn=is_kn,
+            point_count=len(st.session_state["bw_gps_points"]),
+            key="krushinudi_gps_widget",
         )
-    with col_g2:
-        val_lon = detected_lon if detected_lon is not None else 74.5000
-        user_lon_val = st.number_input(
-            "ರೇಖಾಂಶ {Longitude °E}:", min_value=74.0, max_value=78.6, value=val_lon, step=0.0001, format="%.6f", key="input_user_lon"
-        )
-    custom_lat, custom_lon = user_lat_val, user_lon_val
 
-    # Automatically detect closest district hydrogeology
-    district = find_nearest_district(custom_lat, custom_lon)
-    st.info(
-        f"📍 **{'ಪತ್ತೆಯಾದ ಪ್ರಾದೇಶಿಕ ಅಂತರ್ಜಲ ವಲಯ {Nearest District}:' if is_kn else 'Detected Regional Hydrogeology Zone:'}** "
-        f"**{DISTRICTS_KN.get(district, district)} ({district})**"
+        if isinstance(gps_val, dict) and gps_val.get("nonce") and gps_val["nonce"] != st.session_state["bw_last_gps_nonce"]:
+            st.session_state["bw_last_gps_nonce"] = gps_val["nonce"]
+            new_pt = {
+                "lat": round(float(gps_val["lat"]), 6),
+                "lon": round(float(gps_val["lon"]), 6),
+                "acc": round(float(gps_val.get("acc", 5.0)), 1),
+            }
+            if gps_val.get("mode") == "append":
+                st.session_state["bw_gps_points"].append(new_pt)
+            else:
+                st.session_state["bw_gps_points"] = [new_pt]
+
+        gps_points_active = list(st.session_state["bw_gps_points"])
+        gps_sum = isro_bhuvan.summarize_farmer_gps_points(gps_points_active)
+
+        if gps_sum["count"] > 0:
+            custom_lat = gps_sum["lat"]
+            custom_lon = gps_sum["lon"]
+            is_ready_to_analyze = True
+
+            st.success(
+                (
+                    f"✅ **{gps_sum['count']} ಜಿಪಿಎಸ್ ಬಿಂದು(ಗಳು) ದಾಖಲಾಗಿವೆ!** "
+                    f"ಕೇಂದ್ರ: `{custom_lat:.6f}° N, {custom_lon:.6f}° E` (ನಿಖರತೆ: ±{gps_sum['avg_acc_m']}m)"
+                    if is_kn
+                    else
+                    f"✅ **{gps_sum['count']} Mobile GPS point(s) captured!** "
+                    f"Center: `{custom_lat:.6f}° N, {custom_lon:.6f}° E` (Accuracy: ±{gps_sum['avg_acc_m']}m)"
+                )
+            )
+            if gps_sum.get("est_acres"):
+                st.caption(
+                    f"📐 ಜಿಪಿಎಸ್ ಬಿಂದುವಿನಿಂದ ಅಂದಾಜು ವಿಸ್ತೀರ್ಣ: ~{gps_sum['est_acres']} ಎಕರೆ"
+                    if is_kn
+                    else f"📐 Plot area estimated from your GPS corners: ~{gps_sum['est_acres']} acres"
+                )
+            with st.expander("📋 " + ("ದಾಖಲಾದ ಜಿಪಿಎಸ್ ಬಿಂದುಗಳು" if is_kn else "Captured GPS Points"), expanded=False):
+                for idx, pt in enumerate(gps_points_active, 1):
+                    st.write(f"Point #{idx}: `{pt['lat']:.6f}° N, {pt['lon']:.6f}° E` (±{pt.get('acc', 5.0)}m)")
+                if st.button("🗑️ " + ("ಜಿಪಿಎಸ್ ಬಿಂದುಗಳನ್ನು ತೆರವುಗೊಳಿಸಿ" if is_kn else "Clear GPS Points"), key="clear_gps_pts"):
+                    st.session_state["bw_gps_points"] = []
+                    st.rerun()
+        else:
+            st.warning(
+                "👆 ಮೇಲಿನ ಹಸಿರು ಬಟನ್ ಒತ್ತಿ ನಿಮ್ಮ ಜಮೀನಿನ ಲೈವ್ ಜಿಪಿಎಸ್ ಸ್ಥಳವನ್ನು ಪಡೆಯಿರಿ. (ನೀವು 1 ಕೇಂದ್ರ ಬಿಂದು ಅಥವಾ ಜಮೀನಿನ 3–4 ಮೂಲೆಗಳ ಬಿಂದುಗಳನ್ನು ಸೇರಿಸಬಹುದು.)"
+                if is_kn
+                else "👆 Tap the green GPS button above while standing on your plot (you can capture 1 spot or walk 3–4 corners). Or switch to **Paste Coordinates**."
+            )
+
+    else:
+        st.text_input(
+            "ನಿರ್ದೇಶಾಂಕ ಅಥವಾ ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್ ಲಿಂಕ್ ಅಂಟಿಸಿ {Paste Coordinates / Map Link}:"
+            if is_kn
+            else "Paste Coordinates or Google Maps Link:",
+            placeholder="15.850123, 74.501234  or  https://maps.google.com/?q=15.85,74.50",
+            key="paste_coords_raw",
+            on_change=_sync_pasted_coords,
+        )
+
+        paste_status = st.session_state.get("paste_coords_status")
+        if paste_status and st.session_state.get("paste_coords_raw", "").strip():
+            if paste_status["valid"]:
+                st.success(
+                    f"✅ {'ನಿರ್ದೇಶಾಂಕ ಗುರುತಿಸಲಾಗಿದೆ:' if is_kn else 'Parsed coordinates:'} "
+                    f"`{paste_status['lat']:.6f}° N, {paste_status['lon']:.6f}° E`"
+                )
+                if not paste_status["in_karnataka"]:
+                    st.warning(
+                        "⚠️ ಈ ನಿರ್ದೇಶಾಂಕಗಳು ಕರ್ನಾಟಕದ ಹೊರಗಿವೆ; ISRO Bhuvan & CGWB ಕರ್ನಾಟಕ ದತ್ತಾಂಶ ಪೂರ್ಣವಾಗಿ ಅನ್ವಯವಾಗದಿರಬಹುದು."
+                        if is_kn
+                        else "⚠️ Coordinates are outside Karnataka; ISRO Bhuvan & CGWB Karnataka layers may have limited coverage."
+                    )
+            else:
+                st.error("❌ " + (paste_status["error_kn"] if is_kn else paste_status["error_en"]))
+
+        col_g1, col_g2 = st.columns(2)
+        with col_g1:
+            if "input_user_lat" not in st.session_state:
+                st.session_state["input_user_lat"] = 15.850000
+            custom_lat = st.number_input(
+                "ಅಕ್ಷಾಂಶ {Latitude °N}:" if is_kn else "Latitude (°N):",
+                min_value=6.0,
+                max_value=38.0,
+                step=0.0001,
+                format="%.6f",
+                key="input_user_lat",
+            )
+        with col_g2:
+            if "input_user_lon" not in st.session_state:
+                st.session_state["input_user_lon"] = 74.500000
+            custom_lon = st.number_input(
+                "ರೇಖಾಂಶ {Longitude °E}:" if is_kn else "Longitude (°E):",
+                min_value=68.0,
+                max_value=98.0,
+                step=0.0001,
+                format="%.6f",
+                key="input_user_lon",
+            )
+
+        active_survey_no = st.text_input(
+            "ಸರ್ವೆ ನಂಬರ್ {Survey No.} (ಐಚ್ಛಿಕ):" if is_kn else "Survey No. / Plot ID (Optional):",
+            placeholder="ಉದಾ: Sy No 142/2A" if is_kn else "e.g., Sy No 142/2A or 88/1",
+            key="cadastral_survey_no",
+        ).strip()
+        is_ready_to_analyze = True
+
+    # Show detected regional district whenever coordinates are ready
+    if is_ready_to_analyze and custom_lat is not None and custom_lon is not None:
+        detected_district = borewell_model.find_nearest_district(custom_lat, custom_lon)
+        st.info(
+            f"📍 **{'ಪ್ರಾದೇಶಿಕ ಅಂತರ್ಜಲ ವಲಯ {Nearest District}:' if is_kn else 'Detected Regional Zone:'}** "
+            f"**{DISTRICTS_KN.get(detected_district, detected_district)} ({detected_district})**"
+        )
+    else:
+        detected_district = "Belagavi"
+
+with c_farm:
+    st.markdown(
+        "**🌾 2. ರೈತರು ನೀಡುವ ಜಮೀನಿನ ಹೆಚ್ಚುವರಿ ಮಾಹಿತಿ {Additional Farmer Field Inputs}**"
+        if is_kn
+        else "**🌾 2. Additional Farmer Field Observations**"
     )
 
-    survey_no_input = st.text_input(
-        "ಸರ್ವೆ ನಂಬರ್ / ಜಮೀನಿನ ಹೆಸರು {Survey No. / Plot ID} (ಐಚ್ಛಿಕ - 100% ಖಾತರಿ ಗುರುತಿಗೆ):" if is_kn else "Survey No. / Plot ID (Optional - For 100% Assured Location):",
-        placeholder="ಉದಾ: Sy No 142/2A ಅಥವಾ 88/1" if is_kn else "e.g., Sy No 142/2A or 88/1",
-        key="cadastral_survey_no"
-    )
-
-    # Land size and Topography
     col_ac, col_topo = st.columns(2)
     with col_ac:
         land_acres_options = {
             0.5: "0.5 ಎಕರೆ {20 Guntas}" if is_kn else "0.5 Acre (20 Guntas)",
-            1.0: "1.0 ಎಕರೆ {1 Acre - 40 Guntas}" if is_kn else "1.0 Acre (40 Guntas)",
+            1.0: "1.0 ಎಕರೆ {1 Acre}" if is_kn else "1.0 Acre",
             2.0: "2.0 ಎಕರೆ {2 Acres}" if is_kn else "2.0 Acres",
             3.0: "3.0 ಎಕರೆ {3 Acres}" if is_kn else "3.0 Acres",
             5.0: "5.0 ಎಕರೆ {5 Acres}" if is_kn else "5.0 Acres",
-            10.0: "10.0+ ಎಕರೆ {10+ Acres}" if is_kn else "10.0+ Acres"
+            10.0: "10.0+ ಎಕರೆ {10+ Acres}" if is_kn else "10.0+ Acres",
         }
         sel_acres = st.selectbox(
-            "ಜಮೀನಿನ ವಿಸ್ತೀರ್ಣ {Land Size}:" if is_kn else "Field Plot Size (Acres):",
+            "ಜಮೀನಿನ ವಿಸ್ತೀರ್ಣ {Plot Size}:" if is_kn else "Field Plot Size (Acres):",
             list(land_acres_options.keys()),
             index=2,
-            format_func=lambda x: land_acres_options[x]
+            format_func=lambda x: land_acres_options[x],
         )
-
     with col_topo:
         topo_options = {
-            "plain": "ಸಾಮಾನ್ಯ ಬಯಲು / ಇಳಿಜಾರು ಜಮೀನು {Mid-slope / Plain}" if is_kn else "Mid-slope / Plain Ground",
-            "valley": "ಕಣಿವೆ / ತಗ್ಗು ಪ್ರದೇಶ {Valley / Lowland - High Recharge}" if is_kn else "Valley / Lowland (Natural drainage)",
-            "upland": "ಗುಡ್ಡಗಾಡು / ಎತ್ತರದ ಜಮೀನು {Upland / Ridge - High Runoff}" if is_kn else "Upland / Ridge (Fast runoff)",
+            "plain": "ಸಾಮಾನ್ಯ ಬಯಲು {Plain / Mid-slope}" if is_kn else "Plain / Mid-slope",
+            "valley": "ಕಣಿವೆ / ತಗ್ಗು {Valley / Lowland}" if is_kn else "Valley / Lowland (High Recharge)",
+            "upland": "ಎತ್ತರದ ದಿಣ್ಣೆ {Upland / Ridge}" if is_kn else "Upland / Ridge (Fast Runoff)",
         }
         topo_choice = st.selectbox(
-            "ಭೂಮಿಯ ಇಳಿಜಾರು / ಲಕ್ಷಣ {Topography}" if is_kn else "Land Topography",
+            "ಭೂಮಿಯ ಇಳಿಜಾರು {Topography}:" if is_kn else "Land Topography:",
             list(topo_options.keys()),
             format_func=lambda x: topo_options[x],
-            index=0
+            index=0,
         )
 
-    # Soil type
-    soil_options = {
-        "red": "ಕೆಂಪು ಮರಳು ಮಿಶ್ರಿತ ಗೋಡು ಮಣ್ಣು {Red Sandy Loam}" if is_kn else "Red Sandy Loam",
-        "black": "ಆಳವಾದ ಕಪ್ಪು ಜೇಡಿ ಮಣ್ಣು {Deep Black Cotton Soil}" if is_kn else "Deep Black Clay Soil",
-        "laterite": "ಜಂಬಿಟ್ಟಿಗೆ ಕೆಂಪು ಕಲ್ಲು ಮಣ್ಣು {Laterite Soil}" if is_kn else "Laterite Crust Soil",
-        "alluvial": "ನದಿ ಬಯಲಿನ ಮೆಕ್ಕಲು ಮಣ್ಣು {River Basin Alluvial}" if is_kn else "River Alluvial Soil",
-    }
-    soil_choice = st.selectbox(
-        "ಮಣ್ಣಿನ ವಿಧ {Soil Type}" if is_kn else "Soil Profile",
-        list(soil_options.keys()),
-        format_func=lambda x: soil_options[x],
-        index=0
-    )
-
-with c2:
-    # Nearby empirical data
-    st.markdown("**ಸ್ಥಳೀಯ ಬೋರ್‌ವೆಲ್ ಅನುಭವ {Nearby Ground Truth}**" if is_kn else "**Nearby Borewell History (500m radius)**")
-    working_wells = st.slider(
-        "500 ಮೀಟರ್ ಒಳಗೆ ನೀರು ಬರುತ್ತಿರುವ ಬೋರ್‌ವೆಲ್‌ಗಳು" if is_kn else "Functioning borewells within 500m",
-        min_value=0, max_value=5, value=1
-    )
-    dry_wells = st.slider(
-        "500 ಮೀಟರ್ ಒಳಗೆ ವಿಫಲವಾದ / ಬತ್ತಿದ ಬೋರ್‌ವೆಲ್‌ಗಳು" if is_kn else "Dry or failed borewells within 500m",
-        min_value=0, max_value=5, value=0
-    )
-    water_body = st.checkbox(
-        "500 ಮೀಟರ್ ವ್ಯಾಪ್ತಿಯಲ್ಲಿ ಕೆರೆ, ಹಳ್ಳ ಅಥವಾ ನೀರಾವರಿ ಕಾಲುವೆ ಇದೆ" if is_kn else "Lake, perennial stream, pond or irrigation canal within 500m",
-        value=False
-    )
-
-# --- RESOLVE ACTIVE SURVEY NUMBER ---
-active_survey_no = survey_no_input.strip() if ("survey_no_input" in locals() and survey_no_input) else ""
-
-# --- RUN HYDROGEOLOGICAL & BOREWELL CALCULATION ---
-res = calculate_borewell_feasibility(
-    district=district,
-    topography=topo_choice,
-    nearby_working=working_wells,
-    nearby_dry=dry_wells,
-    has_water_body=water_body,
-    soil_type=soil_choice,
-    custom_lat=custom_lat,
-    custom_lon=custom_lon,
-    survey_no=active_survey_no,
-    land_acres=sel_acres,
-)
-
-# Calculate high-precision candidate points based on land acres & cadastral survey
-exact_points = calculate_exact_borewell_points(
-    user_lat=res["user_lat"],
-    user_lon=res["user_lon"],
-    land_acres=sel_acres,
-    topography=topo_choice,
-    district=district,
-    feasibility=res,
-    survey_no=active_survey_no,
-)
-
-primary_station = res["primary_station"]
-
-# --- GOVERNMENT INDIA-WRIS OBSERVATION SOURCE BANNER ---
-st.markdown("---")
-with st.container(border=True):
-    col_wris1, col_wris2 = st.columns([3, 1])
-    with col_wris1:
-        st.markdown(
-            f"🏛️ **{'ಭಾರತ ಸರ್ಕಾರದ ಅಂತರ್ಜಲ ವೀಕ್ಷಣಾ ಕೇಂದ್ರ {India-WRIS / CGWB}:' if is_kn else 'Government Hydrograph Station (India-WRIS / CGWB):'}**"
-        )
-        st.markdown(
-            f"**{primary_station['station_name_kn'] if is_kn else primary_station['station_name']}** "
-            f"(`{primary_station['cgwb_well_id']}`) | {'ಅಂತರ:' if is_kn else 'Distance:'} **{res['distance_to_station_km']} km**"
-        )
-        st.caption(
-            f"ಅಂತರ್ಜಲ ಮಟ್ಟ: ಬೇಸಿಗೆಯಲ್ಲಿ {primary_station['water_level_pre_m']}m ({int(primary_station['water_level_pre_m']*3.28)} ಅಡಿ) | "
-            f"ಮಳೆಗಾಲದಲ್ಲಿ {primary_station['water_level_post_m']}m ({int(primary_station['water_level_post_m']*3.28)} ಅಡಿ) | "
-            f"10 ವರ್ಷಗಳ ಪ್ರವೃತ್ತಿ: {primary_station['decadal_trend_m_yr']:+.2f} m/ವರ್ಷ"
-            if is_kn else
-            f"Water Table Depth: Pre-monsoon {primary_station['water_level_pre_m']}m ({int(primary_station['water_level_pre_m']*3.28)} ft) | "
-            f"Post-monsoon {primary_station['water_level_post_m']}m ({int(primary_station['water_level_post_m']*3.28)} ft) | "
-            f"10-Year Decadal Trend: {primary_station['decadal_trend_m_yr']:+.2f} m/yr"
-        )
-    with col_wris2:
-        st.markdown(
-            f"[🌐 {'ಅಧಿಕೃತ ಪೋರ್ಟಲ್' if is_kn else 'India-WRIS Portal'}](https://indiawris.gov.in/wris/#/groundWater)"
-        )
-        st.caption("Ministry of Jal Shakti, GoI")
-
-# --- 4 KEY STATS ROW ---
-col_m1, col_m2, col_m3, col_m4 = st.columns(4)
-
-with col_m1:
-    with st.container(border=True):
-        st.markdown(f"**{'ನೀರು ಸಿಗುವ ನಿಖರ ಆಳ' if is_kn else 'Recommended Depth Range'}**")
-        st.markdown(f"### {res['est_min_ft']} - {res['est_max_ft']} {'ಅಡಿ {ft}' if is_kn else 'feet'}")
-        st.caption(f"{int(res['est_min_ft']*0.3048)} - {int(res['est_max_ft']*0.3048)} ಮೀಟರ್ ({int(res['est_min_ft']*0.3048)}-{int(res['est_max_ft']*0.3048)}m)" if is_kn else f"{int(res['est_min_ft']*0.3048)} - {int(res['est_max_ft']*0.3048)} meters")
-
-with col_m2:
-    with st.container(border=True):
-        st.markdown(f"**{'ನೀರಿನ ಜಲಬಲ (ಹೊರಹರಿವು)' if is_kn else 'Water Force & Yield'}**")
-        st.markdown(f"### {res['yield_inches']} {'ಇಂಚು ನೀರು' if is_kn else 'Inches'}")
-        st.caption(f"{res['yield_lpm']} LPM ({res['rec_pump_hp']})")
-
-with col_m3:
-    with st.container(border=True):
-        st.markdown(f"**{'ವೈಜ್ಞಾನಿಕ ಖಾತರಿ ಪ್ರಮಾಣ' if is_kn else 'Scientific Assurance %'}**")
-        st.markdown(f"### {res['final_prob']}%")
-        st.caption(res["prob_category_kn"] if is_kn else res["prob_category"])
-
-with col_m4:
-    with st.container(border=True):
-        st.markdown(f"**{'ಅಂತರ್ಜಲ ಬಳಕೆ ವರ್ಗ' if is_kn else 'CGWB Taluk Status'}**")
-        st.markdown(f"### {res['cgwb_status_kn'].split('{')[0].strip() if is_kn else res['cgwb_status']}")
-        st.caption(f"ಬಳಕೆ ಪ್ರಮಾಣ: {res['extraction_pct']}%" if is_kn else f"Extraction: {res['extraction_pct']}%")
-
-# ==============================================================================
-# CADASTRAL SURVEY VERIFICATION & 100% ASSURED PROTOCOL CARD
-# ==============================================================================
-cad_info = res.get("cadastral_info")
-if cad_info and cad_info.get("valid"):
-    with st.container(border=True):
-        st.markdown(
-            "### 🎯 " + (
-                f"100% ಖಾತರಿ ಪಾಯಿಂಟ್ & ಕಂದಾಯ ಸರ್ವೆ ನಕ್ಷೆ ದೃಢೀಕರಣ: **{cad_info['display_code']}**"
-                if is_kn else
-                f"100% Assured Location & Cadastral Verification: **{cad_info['display_code']}**"
-            )
-        )
-        cad_c1, cad_c2, cad_c3, cad_c4 = st.columns(4)
-        with cad_c1:
-            st.markdown(f"**{'ಸರ್ವೆ ನಂಬರ್ {Survey No}:' if is_kn else 'Survey Number:'}**")
-            st.markdown(f"### {cad_info['survey_no']}")
-            st.caption(f"ಹಿಸ್ಸಾ: {cad_info['hissa'] or 'ಮುಖ್ಯ ಖಾತೆ'}" if is_kn else f"Hissa: {cad_info['hissa'] or 'Main'}")
-        with cad_c2:
-            st.markdown(f"**{'ಜಮೀನಿನ ವಲಯ {Sector}:' if is_kn else 'Cadastral Sector:'}**")
-            st.markdown(f"### {cad_info['sector_kn'].split('{')[0].strip() if is_kn else cad_info['sector_en']}")
-            st.caption(f"ಗ್ರಾಮ ಕೇಂದ್ರದಿಂದ ~{cad_info['distance_m']}m" if is_kn else f"~{cad_info['distance_m']}m from village center")
-        with cad_c3:
-            st.markdown(f"**{'ಆಧಾರ ಗಡಿಕಲ್ಲು {Anchor}:' if is_kn else 'Boundary Stone Anchor:'}**")
-            st.markdown(f"**{cad_info['boundary_stone_ref_kn'].split('{')[0].strip() if is_kn else cad_info['boundary_stone_ref_en']}**")
-            st.caption("ಭೌತಿಕ ಅಳತೆಗೆ ಅಧಿಕೃತ ಗಡಿ ಕಲ್ಲು" if is_kn else "Official boundary stone for tape measurement")
-        with cad_c4:
-            st.markdown(f"**{'ಖಾತರಿ ಪ್ರೋಟೋಕಾಲ್:' if is_kn else 'Assurance Protocol:'}**")
-            st.markdown("### 100% ಖಾತರಿ" if is_kn else "### 100% Assured")
-            st.caption("5-ಹಂತದ ವೈಜ್ಞಾನಿಕ ದೃಢೀಕರಣ" if is_kn else "5-Step Scientific Protocol")
-        
-        st.info(
-            "🎯 **100% ಖಾತರಿ ಪಾಯಿಂಟ್ ಪ್ರೋಟೋಕಾಲ್ {100% Assured Location Protocol}:**\n"
-            f"1. **ಕಂದಾಯ ನಕ್ಷೆಯ ಗಡಿ ಕಲ್ಲು:** ಸರ್ವೆ ನಂ. {cad_info['display_code']} ನ {cad_info['boundary_stone_ref_kn']}ಯಿಂದ ಟೇಪ್ ಅಳತೆ.\n"
-            "2. **ಉಪಗ್ರಹ ಶಿಲಾ ಬಿರುಕುಗಳ ಸಂಗಮ:** ಭಾರತ ಸರ್ಕಾರದ {CGWB} ಅಂತರ್ಜಲ ಮಾದರಿಯಂತೆ ನೈಸರ್ಗಿಕ ಜಲಾನಯನ ರೇಖೆಗಳ ಜೋಡಣೆ.\n"
-            "3. **ನೈಜ ಜಲಮಟ್ಟ ಹೊಂದಾಣಿಕೆ:** ಸಮೀಪದ India-WRIS ವೀಕ್ಷಣಾ ಬಾವಿಯ ಬೇಸಿಗೆ/ಮಳೆಗಾಲದ ದತ್ತಾಂಶ ಬಳಕೆ.\n"
-            "4. **ಮಣ್ಣಿಗೆ ತಕ್ಕಂತೆ ಕೇಸಿಂಗ್:** ನೀರು ಇಂಗುವುದನ್ನು ತಡೆಯಲು ಗಟ್ಟಿ ಬಂಡೆಯವರೆಗೆ ಕೇಸಿಂಗ್ ಪೈಪ್ ಶಿಫಾರಸು.\n"
-            "5. **₹2,500 ದ್ವಿ-ಪಾಯಿಂಟ್ ರೆಸಿಸ್ಟಿವಿಟಿ:** ರಿಗ್ ಬರುವ ಮುನ್ನ ಗೂಟದ ಮೇಲೆ ಜಲಭೂವಿಜ್ಞಾನಿಗಳಿಂದ ಅಂತಿಮ ವಿದ್ಯುತ್ ರೋಧಕತೆ ಪರೀಕ್ಷೆ."
-            if is_kn else
-            "🎯 **100% Assured Borewell Protocol:**\n"
-            f"1. **Cadastral Boundary Stone:** Tape measurement anchored to {cad_info['boundary_stone_ref_en']} of Sy No. {cad_info['display_code']}.\n"
-            "2. **Lineament Fracture Intersection:** Bedrock fracture convergence based on Central Ground Water Board models.\n"
-            "3. **Empirical India-WRIS Water Table:** Integrated seasonal water depth and decadal trends.\n"
-            "4. **Soil-Matched Casing Pipe:** Casing depth tailored to local soil mantle down to hard bedrock.\n"
-            "5. **Pre-Drill Electrical Sounding:** Final Rs 2,500 2-point resistivity test before mobilizing drilling rigs."
-        )
-
-# ==============================================================================
-# EXACT BOREWELL POINTS & FIELD MARKS SECTION
-# ==============================================================================
-st.markdown("---")
-loc_caption = ""
-if "district" in locals() and district:
-    sy_label = f" (Sy. No: {active_survey_no})" if active_survey_no else ""
-    loc_caption = f" | 📍 **{DISTRICTS_KN.get(district, district)} ({district}){sy_label}**"
-
-st.markdown(
-    f"### 🎯 {'ನಿಮ್ಮ ಜಮೀನಿನಲ್ಲಿ ನಿಖರ ಬೋರ್‌ವೆಲ್ ಪಾಯಿಂಟ್‌ಗಳು & ಸ್ಥಳ ಗುರುತುಗಳು' if is_kn else 'Exact Prospective Borewell Points & Field Marks on Your Land'}"
-)
-st.markdown(
-    f"💡 *{'ನಿಮ್ಮ ಜಮೀನಿನ ಜಿಪಿಎಸ್ ಸ್ಥಳ' if is_kn else 'Based on your field GPS coordinates'} "
-    f"(`{res['user_lat']:.6f}° N, {res['user_lon']:.6f}° E`){loc_caption}, "
-    f"{'ಭೂಮಿಯ ಇಳಿಜಾರು ಮತ್ತು ಭಾರತ ಸರ್ಕಾರದ {India-WRIS / CGWB} ಅಂತರ್ಜಲ ಶಿಲಾ ಬಿರುಕುಗಳ (Secondary Fracture Lineaments) ಸಂಗಮ ಮಾದರಿಯ ಆಧಾರದ ಮೇಲೆ ನಿಮ್ಮ ಜಮೀನಿನಲ್ಲಿ ಗುರುತಿಸಲಾದ ನಿಖರ ಪಾಯಿಂಟ್‌ಗಳು ಕೆಳಗಿವೆ:' if is_kn else 'topography, and CGWB bedrock lineament convergence models, here are the exact prospective borewell points on your plot:'}*"
-)
-
-for pt in exact_points:
-    is_p1 = (pt["point_id"] == 1)
-    is_p3 = (pt["point_id"] == 3)
-
-    with st.container(border=True):
-        col_hdr1, col_hdr2 = st.columns([3, 1.2])
-        with col_hdr1:
-            st.markdown(f"#### {pt['name_kn'] if is_kn else pt['name_en']}")
-            st.markdown(
-                f"<span style='background:{pt['badge_color']}; color:#ffffff; padding:0.25rem 0.75rem; border-radius:12px; font-weight:bold; font-size:0.85rem;'>"
-                f"{pt['tag_kn'] if is_kn else pt['tag_en']} — {'ಗ್ರೇಡ್:' if is_kn else 'Grade:'} {pt['grade']}</span>",
-                unsafe_allow_html=True
-            )
-        with col_hdr2:
-            st.link_button(
-                f"🧭 {'ಗೂಗಲ್ ಮ್ಯಾಪ್‌ನಲ್ಲಿ ನಡೆಯಿರಿ' if is_kn else 'Navigate in Google Maps'}",
-                pt["nav_url"],
-                use_container_width=True
-            )
-
-        st.markdown("<br>", unsafe_allow_html=True)
-        # 4 key data columns for each point
-        d1, d2, d3, d4 = st.columns(4)
-        with d1:
-            st.markdown(f"**📍 {'ನಿಖರ ಜಿಪಿಎಸ್ ನಿರ್ದೇಶಾಂಕಗಳು' if is_kn else 'Exact GPS Coordinates'}**")
-            st.code(f"{pt['lat']:.6f}° N\n{pt['lon']:.6f}° E", language=None)
-        with d2:
-            st.markdown(f"**📏 {'ಜಮೀನಿನಲ್ಲಿ ದಿಕ್ಕು & ಅಂತರ' if is_kn else 'Direction & Distance'}**")
-            st.markdown(f"### {pt['distance_m']}m")
-            st.caption(pt["direction_kn"] if is_kn else pt["direction_en"])
-        with d3:
-            st.markdown(f"**🌊 {'ಅಂದಾಜು ಜಲಬಲ {Yield}' if is_kn else 'Estimated Yield'}**")
-            st.markdown(f"### {pt['yield_inches']}")
-            st.caption(pt["yield_lpm"] + f" ({pt['yield_force_kn'] if is_kn else pt['yield_force_en']})")
-        with d4:
-            st.markdown(f"**⛏️ {'ಜಲಸೆಲೆ ಸಿಗುವ ಆಳ' if is_kn else 'Aquifer Strike Depth'}**")
-            st.markdown(f"### {pt['main_strike_ft']}")
-            st.caption(f"1ನೇ ಸೆಲೆ: {pt['first_water_ft']}" if not is_p3 else "ಆಳ ಕೊರೆದರೂ ಅಪಾಯ")
-
-        st.markdown(
-            f"**🚩 {'ಜಮೀನಿನಲ್ಲಿ ಭೌತಿಕವಾಗಿ ಗುರುತು ಮಾಡುವುದು ಹೇಗೆ {Field Marking}:' if is_kn else 'Physical Field Marking Guide:'}** "
-            f"{pt['field_marking_kn'] if is_kn else pt['field_marking_en']}"
-        )
-        st.markdown(
-            f"🔬 **{'ಜಲಭೂವಿಜ್ಞಾನ ವಿವರಣೆ {Hydrogeology}:' if is_kn else 'Scientific Hydrogeology:'}** "
-            f"{pt['hydro_reason_kn'] if is_kn else pt['hydro_reason_en']}"
-        )
-
-# ==============================================================================
-# INTERACTIVE MAPS (STREAMLIT NATIVE MAP + ESRI SATELLITE HIGH RES)
-# ==============================================================================
-st.markdown("---")
-st.subheader("🗺️ " + ("ಜಮೀನಿನಲ್ಲಿ ಬೋರ್‌ವೆಲ್ ಪಾಯಿಂಟ್‌ಗಳ ನಕ್ಷೆ {Field & Borewell Points Map}" if is_kn else "Field & Borewell Points Map"))
-
-# Native fast map: 100% reliable across all devices and connections
-map_pts = [
-    {"lat": res["user_lat"], "lon": res["user_lon"]},
-    {"lat": exact_points[0]["lat"], "lon": exact_points[0]["lon"]},
-    {"lat": exact_points[1]["lat"], "lon": exact_points[1]["lon"]},
-    {"lat": exact_points[2]["lat"], "lon": exact_points[2]["lon"]},
-]
-st.map(pd.DataFrame(map_pts), latitude="lat", longitude="lon", zoom=16)
-st.caption(
-    "🎯 **ಪಾಯಿಂಟ್ 1 (ಪ್ರಮುಖ ಜಲಬಿಂದು)**, 📍 **ಪಾಯಿಂಟ್ 2 (ಪರ್ಯಾಯ ಜಲಬಿಂದು)**, ⚠️ **ಪಾಯಿಂಟ್ 3 (ಅಪಾಯಕಾರಿ ಬಂಡೆ)** ಮತ್ತು 🏡 **ಜಮೀನಿನ ಕೇಂದ್ರ**"
-    if is_kn else
-    "🎯 **Point 1 (Primary)**, 📍 **Point 2 (Alternate)**, ⚠️ **Point 3 (High Risk)**, and 🏡 **Field Center**"
-)
-
-with st.expander("🛰️ " + ("ಉಪಗ್ರಹ ಫೋಟೋ & ಜಮೀನಿನ ನಿಖರ ಪಾಯಿಂಟ್ ನಕ್ಷೆ {Satellite Field Map}" if is_kn else "Satellite Field Map & Exact Borewell Points"), expanded=True):
-    st.markdown(
-        f"*{'ಕೆಳಗಿನ ಉಪಗ್ರಹ ನಕ್ಷೆಯಲ್ಲಿ ನಿಮ್ಮ ಜಮೀನಿನ ಗಡಿ, ಪ್ರಮುಖ ಜಲಬಿಂದು (🎯 ಪಾಯಿಂಟ್ 1), ಪರ್ಯಾಯ ಜಲಬಿಂದು (📍 ಪಾಯಿಂಟ್ 2) ಮತ್ತು ಅಧಿಕ ಅಪಾಯದ ವಲಯವನ್ನು (⚠️ ಪಾಯಿಂಟ್ 3) ಪ್ರದರ್ಶಿಸಲಾಗಿದೆ:' if is_kn else 'Interactive satellite view showing your plot perimeter, Point 1 target, Point 2 alternate, and Point 3 avoid zone:'}*"
-    )
-    leaflet_html = generate_leaflet_map_html(
-        center_lat=res["user_lat"],
-        center_lon=res["user_lon"],
-        exact_points=exact_points,
-        primary_station=primary_station,
-        plot_acres=sel_acres,
-        is_kn=is_kn,
-        cadastral_info=res.get("cadastral_info")
-    )
-    components.html(leaflet_html, height=480)
-
-    # Comparative Table of all 3 points
-    st.markdown(f"**📋 {'ಪಾಯಿಂಟ್‌ಗಳ ಸಮಗ್ರ ಹೋಲಿಕೆ ಪಟ್ಟಿ {Points Comparative Overview}:' if is_kn else 'Candidate Points Comparative Overview:'}**")
-    pts_table = [
-        {
-            ("ಸ್ಥಳ / ಪಾಯಿಂಟ್" if is_kn else "Borewell Point"): pt["name_kn"] if is_kn else pt["name_en"],
-            ("ಅಕ್ಷಾಂಶ {Latitude}" if is_kn else "Latitude"): f"{pt['lat']:.6f}° N",
-            ("ರೇಖಾಂಶ {Longitude}" if is_kn else "Longitude"): f"{pt['lon']:.6f}° E",
-            ("ಅಂತರ & ದಿಕ್ಕು" if is_kn else "Distance & Bearing"): pt["direction_kn"] if is_kn else pt["direction_en"],
-            ("ಅಂದಾಜು ಜಲಬಲ" if is_kn else "Expected Water Force"): pt["yield_inches"],
-            ("ಖಾತರಿ %" if is_kn else "Assurance %"): f"{pt['assurance_pct']}%",
-            ("ಗ್ರೇಡ್" if is_kn else "Grade"): pt["grade"]
+    col_soil, col_moist = st.columns(2)
+    with col_soil:
+        soil_options = {
+            "red": "ಕೆಂಪು ಮಣ್ಣು {Red Sandy Loam}" if is_kn else "Red Sandy Loam",
+            "black": "ಕಪ್ಪು ಜೇಡಿ ಮಣ್ಣು {Black Clay}" if is_kn else "Deep Black Clay Soil",
+            "laterite": "ಜಂಬಿಟ್ಟಿಗೆ ಮಣ್ಣು {Laterite}" if is_kn else "Laterite Crust Soil",
+            "alluvial": "ಮೆಕ್ಕಲು ಮಣ್ಣು {River Alluvial}" if is_kn else "River Alluvial Soil",
         }
-        for pt in exact_points
-    ]
-    st.dataframe(pd.DataFrame(pts_table), use_container_width=True, hide_index=True)
-
-# --- WATER FORCE EXPLANATION & IRRIGATION CAPACITY ---
-with st.container(border=True):
-    ycol1, ycol2 = st.columns([2, 1])
-    with ycol1:
-        st.markdown(f"#### 🌊 {'ನೀರಿನ ಸಾಮರ್ಥ್ಯ & ನೀರಾವರಿ ವಿಸ್ತೀರ್ಣ {Water Force & Irrigation Capacity}:' if is_kn else 'Water Force & Irrigation Capacity:'}")
-        st.write(
-            f"- **ಅಂದಾಜು ನೀರಿನ ಜಲಬಲ:** **{res['yield_inches']} ಇಂಚು ನೀರು** ({res['yield_lpm']} ಲೀಟರ್/ನಿಮಿಷ - {res['yield_force_kn']})\n"
-            f"- **ಶಿಫಾರಸು ಮಾಡಿದ ಪಂಪ್:** **{res['rec_pump_hp']} ಸಬ್‌ಮರ್ಸಿಬಲ್ ಪಂಪ್‌ಸೆಟ್**\n"
-            f"- **ನೀರಾವರಿ ಮಾಡಬಹುದಾದ ವಿಸ್ತೀರ್ಣ:** **{res.get('drip_capacity_acres_kn', res['drip_capacity_acres'])}**"
-            if is_kn else
-            f"- **Estimated Water Discharge Force:** **{res['yield_inches']} Inches of Water** ({res['yield_lpm']} LPM - {res['yield_force_category']})\n"
-            f"- **Recommended Pump Set:** **{res['rec_pump_hp']} Submersible Pump**\n"
-            f"- **Feasible Irrigation Area:** **{res['drip_capacity_acres']}**"
+        soil_choice = st.selectbox(
+            "ಮಣ್ಣಿನ ವಿಧ {Soil Type}:" if is_kn else "Soil Profile:",
+            list(soil_options.keys()),
+            format_func=lambda x: soil_options[x],
+            index=0,
         )
-    with ycol2:
-        if res["final_prob"] >= 70:
-            st.success("✅ " + ("ಉತ್ತಮ ಜಲಬಲದ ನಿರೀಕ್ಷೆ" if is_kn else "High Water Force Expected"))
-        elif res["final_prob"] >= 50:
-            st.warning("⚠️ " + ("ಸಾಧಾರಣ ನೀರು - ಹನಿ ನೀರಾವರಿ ಸೂಕ್ತ" if is_kn else "Moderate Yield - Use Drip"))
-        else:
-            st.error("❌ " + ("ಕಡಿಮೆ ನೀರು - ಅಧಿಕ ಹಣಕಾಸಿನ ಅಪಾಯ" if is_kn else "Low Water Force - High Risk"))
-
-# --- FINANCIAL & BUDGETING METRIC ---
-with st.container(border=True):
-    bcol1, bcol2 = st.columns([2, 1])
-    with bcol1:
-        st.markdown(f"**💰 {'ಅಂದಾಜು ಒಟ್ಟು ಹೂಡಿಕೆ ವೆಚ್ಚ' if is_kn else 'Estimated Investment Budget'}**")
-        st.write(
-            f"ಕೊರೆಯುವ ವೆಚ್ಚ, {res['casing_ft']} ಅಡಿ ಕೇಸಿಂಗ್ ಪೈಪ್ ({res['casing_ft']}ft casing), ಸಬ್‌ಮರ್ಸಿಬಲ್ ಪಂಪ್ ಮತ್ತು ವಿದ್ಯುತ್ ಸಂಪರ್ಕ ಒಳಗೊಂಡಂತೆ:\n"
-            f"**₹{res['total_cost_min']:,} ರಿಂದ ₹{res['total_cost_max']:,}**"
-            if is_kn else
-            f"Includes drilling charges, {res['casing_ft']} ft heavy casing pipe, submersible pump set, and electrical fitting:\n"
-            f"**₹{res['total_cost_min']:,} to ₹{res['total_cost_max']:,}**"
-        )
-    with bcol2:
-        st.info(
-            f"**{'ಬೇಸಿಗೆ ಬತ್ತುವಿಕೆ ಅಪಾಯ:' if is_kn else 'Summer Dry Risk:'}**\n\n"
-            f"{res['summer_risk_kn'] if is_kn else res['summer_risk']}"
+    with col_moist:
+        moist_options = {
+            "normal": "ಸಾಮಾನ್ಯ ಭೂಮಿ {Normal}" if is_kn else "Normal Ground",
+            "green_moist": "ಹಸಿರು / ತೇವಾಂಶ / ಹುತ್ತ {Moist / Green Patch}" if is_kn else "Year-round Green / Damp / Termite Mounds",
+            "dry": "ಒಣ / ಕಲ್ಲಿನ ನೆಲ {Dry / Parched}" if is_kn else "Very Dry / Parched Surface",
+        }
+        moisture_choice = st.selectbox(
+            "ಮೇಲ್ಮೈ ತೇವಾಂಶ {Surface Moisture}:" if is_kn else "Surface Moisture / Vegetation:",
+            list(moist_options.keys()),
+            format_func=lambda x: moist_options[x],
+            index=0,
         )
 
-# --- HARD STOP WARNING (PREVENTS DEBT TRAP) ---
-st.warning(
-    f"🛑 **{'ಅತಿಯಾಗಿ ಕೊರೆಯುವುದನ್ನು ನಿಲ್ಲಿಸುವ ಮಿತಿ {Hard Stop Rule}:' if is_kn else 'Maximum Economic Drilling Stop Rule:'}** " +
-    (f"ನಿಮ್ಮ ಭಾಗದಲ್ಲಿ **{res['hard_stop_ft']} ಅಡಿಗಿಂತ** ಆಳವಾಗಿ ಕೊರೆಯಬೇಡಿ. ಈ ಆಳ ದಾಟಿದ ನಂತರ ಕಲ್ಲುಬಂಡೆಯಲ್ಲಿ ಬಿರುಕುಗಳು ಮುಚ್ಚಿಹೋಗುತ್ತವೆ. "
-     f"ಹೆಚ್ಚು ಆಳ ಕೊರೆದರೆ ಕೇವಲ ರಿಗ್ ಮಾಲೀಕರಿಗೆ ಹಣ ಪಾವತಿಸಬೇಕಾಗುತ್ತದೆಯೇ ಹೊರತು ನೀರು ಸಿಗುವ ಸಾಧ್ಯತೆ ಅತ್ಯಂತ ಕಡಿಮೆ."
-     if is_kn else
-     f"Do not drill beyond **{res['hard_stop_ft']} feet**. Deep secondary fracture permeability drops sharply beyond this depth in hard crystalline rock. Continuing past this limit substantially escalates debt with minimal chance of striking water.")
-)
-
-# --- 5 PRACTICAL FIELD MARKING STEPS ---
-with st.expander("🚩 " + ("ಜಮೀನಿನಲ್ಲಿ ನಿಖರ ಬೋರ್‌ವೆಲ್ ಪಾಯಿಂಟ್ ಗುರುತು ಮಾಡುವ 5 ಪ್ರಾಯೋಗಿಕ ಹಂತಗಳು {Field Marking Steps}" if is_kn else "5 Practical Steps to Physically Mark the Borewell Point on Your Field"), expanded=True):
-    st.markdown(
-        """
-        1. **🧭 ಮೊಬೈಲ್ ಜಿಪಿಎಸ್ ಅಥವಾ ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್ ಆನ್ ಮಾಡಿ:** ಮೇಲಿನ 'ಗೂಗಲ್ ಮ್ಯಾಪ್‌ನಲ್ಲಿ ನಡೆಯಿರಿ' ಬಟನ್ ಒತ್ತಿ, ನಿಮ್ಮ ಮೊಬೈಲ್ ಅನ್ನು ಹಿಡಿದುಕೊಂಡು ಪಾಯಿಂಟ್ 1 ತೋರಿಸುವ ನಿಖರ ಸ್ಥಳಕ್ಕೆ ನಡೆದು ಹೋಗಿ.
-        2. **📍 ಕಲ್ಲಿನ ಅಥವಾ ಮರದ ಗೂಟ ನೆಡಿ:** ತೋರಿಸಿದ ನಿಖರ ಅಕ್ಷಾಂಶ-ರೇಖಾಂಶಗಳ ಸ್ಥಳದಲ್ಲಿ 3 ಅಡಿ ಉದ್ದದ ಗಟ್ಟಿಯಾದ ಕಲ್ಲಿನ ಅಥವಾ ಮರದ ಗೂಟವನ್ನು 1 ಅಡಿ ಆಳಕ್ಕೆ ನೆಲದಲ್ಲಿ ನೆಡಿ.
-        3. **⚪ ಬಿಳಿ ಸುಣ್ಣದ ವೃತ್ತ ಎಳೆಯಿರಿ:** ಗೂಟದ ಸುತ್ತಲೂ 2 ಮೀಟರ್ (6 ಅಡಿ) ತ್ರಿಜ್ಯದಲ್ಲಿ ಬಿಳಿ ಸುಣ್ಣ ಅಥವಾ ಬಣ್ಣದಿಂದ ಸ್ಪಷ್ಟ ವೃತ್ತವನ್ನು ಎಳೆಯಿರಿ ಮತ್ತು ಗೂಟಕ್ಕೆ ಕೆಂಪು/ಹಳದಿ ರಿಬ್ಬನ್ ಕಟ್ಟಿ.
-        4. **📏 100 ಮೀಟರ್ ನಿಯಮ ಪಾಲಿಸಿ:** ಕರ್ನಾಟಕ ಅಂತರ್ಜಲ ಪ್ರಾಧಿಕಾರದ ಕಾಯ್ದೆಯಂತೆ ಪಕ್ಕದ ರೈತರ ಹಾಲಿ ಇರುವ ಬೋರ್‌ವೆಲ್‌ನಿಂದ ನಿಮ್ಮ ಪಾಯಿಂಟ್ ಕನಿಷ್ಠ 100 ಮೀಟರ್ (330 ಅಡಿ) ದೂರದಲ್ಲಿದೆಯೇ ಎಂದು ಟೇಪ್‌ನಿಂದ ಅಳೆದು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.
-        5. **🔬 ₹2,500 ಭೂಭೌತ ಸರ್ವೇ ಮಾಡಿಸಿ:** ಬೃಹತ್ ಡ್ರಿಲ್ಲಿಂಗ್ ರಿಗ್ ಕರೆಯುವ ಮೊದಲು, ಅಧಿಕೃತ ಜಲಭೂವಿಜ್ಞಾನಿಗಳಿಂದ {Certified Hydrogeologist} ಈ ಗುರುತು ಮಾಡಿದ ಗೂಟದ ಮೇಲೆ 2-ಪಾಯಿಂಟ್ ವಿದ್ಯುತ್ ರೋಧಕತೆ {Electrical Resistivity} ಪರೀಕ್ಷೆ ಮಾಡಿಸಿ ಬಂಡೆಯ ಬಿರುಕುಗಳನ್ನು ದೃಢೀಕರಿಸಿ. ₹2,500 ವೆಚ್ಚವು ನಿಮ್ಮ ₹2,00,000 ಹಣ ಬತ್ತಿದ ಬೋರ್‌ವೆಲ್ ಪಾಲಾಗುವುದನ್ನು ಸಂಪೂರ್ಣ ರಕ್ಷಿಸುತ್ತದೆ!
-        """ if is_kn else """
-        1. **🧭 Use Mobile GPS or Google Maps Navigation:** Click the 'Navigate in Google Maps' button above to walk directly to the Point 1 coordinates using your phone's GPS.
-        2. **📍 Plant a Physical Marker Peg:** Hammer a 3-foot wooden or granite stone peg 1 foot deep into the soil at the exact spot.
-        3. **⚪ Ring with White Lime:** Draw a 2-meter radius circle with white lime around the peg and tie a bright ribbon so drilling rig operators see the exact center.
-        4. **📏 Verify 100-Meter Distance:** Under the Karnataka Ground Water Act, verify that the marked spot is at least 100 meters (330 feet) away from any functioning neighbor borewell.
-        5. **🔬 Confirm with Rs 2,500 Resistivity Sounding:** Before mobilizing drilling rigs, have a certified hydrogeologist perform an Electrical Resistivity Sounding test directly on this peg. Spending Rs 2,500 upfront protects Rs 2,00,000 from dry borewell failure!
-        """
+    rock_options = {
+        "none": "ಬಂಡೆ ಕಾಣಿಸುವುದಿಲ್ಲ {Deep Soil Cover}" if is_kn else "No Exposed Rock (Soil Cover)",
+        "weathered": "ಶಿಥಿಲಗೊಂಡ ಬಿರುಕು ಬಂಡೆ {Weathered/Cracked}" if is_kn else "Weathered / Cracked Rock Visible",
+        "hard_boulder": "ಗಟ್ಟಿ ಒಂಟಿ ಬಂಡೆ ಹೊರಚಾಚಿದೆ {Massive Hard Rock}" if is_kn else "Massive Unjointed Hard Boulder",
+    }
+    rock_choice = st.selectbox(
+        "ಮೇಲ್ಮೈ ಶಿಲೆ {Surface Rock Observation}:" if is_kn else "Surface Rock Outcrop:",
+        list(rock_options.keys()),
+        format_func=lambda x: rock_options[x],
+        index=0,
     )
 
-# --- SCIENTIFIC CHECKLIST ---
-st.markdown("---")
-st.subheader("ಬೋರ್‌ವೆಲ್ ಕೊರೆಯುವ ಮುನ್ನ ರೈತರು ಅನುಸರಿಸಬೇಕಾದ ನಿಯಮಗಳು" if is_kn else "Pre-Drilling Scientific Action Checklist")
+    col_w1, col_w2 = st.columns(2)
+    with col_w1:
+        working_wells = st.slider(
+            "500m ಒಳಗೆ ನೀರಿರುವ ಬೋರ್‌ವೆಲ್" if is_kn else "Working borewells (<500m)",
+            min_value=0,
+            max_value=5,
+            value=1,
+        )
+        working_depth_ft = st.number_input(
+            "ಪಕ್ಕದ ಬೋರ್‌ನಲ್ಲಿ ನೀರು ಸಿಕ್ಕ ಆಳ (ft, ಗೊತ್ತಿದ್ದರೆ):" if is_kn else "Neighbor working well depth (ft, 0 if unknown):",
+            min_value=0,
+            max_value=1500,
+            value=0,
+            step=20,
+        )
+    with col_w2:
+        dry_wells = st.slider(
+            "500m ಒಳಗೆ ಬತ್ತಿದ ಬೋರ್‌ವೆಲ್" if is_kn else "Dry/failed borewells (<500m)",
+            min_value=0,
+            max_value=5,
+            value=0,
+        )
+        dry_depth_ft = st.number_input(
+            "ವಿಫಲ ಬೋರ್‌ವೆಲ್ ಕೊರೆದ ಆಳ (ft, ಗೊತ್ತಿದ್ದರೆ):" if is_kn else "Neighbor dry well depth (ft, 0 if unknown):",
+            min_value=0,
+            max_value=1500,
+            value=0,
+            step=20,
+        )
 
-with st.expander("🔬 1. ವೈಜ್ಞಾನಿಕ ಭೂಭೌತ ಸರ್ವೇ {Electrical Resistivity Survey} - ಯಾಕೆ ಮಾಡಿಸಬೇಕು?"):
-    st.markdown(
-        "ತೆಂಗಿನಕಾಯಿ ಅಥವಾ ವಾಟರ್ ಡೌಸಿಂಗ್ ವಿಧಾನವು ಕೇವಲ ನಂಬಿಕೆಯಾಗಿದ್ದು ಅದಕ್ಕೆ ಯಾವುದೇ ವೈಜ್ಞಾನಿಕ ಆಧಾರವಿಲ್ಲ.\n\n"
-        "- ಕೇವಲ **₹2,000 ರಿಂದ ₹3,000** ವೆಚ್ಚದಲ್ಲಿ ಅಧಿಕೃತ ಜಲಭೂವಿಜ್ಞಾನಿಯಿಂದ {Hydrogeologist} ವಿದ್ಯುತ್ ರೋಧಕತೆ ಪರೀಕ್ಷೆ {Resistivity Test} ಮಾಡಿಸಿ.\n"
-        "- ಇದು ನೆಲದೊಳಗೆ ಎಷ್ಟು ಅಡಿಯಲ್ಲಿ ಬಂಡೆಯ ಬಿರುಕುಗಳು {Fracture Zones} ಇವೆ ಎಂಬುದನ್ನು ಖಚಿತವಾಗಿ ಹೇಳುತ್ತದೆ.\n"
-        "- **₹2,00,000 ಬೋರ್‌ವೆಲ್ ಹಣ ವ್ಯರ್ಥವಾಗುವುದನ್ನು ₹2,500 ಸರ್ವೇ ರಕ್ಷಿಸುತ್ತದೆ.**"
-        if is_kn else
-        "Traditional water divining carries zero geological proof and often leads to dry bores.\n\n"
-        "- Invest **Rs 2,000 to Rs 3,000** in a certified hydrogeologist's Electrical Resistivity Survey.\n"
-        "- The survey accurately detects depth to fractured saturated zones before moving heavy drilling rigs.\n"
-        "- Spending Rs 2,500 upfront protects Rs 2,00,000 of hard-earned money and prevents debt traps."
+    water_body = st.checkbox(
+        "500 ಮೀಟರ್ ಒಳಗೆ ಕೆರೆ, ಹಳ್ಳ ಅಥವಾ ಕಾಲುವೆ ಇದೆ" if is_kn else "Lake, stream, pond or canal within 500m",
+        value=False,
     )
 
-with st.expander("🌧️ 2. ಬೋರ್‌ವೆಲ್ ಮಳೆನೀರು ಮರುಪೂರಣ ಗುಂಡಿ {Rainwater Recharge Pit}"):
-    st.markdown(
-        f"ಬೇಸಿಗೆಯಲ್ಲಿ ನಿಮ್ಮ ಬೋರ್‌ವೆಲ್ ಬತ್ತಿಹೋಗದಂತೆ ತಡೆಯಲು ಮರುಪೂರಣ ಗುಂಡಿ ಅತ್ಯಗತ್ಯ. ನಿಮ್ಮ ಪ್ರದೇಶದಲ್ಲಿ ಬೇಸಿಗೆಯಲ್ಲಿ ಸರಾಸರಿ **{res['summer_drop_ft']} ಅಡಿ** ನೀರಿನ ಮಟ್ಟ ಕುಸಿಯುತ್ತದೆ.\n\n"
-        "**ನಿರ್ಮಾಣ ಹಂತಗಳು:**\n"
-        "1. ಬೋರ್‌ವೆಲ್ ಕೇಸಿಂಗ್ ಪೈಪ್‌ನ ಸುತ್ತಲೂ 10x10 ಅಡಿ ಅಗಲ ಹಾಗೂ 8 ಅಡಿ ಆಳದ ಗುಂಡಿ ತೋಡಿ.\n"
-        "2. ಕೇಸಿಂಗ್ ಪೈಪ್‌ಗೆ ಸಣ್ಣ ರಂಧ್ರಗಳನ್ನು ಕೊರೆದು ಜಾಲರಿ ಬಟ್ಟೆ {Nylon Mesh} ಸುತ್ತಿ.\n"
-        "3. ಕೆಳಗೆ ದೊಡ್ಡ ಜಲ್ಲಿಕಲ್ಲು (40mm), ಮಧ್ಯ ಸಣ್ಣ ಜಲ್ಲಿ (20mm) ಮತ್ತು ಮೇಲೆ ದಪ್ಪ ಮರಳು ತುಂಬಿ.\n"
-        "4. ಮಳೆಗಾಲದ ಮಳೆನೀರು ಈ ಫಿಲ್ಟರ್ ಮೂಲಕ ಹಾದು ನೇರವಾಗಿ ಭೂಮಿಯ ಆಳದ ಬಿರುಕುಗಳನ್ನು ತಲುಪುತ್ತದೆ."
-        if is_kn else
-        f"Prevent your borewell from drying out in summer. Average summer water drop in this hydrograph zone is **{res['summer_drop_ft']} ft**.\n\n"
-        "**Construction Steps:**\n"
-        "1. Dig a 10x10 ft pit, 8 ft deep around the borewell casing.\n"
-        "2. Drill micro-perforations into casing pipe and wrap tightly with nylon mesh.\n"
-        "3. Layer coarse gravel (40mm) at bottom, medium gravel (20mm) in middle, and coarse sand on top.\n"
-        "4. Monsoon runoff filters into the pit and directly replenishes deep aquifer fractures."
+if is_ready_to_analyze:
+    # --- RUN HYDROGEOLOGICAL & BOREWELL CALCULATION ---
+    res = borewell_model.calculate_borewell_feasibility(
+        district=detected_district,
+        topography=topo_choice,
+        nearby_working=working_wells,
+        nearby_dry=dry_wells,
+        has_water_body=water_body,
+        soil_type=soil_choice,
+        custom_lat=custom_lat,
+        custom_lon=custom_lon,
+        survey_no=active_survey_no,
+        land_acres=sel_acres,
+        location_mode=location_mode,
+        gps_points=gps_points_active,
+        nearby_working_depth_ft=working_depth_ft if working_depth_ft > 0 else None,
+        nearby_dry_depth_ft=dry_depth_ft if dry_depth_ft > 0 else None,
+        surface_moisture=moisture_choice,
+        rock_outcrop=rock_choice,
+        use_isro_bhuvan=True,
     )
 
-with st.expander("🏛️ 3. ಗಂಗಾ ಕಲ್ಯಾಣ ಯೋಜನೆ {Ganga Kalyana Yojana} - ಉಚಿತ ಬೋರ್‌ವೆಲ್ ಸೌಲಭ್ಯ"):
+    exact_points = res["exact_points"]
+    primary_station = res["primary_station"]
+    bhuvan = res.get("isro_bhuvan") or {}
+
+    # --- GOVERNMENT ISRO BHUVAN + INDIA-WRIS OBSERVATION SOURCE BANNER ---
+    st.markdown("---")
+    col_src1, col_src2 = st.columns(2)
+
+    with col_src1:
+        with st.container(border=True):
+            st.markdown(
+                f"🛰️ **{'ಇಸ್ರೋ ಭುವನ್-ಭೂಜಲ್ {ISRO Bhuvan-Bhujal 1:50,000}:' if is_kn else 'ISRO Bhuvan-Bhujal Satellite Hydrogeology:'}**"
+            )
+            if bhuvan.get("available"):
+                geom_txt = bhuvan.get("geomorphology") or "Mapped"
+                lith_txt = bhuvan.get("lithology") or primary_station["aquifer_rock"]
+                st.markdown(f"**{bhuvan.get('prospect_kn' if is_kn else 'prospect_en')}**")
+                st.caption(f"Geomorphology: `{geom_txt}` | Rock: `{lith_txt}`")
+                lin = bhuvan.get("nearest_lineament")
+                if lin:
+                    st.success(
+                        f"⚡ {'ಹತ್ತಿರದ ಶಿಲಾ ಬಿರುಕು ರೇಖೆ:' if is_kn else 'Nearest ISRO Fracture Lineament:'} "
+                        f"**{int(lin['distance_m'])} m** ({int(lin['bearing_deg'])}°) — {lin.get('sub_stru')}"
+                    )
+                else:
+                    st.caption(
+                        "5 ಕಿ.ಮೀ ವ್ಯಾಪ್ತಿಯಲ್ಲಿ ಪ್ರಮುಖ ಇಸ್ರೋ ಲೈನ್‌ಮೆಂಟ್ ಗುರುತಿಲ್ಲ."
+                        if is_kn
+                        else "No major ISRO-mapped lineament within 5 km search radius."
+                    )
+            else:
+                st.markdown(f"**{bhuvan.get('prospect_kn' if is_kn else 'prospect_en')}**")
+                st.caption(
+                    "ಲೈವ್ ಇಸ್ರೋ ಭುವನ್ ಸಂಪರ್ಕ ಸಿಗದ ಕಾರಣ CGWB/India-WRIS ಆಧಾರ ಬಳಸಲಾಗಿದೆ."
+                    if is_kn
+                    else "Using local CGWB / India-WRIS baseline (ISRO Bhuvan WMS unavailable or outside coverage)."
+                )
+            st.markdown(
+                f"[🌐 {'ಇಸ್ರೋ ಭುವನ್-ಭೂಜಲ್ ಪೋರ್ಟಲ್' if is_kn else 'Open ISRO Bhuvan-Bhujal'}](https://bhuvan-app1.nrsc.gov.in/gwis/)"
+            )
+
+    with col_src2:
+        with st.container(border=True):
+            st.markdown(
+                f"🏛️ **{'ಭಾರತ ಸರ್ಕಾರದ ವೀಕ್ಷಣಾ ಕೇಂದ್ರ {India-WRIS / CGWB}:' if is_kn else 'India-WRIS / CGWB Observation Station:'}**"
+            )
+            st.markdown(
+                f"**{primary_station['station_name_kn'] if is_kn else primary_station['station_name']}** "
+                f"(`{primary_station['cgwb_well_id']}`) | {'ಅಂತರ:' if is_kn else 'Distance:'} **{res['distance_to_station_km']} km**"
+            )
+            st.caption(
+                f"ಅಂತರ್ಜಲ ಮಟ್ಟ: ಬೇಸಿಗೆ {primary_station['water_level_pre_m']}m ({int(primary_station['water_level_pre_m']*3.28)} ft) | "
+                f"ಮಳೆಗಾಲ {primary_station['water_level_post_m']}m ({int(primary_station['water_level_post_m']*3.28)} ft) | "
+                f"ಪ್ರವೃತ್ತಿ: {primary_station['decadal_trend_m_yr']:+.2f} m/yr"
+                if is_kn
+                else
+                f"Water Table: Pre-monsoon {primary_station['water_level_pre_m']}m ({int(primary_station['water_level_pre_m']*3.28)} ft) | "
+                f"Post-monsoon {primary_station['water_level_post_m']}m ({int(primary_station['water_level_post_m']*3.28)} ft) | "
+                f"10-Yr Trend: {primary_station['decadal_trend_m_yr']:+.2f} m/yr"
+            )
+            st.markdown(
+                f"[🌐 {'India-WRIS ಪೋರ್ಟಲ್' if is_kn else 'Open India-WRIS Portal'}](https://indiawris.gov.in/wris/#/groundWater)"
+            )
+            wris_live = res.get("wris_live") or {}
+            if wris_live.get("available"):
+                st.success(
+                    (
+                        f"📡 **ಲೈವ್ CGWB ಟೆಲಿಮೆಟ್ರಿ ({wris_live['stationCode']}):** "
+                        f"{wris_live['stationName']} ({wris_live['distance_km']} km) — "
+                        f"ನೀರಿನ ಮಟ್ಟ: **{wris_live['water_depth_m']}m** ({wris_live['dataTime']})"
+                        if is_kn
+                        else
+                        f"📡 **Live CGWB Telemetry ({wris_live['stationCode']}):** "
+                        f"{wris_live['stationName']} ({wris_live['distance_km']} km) — "
+                        f"Depth to water: **{wris_live['water_depth_m']}m** ({wris_live['dataTime']})"
+                    )
+                )
+
+    # --- 4 KEY STATS ROW ---
+    col_m1, col_m2, col_m3, col_m4 = st.columns(4)
+
+    with col_m1:
+        with st.container(border=True):
+            st.markdown(f"**{'ನೀರು ಸಿಗುವ ಅಂದಾಜು ಆಳ' if is_kn else 'Estimated Depth Range'}**")
+            st.markdown(f"### {res['est_min_ft']} - {res['est_max_ft']} {'ಅಡಿ {ft}' if is_kn else 'feet'}")
+            st.caption(f"{int(res['est_min_ft']*0.3048)} - {int(res['est_max_ft']*0.3048)} m")
+
+    with col_m2:
+        with st.container(border=True):
+            st.markdown(f"**{'ನೀರಿನ ಜಲಬಲ {Yield}' if is_kn else 'Water Force & Yield'}**")
+            st.markdown(f"### {res['yield_inches']} {'ಇಂಚು' if is_kn else 'Inches'}")
+            st.caption(f"{res['yield_lpm']} LPM ({res['rec_pump_hp']})")
+
+    with col_m3:
+        with st.container(border=True):
+            st.markdown(f"**{'ವೈಜ್ಞಾನಿಕ ಸಾಧ್ಯತೆ %' if is_kn else 'Scientific Probability'}**")
+            st.markdown(f"### {res['final_prob']}%")
+            st.caption(res["prob_category_kn"] if is_kn else res["prob_category"])
+
+    with col_m4:
+        with st.container(border=True):
+            st.markdown(f"**{'CGWB ತಾಲೂಕು ಸ್ಥಿತಿ' if is_kn else 'CGWB Taluk Status'}**")
+            st.markdown(f"### {res['cgwb_status_kn'].split('{')[0].strip() if is_kn else res['cgwb_status']}")
+            st.caption(f"ಬಳಕೆ: {res['extraction_pct']}%" if is_kn else f"Extraction: {res['extraction_pct']}%")
+
+    st.info("ℹ️ " + (res["confidence_note_kn"] if is_kn else res["confidence_note_en"]))
+
+    # ==============================================================================
+    # CADASTRAL SURVEY VERIFICATION (ONLY IN COORDINATES MODE WHEN SURVEY NO GIVEN)
+    # ==============================================================================
+    cad_info = res.get("cadastral_info")
+    if cad_info and cad_info.get("valid"):
+        with st.container(border=True):
+            st.markdown(
+                "### 🪨 "
+                + (
+                    f"ಕಂದಾಯ ಸರ್ವೆ ನಕ್ಷೆ ಉಲ್ಲೇಖ: **{cad_info['display_code']}**"
+                    if is_kn
+                    else f"Cadastral Survey Reference: **{cad_info['display_code']}**"
+                )
+            )
+            cad_c1, cad_c2, cad_c3 = st.columns(3)
+            with cad_c1:
+                st.markdown(f"**{'ಸರ್ವೆ ನಂಬರ್:' if is_kn else 'Survey Number:'}** {cad_info['display_code']}")
+            with cad_c2:
+                st.markdown(f"**{'ವಲಯ:' if is_kn else 'Sector:'}** {cad_info['sector_kn'] if is_kn else cad_info['sector_en']}")
+            with cad_c3:
+                st.markdown(
+                    f"**{'ಗಡಿ ಕಲ್ಲು:' if is_kn else 'Boundary Stone:'}** "
+                    f"{cad_info['boundary_stone_ref_kn'] if is_kn else cad_info['boundary_stone_ref_en']}"
+                )
+
+    # ==============================================================================
+    # EXACT BOREWELL POINTS & FIELD MARKS SECTION
+    # ==============================================================================
+    st.markdown("---")
     st.markdown(
-        "ಕರ್ನಾಟಕ ಸರ್ಕಾರದ ಹಿಂದುಳಿದ ವರ್ಗಗಳ ಕಲ್ಯಾಣ ಇಲಾಖೆ ಹಾಗೂ ನಿಗಮಗಳಿಂದ ಸಣ್ಣ ಮತ್ತು ಅತಿ ಸಣ್ಣ ರೈತರಿಗೆ ಉಚಿತ ಬೋರ್‌ವೆಲ್ ಸೌಲಭ್ಯ ಒದಗಿಸಲಾಗುತ್ತದೆ.\n\n"
-        "- **ಅರ್ಹತೆ:** ಸಣ್ಣ/ಅತಿ ಸಣ್ಣ ರೈತರು (1.20 ರಿಂದ 5 ಎಕರೆ ಒಣಭೂಮಿ).\n"
-        "- **ಸೌಲಭ್ಯ:** ಬೋರ್‌ವೆಲ್ ಕೊರೆಯುವುದು, ಕೇಸಿಂಗ್ ಪೈಪ್, ಪಂಪ್‌ಸೆಟ್ ಅಳವಡಿಕೆ ಮತ್ತು ವಿದ್ಯುದ್ದೀಕರಣ ಸಂಪೂರ್ಣ ಉಚಿತ.\n"
-        "- **ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ಸ್ಥಳ:** ಗ್ರಾಮ ಒನ್ {Grama One} ಅಥವಾ [sevasindhu.karnataka.gov.in](https://sevasindhu.karnataka.gov.in) ಪೋರ್ಟಲ್."
-        if is_kn else
-        "Government of Karnataka provides free community/individual irrigation borewells for eligible small and marginal farmers.\n\n"
-        "- **Eligibility:** Small/marginal farmers (1.20 to 5 acres dryland).\n"
-        "- **Benefit:** Free drilling, casing pipe, submersible pump set, and electrical grid energization.\n"
-        "- **Where to Apply:** Grama One centres or Seva Sindhu portal (sevasindhu.karnataka.gov.in)."
+        f"### 🎯 {'ಜಮೀನಿನಲ್ಲಿ ಶಿಫಾರಸು ಮಾಡಿದ ಬೋರ್‌ವೆಲ್ ಪಾಯಿಂಟ್‌ಗಳು' if is_kn else 'Recommended Borewell Points on Your Field'}"
+    )
+    mode_desc = (
+        ("ರೈತರ ಲೈವ್ ಜಿಪಿಎಸ್ + ಜಮೀನು ಮಾಹಿತಿ" if is_kn else "Farmer Live Mobile GPS + Field Inputs")
+        if location_mode == "gps"
+        else ("ಅಂಟಿಸಿದ ನಿರ್ದೇಶಾಂಕಗಳು" if is_kn else "Pasted Coordinates")
+    )
+    st.caption(
+        f"📍 {mode_desc}: `{res['user_lat']:.6f}° N, {res['user_lon']:.6f}° E` | "
+        f"{DISTRICTS_KN.get(res['district'], res['district'])} ({res['district']})"
     )
 
-with st.expander("🪨 4. ಈ ವಲಯದ ಭೂಗರ್ಭ ಶಿಲಾ ರಚನೆ {Aquifer Lithology}"):
-    st.markdown(
-        f"**ಶಿಲಾ ವಿಧ:** {res['aquifer_type_kn'] if is_kn else res['aquifer_type']}\n\n"
-        f"**ವೈಜ್ಞಾನಿಕ ವಿವರ:** {res['notes_kn'] if is_kn else res['notes_en']}"
+    for pt in exact_points:
+        is_p3 = (pt["point_id"] == 3)
+        with st.container(border=True):
+            col_hdr1, col_hdr2 = st.columns([3, 1.2])
+            with col_hdr1:
+                st.markdown(f"#### {pt['name_kn'] if is_kn else pt['name_en']}")
+                st.markdown(
+                    f"<span style='background:{pt['badge_color']}; color:#ffffff; padding:0.25rem 0.75rem; border-radius:12px; font-weight:bold; font-size:0.85rem;'>"
+                    f"{pt['tag_kn'] if is_kn else pt['tag_en']} — {'ಗ್ರೇಡ್:' if is_kn else 'Grade:'} {pt['grade']}</span>",
+                    unsafe_allow_html=True,
+                )
+            with col_hdr2:
+                st.link_button(
+                    f"🧭 {'ಗೂಗಲ್ ಮ್ಯಾಪ್‌ನಲ್ಲಿ ನಡೆಯಿರಿ' if is_kn else 'Navigate in Google Maps'}",
+                    pt["nav_url"],
+                    width="stretch",
+                )
+
+            st.markdown("<br>", unsafe_allow_html=True)
+            d1, d2, d3, d4 = st.columns(4)
+            with d1:
+                st.markdown(f"**📍 {'ನಿಖರ ಜಿಪಿಎಸ್ ನಿರ್ದೇಶಾಂಕಗಳು' if is_kn else 'Exact Coordinates'}**")
+                st.code(f"{pt['lat']:.6f}° N\n{pt['lon']:.6f}° E", language=None)
+            with d2:
+                st.markdown(f"**📏 {'ದಿಕ್ಕು & ಅಂತರ' if is_kn else 'Direction & Distance'}**")
+                st.markdown(f"### {pt['distance_m']}m")
+                st.caption(pt["direction_kn"] if is_kn else pt["direction_en"])
+            with d3:
+                st.markdown(f"**🌊 {'ಅಂದಾಜು ಜಲಬಲ {Yield}' if is_kn else 'Estimated Yield'}**")
+                st.markdown(f"### {pt['yield_inches_kn'] if is_kn else pt['yield_inches_en']}")
+                st.caption(pt["yield_lpm"] + f" ({pt['yield_force_kn'] if is_kn else pt['yield_force_en']})")
+            with d4:
+                st.markdown(f"**⛏️ {'ಜಲಸೆಲೆ ಸಿಗುವ ಆಳ' if is_kn else 'Aquifer Strike Depth'}**")
+                st.markdown(f"### {pt['main_strike_ft_kn'] if is_kn else pt['main_strike_ft_en']}")
+                first_lbl = f"1ನೇ ಸೆಲೆ: {pt['first_water_ft_kn']}" if is_kn else f"1st Strike: {pt['first_water_ft_en']}"
+                avoid_lbl = "ಆಳ ಕೊರೆದರೂ ಅಪಾಯ" if is_kn else "High dry-hole risk"
+                st.caption(first_lbl if not is_p3 else avoid_lbl)
+
+            st.markdown(
+                f"**🚩 {'ಜಮೀನಿನಲ್ಲಿ ಗುರುತು ಮಾಡುವ ವಿಧಾನ {Field Marking}:' if is_kn else 'Physical Field Marking Guide:'}** "
+                f"{pt['field_marking_kn'] if is_kn else pt['field_marking_en']}"
+            )
+            st.markdown(
+                f"🔬 **{'ಜಲಭೂವಿಜ್ಞಾನ ವಿವರಣೆ {Hydrogeology}:' if is_kn else 'Scientific Hydrogeology:'}** "
+                f"{pt['hydro_reason_kn'] if is_kn else pt['hydro_reason_en']}"
+            )
+
+    # ==============================================================================
+    # INTERACTIVE MAPS (STREAMLIT NATIVE MAP + SATELLITE & ISRO BHUVAN WMS OVERLAYS)
+    # ==============================================================================
+    st.markdown("---")
+    st.subheader("🗺️ " + ("ಜಮೀನಿನ ಪಾಯಿಂಟ್‌ಗಳು & ಇಸ್ರೋ ಭುವನ್ ನಕ್ಷೆ {Field & ISRO Map}" if is_kn else "Field Points & ISRO Bhuvan Map"))
+
+    map_pts = [{"lat": res["user_lat"], "lon": res["user_lon"]}] + [
+        {"lat": p["lat"], "lon": p["lon"]} for p in exact_points
+    ] + [{"lat": p["lat"], "lon": p["lon"]} for p in gps_points_active]
+    st.map(pd.DataFrame(map_pts), latitude="lat", longitude="lon", zoom=16)
+
+    with st.expander(
+        "🛰️ " + ("ಉಪಗ್ರಹ ಚಿತ್ರ + ಇಸ್ರೋ ಭುವನ್ ಭೂರೂಪಶಾಸ್ತ್ರ & ಶಿಲಾ ಬಿರುಕು ನಕ್ಷೆ {Satellite + ISRO Overlay}" if is_kn else "Satellite Map with ISRO Bhuvan Hydrogeomorphology & Lineament Overlays"),
+        expanded=True,
+    ):
+        leaflet_html = generate_leaflet_map_html(
+            center_lat=res["user_lat"],
+            center_lon=res["user_lon"],
+            exact_points=exact_points,
+            plot_acres=res["farmer_inputs"]["land_acres"],
+            is_kn=is_kn,
+            cadastral_info=cad_info,
+            farmer_gps_points=gps_points_active,
+            plot_radius_override_m=(res.get("gps_summary") or {}).get("plot_radius_m"),
+        )
+        components.html(leaflet_html, height=490)
+
+        pts_table = [
+            {
+                ("ಸ್ಥಳ / ಪಾಯಿಂಟ್" if is_kn else "Borewell Point"): pt["name_kn"] if is_kn else pt["name_en"],
+                ("ಅಕ್ಷಾಂಶ {Latitude}" if is_kn else "Latitude"): f"{pt['lat']:.6f}° N",
+                ("ರೇಖಾಂಶ {Longitude}" if is_kn else "Longitude"): f"{pt['lon']:.6f}° E",
+                ("ಅಂತರ & ದಿಕ್ಕು" if is_kn else "Distance & Bearing"): pt["direction_kn"] if is_kn else pt["direction_en"],
+                ("ಅಂದಾಜು ಜಲಬಲ" if is_kn else "Expected Yield"): pt["yield_inches_kn"] if is_kn else pt["yield_inches_en"],
+                ("ಸಾಧ್ಯತೆ %" if is_kn else "Probability %"): f"{pt['assurance_pct']}%",
+                ("ಗ್ರೇಡ್" if is_kn else "Grade"): pt["grade"],
+            }
+            for pt in exact_points
+        ]
+        st.dataframe(pd.DataFrame(pts_table), width="stretch", hide_index=True)
+
+    # --- WATER FORCE & BUDGET ---
+    with st.container(border=True):
+        ycol1, ycol2 = st.columns([2, 1])
+        with ycol1:
+            st.markdown(
+                f"#### 🌊 {'ನೀರಿನ ಸಾಮರ್ಥ್ಯ & ನೀರಾವರಿ ವಿಸ್ತೀರ್ಣ {Water Force & Irrigation}:' if is_kn else 'Water Force & Irrigation Capacity:'}"
+            )
+            st.write(
+                f"- **ಅಂದಾಜು ನೀರಿನ ಜಲಬಲ:** **{res['yield_inches']} ಇಂಚು** ({res['yield_lpm']} LPM)\n"
+                f"- **ಶಿಫಾರಸು ಮಾಡಿದ ಪಂಪ್:** **{res['rec_pump_hp']} ಸಬ್‌ಮರ್ಸಿಬಲ್ ಪಂಪ್‌ಸೆಟ್**\n"
+                f"- **ನೀರಾವರಿ ವಿಸ್ತೀರ್ಣ:** **{res['drip_capacity_acres_kn']}**"
+                if is_kn
+                else
+                f"- **Estimated Water Discharge:** **{res['yield_inches']} Inches** ({res['yield_lpm']} LPM - {res['yield_force_category']})\n"
+                f"- **Recommended Pump:** **{res['rec_pump_hp']} Submersible Pump**\n"
+                f"- **Feasible Irrigation Area:** **{res['drip_capacity_acres']}**"
+            )
+        with ycol2:
+            if res["final_prob"] >= 70:
+                st.success("✅ " + ("ಉತ್ತಮ ಜಲಬಲದ ನಿರೀಕ್ಷೆ" if is_kn else "High Water Potential"))
+            elif res["final_prob"] >= 50:
+                st.warning("⚠️ " + ("ಸಾಧಾರಣ ನೀರು - ಹನಿ ನೀರಾವರಿ ಸೂಕ್ತ" if is_kn else "Moderate Potential - Use Drip"))
+            else:
+                st.error("❌ " + ("ಕಡಿಮೆ ನೀರು - ಅಧಿಕ ಹಣಕಾಸಿನ ಅಪಾಯ" if is_kn else "Low Potential - High Risk"))
+
+    with st.container(border=True):
+        bcol1, bcol2 = st.columns([2, 1])
+        with bcol1:
+            st.markdown(f"**💰 {'ಅಂದಾಜು ಒಟ್ಟು ಹೂಡಿಕೆ ವೆಚ್ಚ' if is_kn else 'Estimated Investment Budget'}**")
+            st.write(
+                f"ಕೊರೆಯುವ ವೆಚ್ಚ, {res['casing_ft']} ಅಡಿ ಕೇಸಿಂಗ್ ಪೈಪ್, ಪಂಪ್ ಮತ್ತು ವಿದ್ಯುತ್ ಸಂಪರ್ಕ ಒಳಗೊಂಡಂತೆ:\n"
+                f"**₹{res['total_cost_min']:,} ರಿಂದ ₹{res['total_cost_max']:,}**"
+                if is_kn
+                else
+                f"Includes drilling charges, {res['casing_ft']} ft casing pipe, submersible pump, and electrical fitting:\n"
+                f"**₹{res['total_cost_min']:,} to ₹{res['total_cost_max']:,}**"
+            )
+        with bcol2:
+            st.info(
+                f"**{'ಬೇಸಿಗೆ ಬತ್ತುವಿಕೆ ಅಪಾಯ:' if is_kn else 'Summer Dry Risk:'}**\n\n"
+                f"{res['summer_risk_kn'] if is_kn else res['summer_risk']}"
+            )
+
+    st.warning(
+        f"🛑 **{'ಅತಿಯಾಗಿ ಕೊರೆಯುವುದನ್ನು ನಿಲ್ಲಿಸುವ ಮಿತಿ {Hard Stop Rule}:' if is_kn else 'Maximum Economic Drilling Stop Rule:'}** "
+        + (
+            f"ನಿಮ್ಮ ಭಾಗದಲ್ಲಿ **{res['hard_stop_ft']} ಅಡಿಗಿಂತ** ಆಳವಾಗಿ ಕೊರೆಯಬೇಡಿ. ಈ ಆಳ ದಾಟಿದ ನಂತರ ಬಂಡೆಗಳಲ್ಲಿ ಬಿರುಕುಗಳು ಕಡಿಮೆಯಾಗಿ ವೆಚ್ಚ ಮಾತ್ರ ಹೆಚ್ಚಾಗುತ್ತದೆ."
+            if is_kn
+            else f"Do not drill beyond **{res['hard_stop_ft']} feet**. Deep fracture permeability drops sharply beyond this depth in hard rock."
+        )
     )
+
+    with st.expander(
+        "🔬 " + ("ಬೋರ್‌ವೆಲ್ ಕೊರೆಯುವ ಮುನ್ನ ವೈಜ್ಞಾನಿಕ ಸಲಹೆಗಳು {Pre-Drilling Checklist}" if is_kn else "Pre-Drilling Scientific Checklist & Recharge"),
+        expanded=False,
+    ):
+        st.markdown(
+            "- **ವಿದ್ಯುತ್ ರೋಧಕತೆ ಪರೀಕ್ಷೆ (VES):** ಡ್ರಿಲ್ಲಿಂಗ್ ರಿಗ್ ಕರೆಯುವ ಮುನ್ನ ಗುರುತು ಮಾಡಿದ ಗೂಟದ ಮೇಲೆ ಜಲಭೂವಿಜ್ಞಾನಿಗಳಿಂದ ₹2,000–₹3,000 ವೆಚ್ಚದಲ್ಲಿ VES ಪರೀಕ್ಷೆ ಮಾಡಿಸಿ.\n"
+            "- **100 ಮೀಟರ್ ಅಂತರ ನಿಯಮ:** ಪಕ್ಕದ ಹಾಲಿ ಬೋರ್‌ವೆಲ್‌ನಿಂದ ಕನಿಷ್ಠ 100 ಮೀಟರ್ (330 ಅಡಿ) ಅಂತರ ಕಾಪಾಡಿ.\n"
+            f"- **ಮಳೆನೀರು ಮರುಪೂರಣ ಗುಂಡಿ:** ಬೇಸಿಗೆಯಲ್ಲಿ ~{res['summer_drop_ft']} ಅಡಿ ನೀರು ಇಳಿಯುವುದರಿಂದ ಕೇಸಿಂಗ್ ಸುತ್ತ ಮರುಪೂರಣ ಗುಂಡಿ ನಿರ್ಮಿಸಿ."
+            if is_kn
+            else
+            "- **Electrical Resistivity (VES) Survey:** Before calling a rig, get a certified hydrogeologist to run a VES sounding directly on the marked peg.\n"
+            "- **100-Meter Isolation Rule:** Maintain at least 100 meters (330 ft) spacing from active neighbor borewells.\n"
+            f"- **Rainwater Recharge Pit:** Build a filter recharge pit around the casing to offset ~{res['summer_drop_ft']} ft summer drawdown."
+        )
 
 # --- FEEDBACK & FOOTER ---
 ui.feedback_box()
 st.markdown("---")
 footer_str = (
-    "© 2026 ಅಭಿಷೇಕ್ ಹಿಟಬುತ್ತಿ. ಎಲ್ಲ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ. ಅನುಮತಿ ಇಲ್ಲದೆ ಈ ಆ್ಯಪ್ ಅನ್ನು ನಕಲು ಮಾಡುವುದು ಅಥವಾ ಮರುಬಳಕೆ ಮಾಡುವುದು ನಿಷಿದ್ಧ."
-    if is_kn else
-    "© 2026 Abhishek Hitabutti. All rights reserved. Copying or reuse of this app without permission is prohibited."
+    "© 2026 ಅಭಿಷೇಕ್ ಹಿಟಬುತ್ತಿ. ಎಲ್ಲ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ."
+    if is_kn
+    else "© 2026 Abhishek Hitabutti. All rights reserved."
 )
 st.caption(footer_str)

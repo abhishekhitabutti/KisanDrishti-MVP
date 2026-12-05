@@ -8,6 +8,7 @@ Daily mandi rates for 22+ Karnataka crops, 30-day price trend graphs,
 where farmers can sell their harvest for the highest price.
 """
 
+from datetime import date, datetime
 from html import escape
 from pathlib import Path
 import sys
@@ -52,8 +53,9 @@ m3.metric("ಖರೀದಿ ಕೇಂದ್ರಗಳು & ಮಳಿಗೆಗಳ�
 m4.metric("ರೈತರ ಸರಾಸರಿ ಉಳಿತಾಯ" if is_kn else "Farmer Extra Profit", "+15% ರಿಂದ 35%" if is_kn else "+15% to 35%", "ಮಧ್ಯವರ್ತಿ ರಹಿತ {Direct}")
 
 # Marketplace Tabs
-tab_krama, tab_rates, tab_centers, tab_guide = st.tabs([
+tab_krama, tab_district, tab_rates, tab_centers, tab_guide = st.tabs([
     "🏛️ ಕೃಷಿ ಮಾರಾಟ ವಾಹಿನಿ {Krishi Marata Vahini APMC Rates}" if is_kn else "🏛️ Krishi Marata Vahini APMC Rates",
+    "📍 ಜಿಲ್ಲಾವಾರು ದೈನಂದಿನ ಎಪಿಎಂಸಿ {District-Wise Daily APMC}" if is_kn else "📍 District-Wise Daily APMC",
     "📊 ದೈನಂದಿನ ದರ & ಬೆಲೆ ಮುನ್ಸೂಚನಾ ಗ್ರಾಫ್ {Price Trends & Graphs}" if is_kn else "📊 Price Trends & Graphs",
     "🏢 ಗರಿಷ್ಠ ಬೆಲೆ ಮಾರಾಟ ಕೇಂದ್ರಗಳು {Best Price Selling Centers}" if is_kn else "🏢 Best Price Selling Centers & Mandis",
     "📋 ರೈತರ ಮಾರಾಟ ಮಾರ್ಗದರ್ಶಿ {Smart Selling Guide}" if is_kn else "📋 Smart Selling Guide & Checklist"
@@ -279,7 +281,245 @@ with tab_krama:
         )
 
 # ==============================================================================
-# TAB 2: DAILY MARKET RATES, 30-DAY GRAPHS & 14-DAY PRICE FORECASTS
+# TAB 2: DISTRICT-WISE & DAY-TO-DAY APMC MARKET RATES FOR EVERY CROP
+# ==============================================================================
+with tab_district:
+    st.markdown(
+        "### 📍 "
+        + (
+            "ಜಿಲ್ಲಾವಾರು ಮತ್ತು ದಿನನಿತ್ಯದ ಎಪಿಎಂಸಿ ಮಾರುಕಟ್ಟೆ ಬೆಳೆ ದರಗಳು {District-Wise Daily APMC}"
+            if is_kn
+            else "District-Wise Day-to-Day APMC Market Rates (Every Crop Marketed)"
+        )
+    )
+    st.caption(
+        "ನಿಮ್ಮ ಜಿಲ್ಲೆ, ಎಪಿಎಂಸಿ ಮಾರುಕಟ್ಟೆ ಮತ್ತು ದಿನಾಂಕವನ್ನು ಆಯ್ಕೆಮಾಡಿ ಆ ದಿನ ಮಾರಾಟವಾದ ಪ್ರತಿಯೊಂದು ಬೆಳೆಯ ಕನಿಷ್ಠ, ಗರಿಷ್ಠ, ಮಾದರಿ ದರ ಮತ್ತು ಆವಕವನ್ನು ನೋಡಿ."
+        if is_kn
+        else "Select a date, Karnataka district, and APMC yard to inspect every crop marketed on that day with arrivals, min, max, and modal prices."
+    )
+
+    if "krama_dist_bundle" not in st.session_state:
+        st.session_state["krama_dist_bundle"] = (
+            kmv.fetch_district_apmc_daily_prices(force_refresh=False) if kmv else {}
+        )
+
+    dist_bundle = st.session_state["krama_dist_bundle"]
+    default_dt_str = dist_bundle.get("report_date") or date.today().strftime("%d/%m/%Y")
+    try:
+        default_dt_obj = datetime.strptime(default_dt_str, "%d/%m/%Y").date()
+    except Exception:
+        default_dt_obj = date.today()
+
+    col_dt, col_sync = st.columns([1.8, 1.5])
+    with col_dt:
+        sel_apmc_date = st.date_input(
+            "ವರದಿ ದಿನಾಂಕ {Report Date}:" if is_kn else "APMC Report Date:",
+            value=default_dt_obj,
+            max_value=date.today(),
+            format="DD/MM/YYYY",
+            key="dist_apmc_date",
+        )
+        sel_date_str = sel_apmc_date.strftime("%d/%m/%Y")
+
+    with col_sync:
+        st.markdown("<div style='height:26px'></div>", unsafe_allow_html=True)
+        if st.button(
+            "🔄 " + (f"{sel_date_str} ಲೈವ್ ದರ ಪಡೆಯಿರಿ {{Sync Date}}" if is_kn else f"Sync Live APMC for {sel_date_str}"),
+            key="sync_dist_apmc_btn",
+            use_container_width=True,
+        ):
+            if kmv:
+                with st.spinner(
+                    "ಎಲ್ಲಾ ಜಿಲ್ಲೆಗಳ ಎಪಿಎಂಸಿ ಮಾರುಕಟ್ಟೆ ದರಗಳನ್ನು ಪಡೆಯಲಾಗುತ್ತಿದೆ..."
+                    if is_kn
+                    else "Fetching live market-wise daily APMC rates from Krishi Marata Vahini..."
+                ):
+                    live_bundle = kmv.fetch_district_apmc_daily_prices(
+                        date_str=sel_date_str, force_refresh=True
+                    )
+                    st.session_state["krama_dist_bundle"] = live_bundle
+                    dist_bundle = live_bundle
+                    if live_bundle.get("total_items", 0) > 0:
+                        st.success(
+                            f"✅ {live_bundle['report_date']} — {live_bundle['markets_count']} APMC yards, {live_bundle['total_items']} crop lots loaded!"
+                        )
+                    else:
+                        st.warning(
+                            f"⚠️ {sel_date_str} ರಂದು ಯಾವುದೇ ಎಪಿಎಂಸಿ ವರದಿ ಲಭ್ಯವಿಲ್ಲ (ರಜೆ ದಿನವಾಗಿರಬಹುದು)."
+                            if is_kn
+                            else f"⚠️ No APMC trades reported on {sel_date_str} (may be a market holiday). Try another date."
+                        )
+
+    dist_rows_all = dist_bundle.get("data", [])
+    dist_rep_date = dist_bundle.get("report_date", sel_date_str)
+
+    # District / Market / Commodity / Search / Sort filters
+    df1, df2, df3, df4, df5 = st.columns([1.5, 1.5, 1.4, 1.6, 1.3])
+
+    dist_counts = {}
+    for r in dist_rows_all:
+        dname = r.get("district", "Other / State")
+        dist_counts[dname] = dist_counts.get(dname, 0) + 1
+
+    dist_select_opts = ["All"] + sorted(DISTRICTS)
+    with df1:
+        sel_apmc_dist = st.selectbox(
+            "ಜಿಲ್ಲೆ {District}:" if is_kn else "District:",
+            dist_select_opts,
+            format_func=lambda d: (
+                ("ಎಲ್ಲಾ 31 ಜಿಲ್ಲೆಗಳು {All Districts}" if d == "All" else f"{DISTRICTS_KN.get(d, d)} ({dist_counts.get(d, 0)})")
+                if is_kn
+                else ("All 31 Districts" if d == "All" else f"{d} ({dist_counts.get(d, 0)})")
+            ),
+            key="dist_apmc_filter_dist",
+        )
+
+    avail_markets = kmv.get_district_apmc_markets(sel_apmc_dist, dist_rows_all) if kmv else []
+    mkt_opts = ["All"] + avail_markets
+    with df2:
+        sel_apmc_mkt = st.selectbox(
+            "ಎಪಿಎಂಸಿ ಮಾರುಕಟ್ಟೆ {APMC Yard}:" if is_kn else "APMC Market Yard:",
+            mkt_opts,
+            format_func=lambda m: ("ಎಲ್ಲಾ ಎಪಿಎಂಸಿಗಳು {All Yards}" if is_kn else "All APMC Yards") if m == "All" else m,
+            key="dist_apmc_filter_mkt",
+        )
+
+    avail_comms = kmv.get_district_apmc_commodities(sel_apmc_dist, sel_apmc_mkt, dist_rows_all) if kmv else []
+    comm_opts = ["All"] + avail_comms
+    with df3:
+        sel_apmc_comm = st.selectbox(
+            "ಬೆಳೆ {Commodity}:" if is_kn else "Crop Marketed:",
+            comm_opts,
+            format_func=lambda c: ("ಎಲ್ಲಾ ಬೆಳೆಗಳು {All Crops}" if is_kn else "All Crops") if c == "All" else c,
+            key="dist_apmc_filter_comm",
+        )
+
+    with df4:
+        dist_search_q = st.text_input(
+            "ಹುಡುಕಿ {Search}:" if is_kn else "Search Crop / Yard:",
+            placeholder="ಉದಾ: Maize, Hubballi, Tur..." if is_kn else "e.g., Maize, Onion, Hubballi...",
+            key="dist_apmc_search",
+        )
+
+    dist_sort_opts = {
+        "modal_desc": "💰 ಗರಿಷ್ಠ ದರ {Highest Rate}" if is_kn else "💰 Highest Rate",
+        "arrivals_desc": "📦 ಗರಿಷ್ಠ ಆವಕ {Highest Arrivals}" if is_kn else "📦 Highest Arrivals",
+        "modal_asc": "📉 ಕನಿಷ್ಠ ದರ {Lowest Rate}" if is_kn else "📉 Lowest Rate",
+        "market_asc": "🏬 ಮಾರುಕಟ್ಟೆ A-Z {Yard A-Z}" if is_kn else "🏬 Market Yard (A-Z)",
+        "name_asc": "🔤 ಬೆಳೆ A-Z {Crop A-Z}" if is_kn else "🔤 Crop (A-Z)",
+    }
+    with df5:
+        sel_dist_sort = st.selectbox(
+            "ವಿಂಗಡಿಸಿ {Sort}:" if is_kn else "Sort By:",
+            list(dist_sort_opts.keys()),
+            format_func=lambda k: dist_sort_opts[k],
+            key="dist_apmc_sort",
+        )
+
+    filtered_dist_rows = (
+        kmv.search_district_apmc_prices(
+            district=sel_apmc_dist,
+            market=sel_apmc_mkt,
+            commodity=sel_apmc_comm,
+            search_query=dist_search_q,
+            sort_by=sel_dist_sort,
+            data_list=dist_rows_all,
+        )
+        if kmv
+        else []
+    )
+
+    # 4 Summary KPIs
+    rep_mkts_n = len({x["market"] for x in filtered_dist_rows})
+    total_arr = sum(int(x.get("arrivals", 0)) for x in filtered_dist_rows)
+    top_row = max(filtered_dist_rows, key=lambda x: x["modal_price"]) if filtered_dist_rows else None
+
+    dm1, dm2, dm3, dm4 = st.columns(4)
+    dm1.metric(
+        "ವರದಿ ಮಾಡಿದ ಎಪಿಎಂಸಿಗಳು" if is_kn else "Reporting APMC Yards",
+        f"{rep_mkts_n}",
+        dist_rep_date,
+    )
+    dm2.metric(
+        "ಮಾರಾಟವಾದ ಬೆಳೆ ಲಾಟ್‌ಗಳು" if is_kn else "Crop Lots Traded",
+        f"{len(filtered_dist_rows)}",
+        f"{len({x['commodity_en'] for x in filtered_dist_rows})} " + ("ಬೆಳೆಗಳು" if is_kn else "crops"),
+    )
+    dm3.metric(
+        "ಒಟ್ಟು ಆವಕ {Arrivals}" if is_kn else "Total Arrivals",
+        f"{total_arr:,}",
+        "ಕ್ವಿಂಟಾಲ್ / ಘಟಕಗಳು" if is_kn else "Quintals / Units",
+    )
+    dm4.metric(
+        "ಗರಿಷ್ಠ ಮಾದರಿ ದರ" if is_kn else "Highest Modal Rate",
+        f"₹{top_row['modal_price']:,}" if top_row else "—",
+        (f"{top_row['commodity_en']} ({top_row['market']})" if top_row else ""),
+    )
+
+    if not filtered_dist_rows:
+        st.info(
+            f"ℹ️ **{dist_rep_date}** ರಂದು ಆಯ್ಕೆ ಮಾಡಿದ ಜಿಲ್ಲೆ/ಫಿಲ್ಟರ್‌ಗೆ ಯಾವುದೇ ಎಪಿಎಂಸಿ ವಹಿವಾಟು ದಾಖಲಾಗಿಲ್ಲ. "
+            "ಕೆಳಗಿನ ಜಿಲ್ಲಾವಾರು ಸಾರಾಂಶದಲ್ಲಿ ಸಕ್ರಿಯ ಮಾರುಕಟ್ಟೆಗಳನ್ನು ನೋಡಿ ಅಥವಾ ಬೇರೆ ದಿನಾಂಕ ಸಿಂಕ್ ಮಾಡಿ."
+            if is_kn
+            else f"ℹ️ No APMC trades reported for this district/filter on **{dist_rep_date}**. "
+            "Check active reporting districts in the summary below or sync another date."
+        )
+    else:
+        table_rows = []
+        for item in filtered_dist_rows:
+            d_label = (
+                f"{DISTRICTS_KN.get(item['district'], item['district'])} ({item['district']})"
+                if is_kn
+                else item["district"]
+            )
+            table_rows.append({
+                ("ಜಿಲ್ಲೆ {District}" if is_kn else "District"): d_label,
+                ("ಎಪಿಎಂಸಿ ಮಾರುಕಟ್ಟೆ {APMC}" if is_kn else "APMC Market"): item["market"],
+                ("ಬೆಳೆ {Commodity}" if is_kn else "Crop"): item["commodity_kn"] if is_kn else item["commodity_en"],
+                ("ತಳಿ {Variety}" if is_kn else "Variety"): item["variety"],
+                ("ಗ್ರೇಡ್ {Grade}" if is_kn else "Grade"): item["grade"],
+                ("ಆವಕ {Arrivals}" if is_kn else "Arrivals"): item["arrivals"],
+                ("ಘಟಕ {Unit}" if is_kn else "Unit"): item["unit"],
+                ("ಕನಿಷ್ಠ ₹ {Min}" if is_kn else "Min ₹"): f"₹{item['min_price']:,}",
+                ("ಗರಿಷ್ಠ ₹ {Max}" if is_kn else "Max ₹"): f"₹{item['max_price']:,}",
+                ("ಮಾದರಿ ದರ ₹ {Modal}" if is_kn else "Modal Rate ₹"): f"₹{item['modal_price']:,}",
+                ("ದಿನಾಂಕ {Date}" if is_kn else "Date"): item["report_date"],
+            })
+        df_dist = pd.DataFrame(table_rows)
+        st.dataframe(df_dist, width="stretch", hide_index=True)
+
+        dist_csv = df_dist.to_csv(index=False).encode("utf-8")
+        st.download_button(
+            "📥 " + ("ಜಿಲ್ಲಾವಾರು ಎಪಿಎಂಸಿ ದರ CSV ಡೌನ್‌ಲೋಡ್ {Download CSV}" if is_kn else "Download District APMC Rates CSV"),
+            data=dist_csv,
+            file_name=f"district_apmc_rates_{dist_rep_date.replace('/', '-')}.csv",
+            mime="text/csv",
+            key="dl_dist_apmc_csv",
+        )
+
+    # All-Districts Daily Summary Expander
+    with st.expander(
+        "🗺️ " + (f"ಎಲ್ಲಾ ಜಿಲ್ಲೆಗಳ ಎಪಿಎಂಸಿ ದೈನಂದಿನ ಸಾರಾಂಶ ({dist_rep_date})" if is_kn else f"All Reporting Districts Summary ({dist_rep_date})"),
+        expanded=(not filtered_dist_rows),
+    ):
+        summary_list = kmv.get_district_apmc_summary(dist_rows_all) if kmv else []
+        if summary_list:
+            sum_rows = [
+                {
+                    ("ಜಿಲ್ಲೆ" if is_kn else "District"): f"{DISTRICTS_KN.get(s['district'], s['district'])} ({s['district']})" if is_kn else s["district"],
+                    ("ಎಪಿಎಂಸಿ ಸಂಖ್ಯೆ" if is_kn else "APMC Yards"): s["markets_count"],
+                    ("ಮಾರುಕಟ್ಟೆಗಳು" if is_kn else "Reporting Markets"): s["markets_list"],
+                    ("ಬೆಳೆಗಳ ಸಂಖ್ಯೆ" if is_kn else "Crops Traded"): s["commodities_count"],
+                    ("ಒಟ್ಟು ಲಾಟ್‌ಗಳು" if is_kn else "Total Lots"): s["lots"],
+                    ("ಒಟ್ಟು ಆವಕ" if is_kn else "Total Arrivals"): f"{s['total_arrivals']:,}",
+                    ("ಗರಿಷ್ಠ ಬೆಳೆ" if is_kn else "Top Crop & Rate"): f"{s['top_crop']} (₹{s['top_modal']:,})",
+                }
+                for s in summary_list
+            ]
+            st.dataframe(pd.DataFrame(sum_rows), width="stretch", hide_index=True)
+
+# ==============================================================================
+# TAB 3: DAILY MARKET RATES, 30-DAY GRAPHS & 14-DAY PRICE FORECASTS
 # ==============================================================================
 with tab_rates:
     st.markdown("### 🌾 " + ("ದೈನಂದಿನ ಮಾರುಕಟ್ಟೆ ದರಗಳು & ಬೆಲೆ ಏರಿಕೆ/ಇಳಿಕೆ ಗ್ರಾಫ್" if is_kn else "Daily Mandi Rates & Price Trend Forecasts"))
@@ -497,8 +737,34 @@ with tab_rates:
         unsafe_allow_html=True
     )
 
+    if kmv:
+        crop_kw = crop_data["name_en"].split("/")[0].split("(")[0].strip()
+        dist_crop_rows = kmv.search_district_apmc_prices(
+            search_query=crop_kw,
+            sort_by="modal_desc",
+            data_list=st.session_state.get("krama_dist_bundle", {}).get("data"),
+        )
+        if dist_crop_rows:
+            with st.expander(
+                "📍 " + (f"{crop_data['name_kn']} — ಇಂದಿನ ಜಿಲ್ಲಾವಾರು ಎಪಿಎಂಸಿ ದರಗಳು ({len(dist_crop_rows)} ಮಾರುಕಟ್ಟೆಗಳು)" if is_kn else f"Today's District APMC Rates for {crop_data['name_en']} ({len(dist_crop_rows)} yards)"),
+                expanded=False,
+            ):
+                dc_df = pd.DataFrame([
+                    {
+                        ("ಜಿಲ್ಲೆ" if is_kn else "District"): r["district"],
+                        ("ಎಪಿಎಂಸಿ" if is_kn else "APMC Yard"): r["market"],
+                        ("ತಳಿ" if is_kn else "Variety"): r["variety"],
+                        ("ಆವಕ" if is_kn else "Arrivals"): r["arrivals"],
+                        ("ಕನಿಷ್ಠ ₹" if is_kn else "Min ₹"): f"₹{r['min_price']:,}",
+                        ("ಗರಿಷ್ಠ ₹" if is_kn else "Max ₹"): f"₹{r['max_price']:,}",
+                        ("ಮಾದರಿ ದರ ₹" if is_kn else "Modal Rate ₹"): f"₹{r['modal_price']:,}",
+                    }
+                    for r in dist_crop_rows[:25]
+                ])
+                st.dataframe(dc_df, width="stretch", hide_index=True)
+
 # ==============================================================================
-# TAB 2: BEST PRICE SELLING CENTERS & MANDIS (SORT BY DISTRICT & RATE)
+# TAB 4: BEST PRICE SELLING CENTERS & MANDIS (SORT BY DISTRICT & RATE)
 # ==============================================================================
 with tab_centers:
     st.markdown("### 🏢 " + ("ನಿಮ್ಮ ಬೆಳೆಯನ್ನು ಗರಿಷ್ಠ ಬೆಲೆಗೆ ಖರೀದಿಸುವ ಅಧಿಕೃತ ಕೇಂದ್ರಗಳು" if is_kn else "Verified Centers & Mandis to Sell Your Crop at Highest Rates"))

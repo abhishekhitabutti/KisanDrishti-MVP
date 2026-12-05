@@ -1,3 +1,6 @@
+[global]
+developmentMode = false
+
 [theme]
 primaryColor = "#2E7D32"
 backgroundColor = "#FFFFFF"

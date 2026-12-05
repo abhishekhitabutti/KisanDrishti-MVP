@@ -11,6 +11,7 @@ Extracts and synchronizes day-to-day APMC mandi commodity prices across all 31 d
 - Full Kannada localization with technical terms in braces {...}
 """
 
+from datetime import datetime
 import json
 from pathlib import Path
 import re
@@ -18,8 +19,12 @@ import ssl
 import sys
 import urllib.request
 
+import requests
+import urllib3
+
 ROOT_DIR = Path(__file__).resolve().parent
 CACHE_FILE = ROOT_DIR / "krama_daily_cache.json"
+MARKET_CACHE_FILE = ROOT_DIR / "krama_market_daily_cache.json"
 
 KRAMA_HOME_URL = "https://www.krama.karnataka.gov.in/Home"
 KRAMA_KAN_URL = "https://www.krama.karnataka.gov.in/Home_kan.aspx"
@@ -74,10 +79,12 @@ def parse_krama_html(html_text: str) -> dict:
 
     report_date = "02/11/2026"
     markets_count = 73
-    m_date = re.search(r'Markets Reported For\s*(\d{2}/\d{2}/\d{4})\s*:\s*(\d+)', html_text, re.I)
+    m_date = re.search(r'Markets Reported For.*?(\d{2}/\d{2}/\d{4}).*?(\d+)', html_text, re.I | re.S)
     if m_date:
         report_date = m_date.group(1)
-        markets_count = int(m_date.group(2))
+        rep_cnt = int(m_date.group(2))
+        if rep_cnt > 0:
+            markets_count = rep_cnt
 
     current_category = "Cereals"
     current_commodity = "Wheat / ಗೋಧಿ"
@@ -315,3 +322,567 @@ def get_spotlight_crops(data_list: list = None) -> list:
             spotlights.append(matches[0])
 
     return spotlights
+
+
+# ==============================================================================
+# DISTRICT-WISE & MARKET-WISE DAY-TO-DAY APMC DAILY RATES (KRAMA DailyMar)
+# ==============================================================================
+
+KRAMA_MAIN_REP_URL = "https://www.krama.karnataka.gov.in/Reports/Main_rep"
+
+MARKET_TO_DISTRICT = {
+    "BAGALKOT": "Bagalkote",
+    "BAGALKOTE": "Bagalkote",
+    "BILAGI": "Bagalkote",
+    "HUNGUND": "Bagalkote",
+    "JAMKHANDI": "Bagalkote",
+    "MUDHOL": "Bagalkote",
+    "BADAMI": "Bagalkote",
+    "ILKAL": "Bagalkote",
+    "MAHALINGAPUR": "Bagalkote",
+    "BALLARI": "Ballari",
+    "KAMPLI": "Ballari",
+    "SIRUGUPPA": "Ballari",
+    "KURUGODU": "Ballari",
+    "SANDURU": "Ballari",
+    "HAGARI BOMMANA HALLI": "Vijayanagara",
+    "KOTTUR": "Vijayanagara",
+    "HARAPANAHALLI": "Vijayanagara",
+    "HOSAPETE": "Vijayanagara",
+    "KUDLIGI": "Vijayanagara",
+    "HUVINA HADAGALI": "Vijayanagara",
+    "BELAGAVI": "Belagavi",
+    "BAILHONGAL": "Belagavi",
+    "CHIKKODI": "Belagavi",
+    "GOKAK": "Belagavi",
+    "ATHANI": "Belagavi",
+    "KUDCHI": "Belagavi",
+    "NIPPANI": "Belagavi",
+    "RAMDURGA": "Belagavi",
+    "RAMDURG": "Belagavi",
+    "SAUNDATTI": "Belagavi",
+    "SANKESHWAR": "Belagavi",
+    "HUKKERI": "Belagavi",
+    "YARAGATTI": "Belagavi",
+    "RAIBAG": "Belagavi",
+    "KHANAPUR": "Belagavi",
+    "NANDGAD": "Belagavi",
+    "BENGALURU": "Bengaluru Urban",
+    "BINNY MILL (F&V)": "Bengaluru Urban",
+    "BINNY MILL": "Bengaluru Urban",
+    "KR PURAM": "Bengaluru Urban",
+    "DODDABALLAPUR": "Bengaluru Rural",
+    "HOSKOTE": "Bengaluru Rural",
+    "DEVANAHALLI": "Bengaluru Rural",
+    "NELAMANGALA": "Bengaluru Rural",
+    "BIDAR": "Bidar",
+    "BASAVAKALYANA": "Bidar",
+    "BASAVAKALYAN": "Bidar",
+    "BHALKI": "Bidar",
+    "HUMNABAD": "Bidar",
+    "AURAD": "Bidar",
+    "CHAMARAJANAGARA": "Chamarajanagar",
+    "CHAMARAJANAGAR": "Chamarajanagar",
+    "GUNDLUPET": "Chamarajanagar",
+    "KOLLEGAL": "Chamarajanagar",
+    "BAGEPALLI": "Chikkaballapura",
+    "CHIKKABALLAPURA": "Chikkaballapura",
+    "CHINTAMANI": "Chikkaballapura",
+    "GOWRIBIDANUR": "Chikkaballapura",
+    "SIDLAGHATTA": "Chikkaballapura",
+    "KADUR": "Chikkamagaluru",
+    "CHIKKAMAGALURU": "Chikkamagaluru",
+    "TARIKERE": "Chikkamagaluru",
+    "KOPPA": "Chikkamagaluru",
+    "MUDIGERE": "Chikkamagaluru",
+    "SRINGERI": "Chikkamagaluru",
+    "HIRIYUR": "Chitradurga",
+    "HOLALKERE": "Chitradurga",
+    "CHALLAKERE": "Chitradurga",
+    "CHITRADURGA": "Chitradurga",
+    "HOSADURGA": "Chitradurga",
+    "MOLAKALMURU": "Chitradurga",
+    "BANTWALA": "Dakshina Kannada",
+    "PUTTUR": "Dakshina Kannada",
+    "MANGALURU": "Dakshina Kannada",
+    "BELTHANGADY": "Dakshina Kannada",
+    "SULLIA": "Dakshina Kannada",
+    "DAVANAGERE": "Davanagere",
+    "HONNALI": "Davanagere",
+    "JAGALUR": "Davanagere",
+    "CHANNAGIRI": "Davanagere",
+    "HARIHARA": "Davanagere",
+    "NYAMATHI": "Davanagere",
+    "HUBBALLI": "Dharwad",
+    "DHARWAD": "Dharwad",
+    "KALGHATGI": "Dharwad",
+    "KUNDGOL": "Dharwad",
+    "ANNIGERI": "Dharwad",
+    "NAVALGUND": "Dharwad",
+    "GADAG": "Gadag",
+    "LAXMESHWAR": "Gadag",
+    "LAKSHMESHWAR": "Gadag",
+    "MUNDARGI": "Gadag",
+    "RONA": "Gadag",
+    "RON": "Gadag",
+    "NARGUND": "Gadag",
+    "SHIRHATTI": "Gadag",
+    "ARASIKERE": "Hassan",
+    "HASSAN": "Hassan",
+    "BELUR": "Hassan",
+    "CHANNARAYAPATNA": "Hassan",
+    "HOLENARASIPURA": "Hassan",
+    "SAKALESHAPURA": "Hassan",
+    "ARKALGUD": "Hassan",
+    "HANGAL": "Haveri",
+    "HAVERI": "Haveri",
+    "RANIBENNUR": "Haveri",
+    "BYADGI": "Haveri",
+    "HIREKERUR": "Haveri",
+    "SAVANUR": "Haveri",
+    "SHIGGAON": "Haveri",
+    "CHINCOLI": "Kalaburagi",
+    "CHINCHOLI": "Kalaburagi",
+    "KALABURAGI": "Kalaburagi",
+    "ALAND": "Kalaburagi",
+    "AFZALPUR": "Kalaburagi",
+    "CHITTAPUR": "Kalaburagi",
+    "JEVARGI": "Kalaburagi",
+    "SEDAM": "Kalaburagi",
+    "GONIKOPPAL": "Kodagu",
+    "MADIKERI": "Kodagu",
+    "SOMWARPET": "Kodagu",
+    "KUSHALNAGAR": "Kodagu",
+    "BANGARPET": "Kolar",
+    "MALUR": "Kolar",
+    "SRINIVASPUR": "Kolar",
+    "KOLAR": "Kolar",
+    "MULBAGAL": "Kolar",
+    "GANGAVATI": "Koppal",
+    "GANGAVATHI": "Koppal",
+    "KANAKAGIRI": "Koppal",
+    "KUSTAGI": "Koppal",
+    "KUSHTAGI": "Koppal",
+    "KOPPAL": "Koppal",
+    "YELBURGA": "Koppal",
+    "KARATAGI": "Koppal",
+    "K.R.PET": "Mandya",
+    "KRISHNARAJPET": "Mandya",
+    "MANDYA": "Mandya",
+    "PANDAVAPURA": "Mandya",
+    "MADDUR": "Mandya",
+    "MALAVALLI": "Mandya",
+    "NAGAMANGALA": "Mandya",
+    "SRIRANGAPATNA": "Mandya",
+    "MYSURU": "Mysuru",
+    "NANJANGUD": "Mysuru",
+    "YARAHALLI": "Mysuru",
+    "HUNSUR": "Mysuru",
+    "K.R.NAGAR": "Mysuru",
+    "PIRIYAPATNA": "Mysuru",
+    "T.NARASIPURA": "Mysuru",
+    "LINGASARGUR": "Raichur",
+    "LINGSUGUR": "Raichur",
+    "MASKI": "Raichur",
+    "RAICHUR": "Raichur",
+    "SINDHANUR": "Raichur",
+    "MANVI": "Raichur",
+    "DEVADURGA": "Raichur",
+    "RAMANAGARA": "Ramanagara",
+    "CHANNAPATNA": "Ramanagara",
+    "KANAKAPURA": "Ramanagara",
+    "MAGADI": "Ramanagara",
+    "SHIKARIPUR": "Shivamogga",
+    "SHIKARIPURA": "Shivamogga",
+    "TIRTHAHALLI": "Shivamogga",
+    "THIRTHAHALLI": "Shivamogga",
+    "SHIVAMOGGA": "Shivamogga",
+    "BHADRAVATHI": "Shivamogga",
+    "SAGAR": "Shivamogga",
+    "SORABA": "Shivamogga",
+    "MADHUGIRI": "Tumakuru",
+    "TUMAKURU": "Tumakuru",
+    "TIPTUR": "Tumakuru",
+    "SIRA": "Tumakuru",
+    "GUBBI": "Tumakuru",
+    "KUNIGAL": "Tumakuru",
+    "PAVAGADA": "Tumakuru",
+    "TURUVEKERE": "Tumakuru",
+    "KORATAGERE": "Tumakuru",
+    "KUNDAPUR": "Udupi",
+    "UDIPI": "Udupi",
+    "KARKALA": "Udupi",
+    "HALIYALA": "Uttara Kannada",
+    "HONNAVAR": "Uttara Kannada",
+    "KUMTA": "Uttara Kannada",
+    "SIRSI": "Uttara Kannada",
+    "YELLAPURA": "Uttara Kannada",
+    "KARWAR": "Uttara Kannada",
+    "SIDDAPUR": "Uttara Kannada",
+    "MUNDGOD": "Uttara Kannada",
+    "TALIKOTE": "Vijayapura",
+    "VIJAYAPURA": "Vijayapura",
+    "INDI": "Vijayapura",
+    "MUDDEBIHAL": "Vijayapura",
+    "SINDAGI": "Vijayapura",
+    "BASAVANA BAGEWADI": "Vijayapura",
+    "YADGIR": "Yadgir",
+    "SHAHAPUR": "Yadgir",
+    "SHORAPUR": "Yadgir",
+}
+
+
+def resolve_market_district(market_name: str) -> str:
+    """Resolve an APMC market yard name to its Karnataka district."""
+    clean = re.sub(r"\s+", " ", (market_name or "").strip().upper())
+    if clean in MARKET_TO_DISTRICT:
+        return MARKET_TO_DISTRICT[clean]
+    for key, dist in MARKET_TO_DISTRICT.items():
+        if key in clean or clean in key:
+            return dist
+    try:
+        import karnataka_hoblis_data as kh
+        for dist, taluks in kh.KARNATAKA_HOBLIS.items():
+            for taluk in taluks:
+                if taluk.upper() in clean or clean in taluk.upper():
+                    return dist
+    except Exception:
+        pass
+    return "Other / State"
+
+
+def _commodity_kn_lookup() -> dict[str, str]:
+    """Build English -> Kannada commodity lookup from cached KRAMA commodities."""
+    lookup: dict[str, str] = {}
+    for item in load_cached_krama_data().get("data", []):
+        c_en = item.get("commodity_en", "").strip().lower()
+        c_kn = item.get("commodity_kn", "").strip()
+        if c_en and c_kn and c_en not in lookup:
+            lookup[c_en] = c_kn
+    # Extra common KRAMA spellings
+    lookup.setdefault("cucumbar", "ಸೌತೆಕಾಯಿ")
+    lookup.setdefault("green chilly", "ಹಸಿ ಮೆಣಸಿನಕಾಯಿ")
+    lookup.setdefault("ladies finger", "ಬೆಂಡೆಕಾಯಿ")
+    lookup.setdefault("raddish", "ಮೂಲಂಗಿ")
+    lookup.setdefault("ridgeguard", "ಹೀರೆಕಾಯಿ")
+    lookup.setdefault("bitter gourd", "ಹಾಗಲಕಾಯಿ")
+    lookup.setdefault("bottle gourd", "ಸೋರೆಕಾಯಿ")
+    lookup.setdefault("snake gourd", "ಪಡವಲಕಾಯಿ")
+    lookup.setdefault("ashgourd", "ಬೂದುಗುಂಬಳಕಾಯಿ")
+    lookup.setdefault("knool-khol", "ನವಿಲುಕೋಸು")
+    lookup.setdefault("sweet potato", "ಗೆಣಸು")
+    lookup.setdefault("arecanut", "ಅಡಿಕೆ")
+    lookup.setdefault("coconut", "ತೆಂಗಿನಕಾಯಿ")
+    lookup.setdefault("tur", "ತೊಗರಿ")
+    lookup.setdefault("paddy", "ಭತ್ತ")
+    lookup.setdefault("maize", "ಮೆಕ್ಕೆಜೋಳ")
+    lookup.setdefault("bajra", "ಸಜ್ಜೆ")
+    lookup.setdefault("jowar", "ಜೋಳ")
+    lookup.setdefault("ragi", "ರಾಗಿ")
+    lookup.setdefault("cotton", "ಹತ್ತಿ")
+    lookup.setdefault("groundnut", "ಶೇಂಗಾ")
+    lookup.setdefault("sunflower", "ಸೂರ್ಯಕಾಂತಿ")
+    lookup.setdefault("onion", "ಈರುಳ್ಳಿ")
+    lookup.setdefault("tomato", "ಟೊಮೆಟೊ")
+    lookup.setdefault("potato", "ಆಲೂಗಡ್ಡೆ")
+    return lookup
+
+
+def _parse_int_safe(val: str, default: int = 0) -> int:
+    digits = re.sub(r"[^\d]", "", str(val or ""))
+    return int(digits) if digits else default
+
+
+def parse_krama_daily_market_html(html_text: str, report_date: str = "") -> dict:
+    """
+    Parse KRAMA Marketwise Daily Report (DailyMar) HTML containing every APMC yard
+    and every commodity traded on that date.
+    """
+    if not report_date:
+        m_dt = re.search(r"For\s+(\d{2}/\d{2}/\d{4})", html_text, re.I)
+        report_date = m_dt.group(1) if m_dt else ""
+
+    comm_kn_map = _commodity_kn_lookup()
+    parts = re.split(r"\d+\s*\]\s*MARKET:\s*([^<\n\r]+)", html_text, flags=re.I)
+
+    items = []
+    markets_seen = set()
+    districts_seen = set()
+
+    for i in range(1, len(parts), 2):
+        mkt_name = re.sub(r"\s+", " ", parts[i]).replace("&amp;", "&").strip()
+        block = parts[i + 1] if i + 1 < len(parts) else ""
+        district = resolve_market_district(mkt_name)
+        markets_seen.add(mkt_name)
+        if district != "Other / State":
+            districts_seen.add(district)
+
+        for row in re.findall(r"<tr[^>]*>(.*?)</tr>", block, re.I | re.S):
+            cells = [
+                re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c)).replace("&nbsp;", " ").replace("&amp;", "&").strip()
+                for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", row, re.I | re.S)
+            ]
+            if len(cells) < 8:
+                continue
+            min_s = cells[5].replace(",", "")
+            max_s = cells[6].replace(",", "")
+            if not (min_s.isdigit() and max_s.isdigit()):
+                continue
+
+            comm_en = cells[0]
+            variety = cells[1]
+            grade = cells[2]
+            arrivals = _parse_int_safe(cells[3], 0)
+            unit = cells[4] or "Quintal"
+            min_p = int(min_s)
+            max_p = int(max_s)
+            mod_s = cells[7].replace(",", "")
+            modal_p = int(mod_s) if mod_s.isdigit() else int((min_p + max_p) / 2)
+
+            c_kn = comm_kn_map.get(comm_en.lower())
+            if not c_kn:
+                for k_en, v_kn in comm_kn_map.items():
+                    if k_en in comm_en.lower() or comm_en.lower() in k_en:
+                        c_kn = v_kn
+                        break
+
+            items.append({
+                "district": district,
+                "market": mkt_name,
+                "commodity_en": comm_en,
+                "commodity_kn": f"{c_kn} {{{comm_en}}}" if c_kn else comm_en,
+                "variety": variety,
+                "grade": grade,
+                "arrivals": arrivals,
+                "unit": unit,
+                "min_price": min_p,
+                "max_price": max_p,
+                "modal_price": modal_p,
+                "report_date": report_date,
+            })
+
+    return {
+        "report_date": report_date,
+        "markets_count": len(markets_seen),
+        "districts_count": len(districts_seen),
+        "total_items": len(items),
+        "source": "https://www.krama.karnataka.gov.in/reports/DailyMar",
+        "data": items,
+    }
+
+
+def load_cached_district_apmc_data() -> dict:
+    """Load cached district/market-wise daily APMC data."""
+    if MARKET_CACHE_FILE.exists():
+        try:
+            with open(MARKET_CACHE_FILE, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            pass
+    return {
+        "report_date": "05/12/2026",
+        "markets_count": 0,
+        "districts_count": 0,
+        "total_items": 0,
+        "source": KRAMA_MAIN_REP_URL,
+        "data": [],
+    }
+
+
+def _extract_hidden_inputs(html_text: str) -> dict[str, str]:
+    hiddens: dict[str, str] = {}
+    for tag in re.findall(r'<input[^>]*type=["\']hidden["\'][^>]*>', html_text, re.I):
+        nm = re.search(r'name=["\']([^"\']+)["\']', tag, re.I)
+        vl = re.search(r'value=["\']([^"\']*)["\']', tag, re.I)
+        if nm:
+            hiddens[nm.group(1)] = vl.group(1) if vl else ""
+    return hiddens
+
+
+def _resolve_latest_krama_date(sess: requests.Session) -> str:
+    """Read latest reporting date from KRAMA homepage, falling back to today's DD/MM/YYYY."""
+    try:
+        r_home = sess.get(KRAMA_HOME_URL, timeout=6, verify=False)
+        m_dt = re.search(r"Lbl_CurDate[^>]*>\s*(?:<b>)?(\d{2}/\d{2}/\d{4})", r_home.text, re.I)
+        if m_dt:
+            return m_dt.group(1)
+    except Exception:
+        pass
+    return datetime.now().strftime("%d/%m/%Y")
+
+
+def fetch_district_apmc_daily_prices(date_str: str = None, force_refresh: bool = False) -> dict:
+    """
+    Fetch day-to-day market-wise & district-wise APMC crop rates from Krishi Marata Vahini.
+    - date_str: optional 'DD/MM/YYYY' string (defaults to latest reporting date on KRAMA)
+    - force_refresh: when True, queries live KRAMA DailyMar across all reported APMC yards
+    """
+    cached = load_cached_district_apmc_data()
+    if not force_refresh and cached.get("total_items", 0) > 0:
+        if not date_str or date_str == cached.get("report_date"):
+            return cached
+
+    if force_refresh:
+        try:
+            urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+            sess = requests.Session()
+            sess.headers.update({"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) KrushiNudi/2.0"})
+
+            target_date = date_str or _resolve_latest_krama_date(sess)
+            r1 = sess.get(KRAMA_MAIN_REP_URL, timeout=8, verify=False)
+            if r1.status_code == 200:
+                hiddens = _extract_hidden_inputs(r1.text)
+                hiddens["_ctl0:MainContent:TxtDate"] = target_date
+                hiddens["_ctl0:MainContent:RadBtnSel"] = "M"
+                hiddens["_ctl0:MainContent:BtnRep"] = "Submit"
+
+                r2 = sess.post(
+                    KRAMA_MAIN_REP_URL,
+                    data=hiddens,
+                    headers={"Referer": KRAMA_MAIN_REP_URL},
+                    timeout=10,
+                    verify=False,
+                )
+                cbs = re.findall(r'<input[^>]*type=["\']checkbox["\'][^>]*name=["\']([^"\']+)["\']', r2.text, re.I)
+                if r2.status_code == 200 and cbs:
+                    h2 = _extract_hidden_inputs(r2.text)
+                    h2[cbs[0]] = "on"
+                    h2["_ctl0:MainContent:BtnRep"] = "View Report"
+                    r3 = sess.post(
+                        r2.url,
+                        data=h2,
+                        headers={"Referer": r2.url},
+                        timeout=14,
+                        verify=False,
+                    )
+                    if r3.status_code == 200:
+                        parsed = parse_krama_daily_market_html(r3.text, report_date=target_date)
+                        if parsed.get("total_items", 0) > 0:
+                            try:
+                                with open(MARKET_CACHE_FILE, "w", encoding="utf-8") as f:
+                                    json.dump(parsed, f, ensure_ascii=False, indent=2)
+                            except Exception:
+                                pass
+                            return parsed
+                        return {
+                            "report_date": target_date,
+                            "markets_count": 0,
+                            "districts_count": 0,
+                            "total_items": 0,
+                            "source": r3.url,
+                            "data": [],
+                            "no_data_for_date": True,
+                        }
+        except Exception:
+            pass
+
+    return cached
+
+
+def get_district_apmc_markets(district: str = "All", data_list: list = None) -> list[str]:
+    """Return sorted APMC markets present in the dataset for a given district."""
+    if data_list is None:
+        data_list = load_cached_district_apmc_data().get("data", [])
+    if district and district != "All":
+        mkts = {x["market"] for x in data_list if x.get("district") == district}
+    else:
+        mkts = {x["market"] for x in data_list}
+    return sorted(mkts)
+
+
+def get_district_apmc_commodities(district: str = "All", market: str = "All", data_list: list = None) -> list[str]:
+    """Return sorted commodities marketed in the selected district/APMC yard."""
+    if data_list is None:
+        data_list = load_cached_district_apmc_data().get("data", [])
+    rows = data_list
+    if district and district != "All":
+        rows = [x for x in rows if x.get("district") == district]
+    if market and market != "All":
+        rows = [x for x in rows if x.get("market") == market]
+    return sorted({x["commodity_en"] for x in rows})
+
+
+def search_district_apmc_prices(
+    district: str = "All",
+    market: str = "All",
+    commodity: str = "All",
+    search_query: str = "",
+    sort_by: str = "modal_desc",
+    data_list: list = None,
+) -> list[dict]:
+    """Filter and sort day-to-day district & APMC market crop prices."""
+    if data_list is None:
+        data_list = load_cached_district_apmc_data().get("data", [])
+
+    results = list(data_list)
+    if district and district != "All":
+        results = [x for x in results if x.get("district") == district]
+    if market and market != "All":
+        results = [x for x in results if x.get("market") == market]
+    if commodity and commodity != "All":
+        results = [x for x in results if x.get("commodity_en") == commodity]
+
+    if search_query and search_query.strip():
+        q = search_query.strip().lower()
+        results = [
+            x for x in results
+            if q in x.get("commodity_en", "").lower()
+            or q in x.get("commodity_kn", "").lower()
+            or q in x.get("variety", "").lower()
+            or q in x.get("market", "").lower()
+            or q in x.get("district", "").lower()
+        ]
+
+    if sort_by == "modal_desc":
+        results.sort(key=lambda x: x["modal_price"], reverse=True)
+    elif sort_by == "modal_asc":
+        results.sort(key=lambda x: x["modal_price"])
+    elif sort_by == "arrivals_desc":
+        results.sort(key=lambda x: x.get("arrivals", 0), reverse=True)
+    elif sort_by == "market_asc":
+        results.sort(key=lambda x: (x["market"], x["commodity_en"]))
+    elif sort_by == "name_asc":
+        results.sort(key=lambda x: (x["commodity_en"], x["market"]))
+
+    return results
+
+
+def get_district_apmc_summary(data_list: list = None) -> list[dict]:
+    """Summarize daily APMC trading activity by district."""
+    if data_list is None:
+        data_list = load_cached_district_apmc_data().get("data", [])
+
+    by_dist: dict[str, dict] = {}
+    for row in data_list:
+        d = row.get("district", "Other / State")
+        entry = by_dist.setdefault(d, {
+            "district": d,
+            "markets": set(),
+            "commodities": set(),
+            "lots": 0,
+            "total_arrivals": 0,
+            "top_crop": "",
+            "top_modal": 0,
+        })
+        entry["markets"].add(row["market"])
+        entry["commodities"].add(row["commodity_en"])
+        entry["lots"] += 1
+        entry["total_arrivals"] += int(row.get("arrivals", 0))
+        if row["modal_price"] > entry["top_modal"]:
+            entry["top_modal"] = row["modal_price"]
+            entry["top_crop"] = row["commodity_en"]
+
+    summary = []
+    for d, info in by_dist.items():
+        summary.append({
+            "district": d,
+            "markets_count": len(info["markets"]),
+            "markets_list": ", ".join(sorted(info["markets"])),
+            "commodities_count": len(info["commodities"]),
+            "lots": info["lots"],
+            "total_arrivals": info["total_arrivals"],
+            "top_crop": info["top_crop"],
+            "top_modal": info["top_modal"],
+        })
+    summary.sort(key=lambda x: (x["district"] == "Other / State", x["district"]))
+    return summary

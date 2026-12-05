@@ -20,7 +20,7 @@ if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 import json
-from typing import List, Optional
+from typing import List, Optional, Union
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
@@ -110,7 +110,7 @@ class BorewellResponse(BaseModel):
     est_min_ft: int
     est_max_ft: int
     yield_inches: str
-    yield_lpm: int
+    yield_lpm: Union[int, str]
     final_prob: int
     prob_category_kn: str
     prob_category: str

@@ -63,4 +63,20 @@ pages = [
     st.Page("views/about.py", title=t("About and privacy"), icon="ℹ️", url_path="about"),
 ]
 page = st.navigation(pages)
+
+if page.url_path != "":
+    is_kn_nav = (i18n.current_lang() == "kn")
+    home_back_lbl = "← ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ {Home}" if is_kn_nav else "← Back to Home"
+    home_pill_lbl = "← ಮುಖಪುಟ" if is_kn_nav else "← Home"
+    with st.sidebar:
+        try:
+            st.page_link("views/home.py", label=home_back_lbl, icon="🏠", width="stretch")
+        except Exception:
+            pass
+    with st.container(key="kd_side_home_pill"):
+        try:
+            st.page_link("views/home.py", label=home_pill_lbl, icon="🏠")
+        except Exception:
+            pass
+
 page.run()

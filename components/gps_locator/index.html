@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: transparent;
+    }
+    .gps-card {
+      background: linear-gradient(135deg, #E8F5E9 0%, #F1F8E9 100%);
+      border: 2px solid #2E7D32;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+    .gps-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #1B5E20;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+    button {
+      border: none;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.65; cursor: wait; }
+    .btn-primary {
+      background: #2E7D32;
+      color: #ffffff;
+    }
+    .btn-secondary {
+      background: #1565C0;
+      color: #ffffff;
+    }
+    #gpsStatus {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #1B5E20;
+      line-height: 1.4;
+    }
+    .ok-pill {
+      display: inline-block;
+      background: #C8E6C9;
+      border: 1px solid #81C784;
+      color: #1B5E20;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    .err-pill {
+      display: inline-block;
+      background: #FFEBEE;
+      border: 1px solid #EF9A9A;
+      color: #B71C1C;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="gps-card">
+    <div id="titleText" class="gps-title"></div>
+    <div class="btn-row">
+      <button id="gpsBtn" class="btn-primary" onclick="captureGps('replace')"></button>
+      <button id="gpsAddBtn" class="btn-secondary" onclick="captureGps('append')"></button>
+    </div>
+    <div id="gpsStatus"></div>
+  </div>
+
+  <script>
+    var currentArgs = {
+      is_kn: false,
+      point_count: 0
+    };
+
+    function sendMsg(type, payload) {
+      window.parent.postMessage(
+        Object.assign({ isStreamlitMessage: true, type: type }, payload || {}),
+        "*"
+      );
+    }
+
+    function setHeight() {
+      sendMsg("streamlit:setFrameHeight", { height: document.body.scrollHeight + 8 });
+    }
+
+    function applyLabels() {
+      var kn = !!currentArgs.is_kn;
+      document.getElementById("titleText").textContent = kn
+        ? "📱 ನಿಮ್ಮ ಮೊಬೈಲ್ ಜಿಪಿಎಸ್ ಆನ್ ಮಾಡಿ, ಹೊಲದಲ್ಲಿ ನಿಂತು ಬಟನ್ ಒತ್ತಿ (ಸ್ವಯಂಚಾಲಿತವಾಗಿ ದಾಖಲಾಗುತ್ತದೆ):"
+        : "📱 Turn on mobile GPS, stand on your field, and tap (auto-fills automatically):";
+      document.getElementById("gpsBtn").textContent = kn
+        ? "📍 ಪ್ರಸ್ತುತ ಜಿಪಿಎಸ್ ಸ್ಥಳ ಪಡೆಯಿರಿ {Capture Live GPS}"
+        : "📍 Capture My Live Mobile GPS";
+      document.getElementById("gpsAddBtn").textContent = kn
+        ? "➕ ಜಮೀನಿನ ಮತ್ತೊಂದು ಗಡಿ ಬಿಂದು ಸೇರಿಸಿ {Add Field Point}"
+        : "➕ Add Another Field Corner GPS";
+      setHeight();
+    }
+
+    function captureGps(mode) {
+      var kn = !!currentArgs.is_kn;
+      var btn = document.getElementById("gpsBtn");
+      var addBtn = document.getElementById("gpsAddBtn");
+      var status = document.getElementById("gpsStatus");
+
+      if (!navigator.geolocation) {
+        status.innerHTML = "<span class='err-pill'>" + (kn
+          ? "❌ ನಿಮ್ಮ ಸಾಧನದ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಜಿಪಿಎಸ್ ಬೆಂಬಲವಿಲ್ಲ."
+          : "❌ Geolocation is not supported by this browser/device.") + "</span>";
+        setHeight();
+        return;
+      }
+
+      btn.disabled = true;
+      addBtn.disabled = true;
+      status.innerHTML = kn
+        ? "⏳ ಉಪಗ್ರಹ ಜಿಪಿಎಸ್ ಸಿಗ್ನಲ್ ಪಡೆಯಲಾಗುತ್ತಿದೆ... (ತೆರೆದ ಆಕಾಶದ ಕೆಳಗೆ ನಿಲ್ಲಿ)"
+        : "⏳ Acquiring high-accuracy mobile GPS signal...";
+      setHeight();
+
+      navigator.geolocation.getCurrentPosition(
+        function (pos) {
+          btn.disabled = false;
+          addBtn.disabled = false;
+          var lat = Number(pos.coords.latitude.toFixed(6));
+          var lon = Number(pos.coords.longitude.toFixed(6));
+          var acc = pos.coords.accuracy ? Number(pos.coords.accuracy.toFixed(1)) : 5.0;
+          var ts = Date.now();
+
+          status.innerHTML = "<span class='ok-pill'>✅ " + lat + "° N, " + lon + "° E (±" + acc + "m)</span>";
+          setHeight();
+
+          sendMsg("streamlit:setComponentValue", {
+            value: {
+              lat: lat,
+              lon: lon,
+              acc: acc,
+              mode: mode,
+              nonce: ts
+            }
+          });
+        },
+        function (err) {
+          btn.disabled = false;
+          addBtn.disabled = false;
+          var msg = kn ? "ಜಿಪಿಎಸ್ ಪಡೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ." : "Unable to capture GPS.";
+          if (err.code === err.PERMISSION_DENIED) {
+            msg = kn
+              ? "⚠️ ದಯವಿಟ್ಟು ಬ್ರೌಸರ್ ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿ Location Permission ಅನುಮತಿಸಿ."
+              : "⚠️ Location permission denied. Please enable GPS/Location access in your browser.";
+          } else if (err.code === err.POSITION_UNAVAILABLE) {
+            msg = kn
+              ? "⚠️ ಜಿಪಿಎಸ್ ಸಿಗ್ನಲ್ ಸಿಗುತ್ತಿಲ್ಲ. ತೆರೆದ ಜಮೀನಿನಲ್ಲಿ ಮರಳಿ ಪ್ರಯತ್ನಿಸಿ."
+              : "⚠️ GPS signal unavailable. Step into open sky and retry.";
+          } else if (err.code === err.TIMEOUT) {
+            msg = kn
+              ? "⚠️ ಜಿಪಿಎಸ್ ಸಮಯ ಮೀರಿದೆ. ದಯವಿಟ್ಟು ಮರಳಿ ಒತ್ತಿ."
+              : "⚠️ GPS request timed out. Please try again.";
+          }
+          status.innerHTML = "<span class='err-pill'>" + msg + "</span>";
+          setHeight();
+        },
+        { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+      );
+    }
+
+    window.addEventListener("message", function (event) {
+      if (event.data && event.data.type === "streamlit:render") {
+        currentArgs = event.data.args || currentArgs;
+        applyLabels();
+      }
+    });
+
+    applyLabels();
+    sendMsg("streamlit:componentReady", { apiVersion: 1 });
+    setHeight();
+  </script>
+</body>
+</html>
