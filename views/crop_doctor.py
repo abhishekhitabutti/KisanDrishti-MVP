@@ -410,26 +410,26 @@ def render_result(state):
         conf_pct = int(result["confidence"])
 
     diag_banner = f"""
-    <div style="background:#FFFFFF; border:1px solid #DCE8DC; border-radius:16px; padding:18px 20px; margin:12px 0; box-shadow:0 3px 12px rgba(0,0,0,0.05);">
+    <div class="kn-diag-card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-            <span style="font-size:0.8rem; font-weight:700; color:#C62828; text-transform:uppercase; letter-spacing:0.5px;">
+            <span class="kn-diag-label">
                 🔴 {"ರೋಗ ಪತ್ತೆ ಫಲಿತಾಂಶ {Diagnosis Result}" if is_kn_local else "Diagnosis Result"}
             </span>
-            <span style="background:#E8F5E9; color:#1B5E20; font-size:0.75rem; font-weight:700; padding:3px 10px; border-radius:10px;">
+            <span class="kn-verified-pill">
                 {escape(t("Crop seen: {crop}", crop=result["crop"]))}
             </span>
         </div>
-        <div style="font-size:1.85rem; font-weight:800; color:#1B5E20; margin:6px 0 10px 0;">
+        <div class="kn-diag-title">
             {escape(result["name"])}
         </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.88rem; font-weight:600; color:#4A5A4A; margin-bottom:5px;">
+        <div class="kn-diag-meta">
             <span>{"ರೋಗದ ನಂಬಿಕೆ ಮಟ್ಟ (Confidence)" if is_kn_local else "Confidence Level"}:</span>
-            <span style="color:#2E7D32; font-weight:700;">{conf_pct}%</span>
+            <span class="kn-diag-val">{conf_pct}%</span>
         </div>
-        <div style="background:#E0E0E0; border-radius:10px; height:8px; width:100%; overflow:hidden;">
+        <div class="kn-diag-track">
             <div style="background:linear-gradient(90deg, #43A047, #2E7D32); height:100%; width:{conf_pct}%; border-radius:10px;"></div>
         </div>
-        <div style="font-size:0.82rem; color:#666; margin-top:8px;">
+        <div class="kn-diag-foot">
             {"ಈ ಎಲೆಯ ಚಿತ್ರವನ್ನು ವಿಶ್ಲೇಷಿಸಿ ಈ ರೋಗವನ್ನು ಗುರುತಿಸಲಾಗಿದೆ." if is_kn_local else "Identified via AI image visual lesion pattern matching."}
         </div>
     </div>

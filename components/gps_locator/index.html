@@ -75,6 +75,23 @@
       border-radius: 8px;
       font-weight: 600;
     }
+    body.dark .gps-card {
+      background: linear-gradient(135deg, #131E18 0%, #192B20 100%);
+      border-color: #43A047;
+    }
+    body.dark .gps-title, body.dark #gpsStatus {
+      color: #EDF6EF;
+    }
+    body.dark .ok-pill {
+      background: #1B3B24;
+      border-color: #43A047;
+      color: #A5D6A7;
+    }
+    body.dark .err-pill {
+      background: #2C1215;
+      border-color: #EF5350;
+      color: #FFCDD2;
+    }
   </style>
 </head>
 <body>
@@ -90,7 +107,8 @@
   <script>
     var currentArgs = {
       is_kn: false,
-      point_count: 0
+      point_count: 0,
+      is_dark: false
     };
 
     function sendMsg(type, payload) {
@@ -106,6 +124,7 @@
 
     function applyLabels() {
       var kn = !!currentArgs.is_kn;
+      document.body.classList.toggle("dark", !!currentArgs.is_dark);
       document.getElementById("titleText").textContent = kn
         ? "📱 ನಿಮ್ಮ ಮೊಬೈಲ್ ಜಿಪಿಎಸ್ ಆನ್ ಮಾಡಿ, ಹೊಲದಲ್ಲಿ ನಿಂತು ಬಟನ್ ಒತ್ತಿ (ಸ್ವಯಂಚಾಲಿತವಾಗಿ ದಾಖಲಾಗುತ್ತದೆ):"
         : "📱 Turn on mobile GPS, stand on your field, and tap (auto-fills automatically):";

@@ -88,18 +88,18 @@ def language_picker(translated=True):
             if lang == "kn":
                 st.markdown(
                     "<div style='text-align: center; margin-top: -6px; margin-bottom: 12px;'>"
-                    "<div style='font-size: 1.25rem; font-weight: 800; color: #1B5E20;'>ಕೃಷಿನುಡಿ</div>"
-                    "<div style='font-size: 0.76rem; font-weight: 600; color: #2E7D32;'>— ಬುದ್ಧಿವಂತ ಕೃಷಿಯ ಧ್ವನಿ —</div>"
-                    "<div style='font-size: 0.7rem; color: #555; margin-top: 2px;'>🌱 ಬೆಳೆ ಸಲಹೆ · 💧 ಬೋರ್‌ವೆಲ್ · ⛅ ಹವಾಮಾನ · 🐛 ರೋಗ ಪತ್ತೆ · 📈 ಮಾರುಕಟ್ಟೆ</div>"
+                    "<div style='font-size: 1.25rem; font-weight: 800; color: var(--kd-primary);'>ಕೃಷಿನುಡಿ</div>"
+                    "<div style='font-size: 0.76rem; font-weight: 600; color: var(--kd-primary-mid);'>— ಬುದ್ಧಿವಂತ ಕೃಷಿಯ ಧ್ವನಿ —</div>"
+                    "<div style='font-size: 0.7rem; color: var(--kd-muted); margin-top: 2px;'>🌱 ಬೆಳೆ ಸಲಹೆ · 💧 ಬೋರ್‌ವೆಲ್ · ⛅ ಹವಾಮಾನ · 🐛 ರೋಗ ಪತ್ತೆ · 📈 ಮಾರುಕಟ್ಟೆ</div>"
                     "</div>",
                     unsafe_allow_html=True
                 )
             else:
                 st.markdown(
                     "<div style='text-align: center; margin-top: -6px; margin-bottom: 12px;'>"
-                    "<div style='font-size: 1.25rem; font-weight: 800; color: #1B5E20;'>KrushiNudi</div>"
-                    "<div style='font-size: 0.76rem; font-weight: 600; color: #2E7D32;'>— AI Powered Farming Guidance —</div>"
-                    "<div style='font-size: 0.7rem; color: #555; margin-top: 2px;'>🌱 Crop Advice · 💧 Borewell · ⛅ Weather · 🐛 Pest Doctor · 📈 Market</div>"
+                    "<div style='font-size: 1.25rem; font-weight: 800; color: var(--kd-primary);'>KrushiNudi</div>"
+                    "<div style='font-size: 0.76rem; font-weight: 600; color: var(--kd-primary-mid);'>— AI Powered Farming Guidance —</div>"
+                    "<div style='font-size: 0.7rem; color: var(--kd-muted); margin-top: 2px;'>🌱 Crop Advice · 💧 Borewell · ⛅ Weather · 🐛 Pest Doctor · 📈 Market</div>"
                     "</div>",
                     unsafe_allow_html=True
                 )
@@ -118,7 +118,7 @@ def language_picker(translated=True):
                 unsafe_allow_html=True,
             )
         st.markdown(
-            "<div style='font-size:0.86rem; font-weight:700; color:#1B5E20; margin-bottom:4px; display:flex; align-items:center; gap:6px;'>"
+            "<div style='font-size:0.86rem; font-weight:700; color:var(--kd-primary); margin-bottom:4px; display:flex; align-items:center; gap:6px;'>"
             "<span>🌐 ಭಾಷೆ / Language</span>"
             "</div>",
             unsafe_allow_html=True
@@ -187,8 +187,8 @@ def top_language_bar():
             brand_title = "🌾 ಕೃಷಿನುಡಿ" if is_kn else "🌾 KrushiNudi"
             st.markdown(
                 f"<div style='display:flex; align-items:center; flex-wrap:wrap; gap:8px; min-height:36px; padding:2px 4px;'>"
-                f"<span style='font-size:1.15rem; font-weight:800; color:#1B5E20; letter-spacing:-0.3px;'>{brand_title}</span>"
-                f"<span style='font-size:0.74rem; font-weight:700; color:#1B5E20; background:#E8F5E9; border:1px solid #C8E6C9; padding:3px 10px; border-radius:999px;'>{brand_sub}</span>"
+                f"<span style='font-size:1.15rem; font-weight:800; color:var(--kd-primary); letter-spacing:-0.3px;'>{brand_title}</span>"
+                f"<span style='font-size:0.74rem; font-weight:700; color:var(--kd-primary); background:var(--kd-primary-light); border:1px solid var(--kd-border); padding:3px 10px; border-radius:999px;'>{brand_sub}</span>"
                 f"</div>",
                 unsafe_allow_html=True
             )
@@ -232,5 +232,5 @@ def top_language_bar():
                     use_container_width=True,
                     help=t_help,
                 )
-        st.markdown("<div style='border-bottom: 1px solid #E8F5E9; margin-bottom: 12px; margin-top: 2px;'></div>", unsafe_allow_html=True)
+        st.markdown("<div style='border-bottom: 1px solid var(--kd-border); margin-bottom: 12px; margin-top: 2px;'></div>", unsafe_allow_html=True)
 

@@ -307,6 +307,7 @@ with c_loc:
             is_kn=is_kn,
             point_count=len(st.session_state["bw_gps_points"]),
             key="krushinudi_gps_widget",
+            is_dark=(ui.current_theme() == "dark"),
         )
 
         if isinstance(gps_val, dict) and gps_val.get("nonce") and gps_val["nonce"] != st.session_state["bw_last_gps_nonce"]:

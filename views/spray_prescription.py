@@ -410,11 +410,11 @@ with tab_calc:
 
     now_date = datetime.now().strftime("%d-%b-%Y")
     st.markdown(f"""
-    <div style="background-color: #F8FBF8; border: 2px solid #2E7D32; border-radius: 12px; padding: 1.2rem; font-family: sans-serif;">
-        <div style="display: flex; justify-content: space-between; border-bottom: 2px solid #2E7D32; padding-bottom: 0.5rem; margin-bottom: 1rem;">
+    <div class="kn-rx-slip" style="font-family: sans-serif;">
+        <div class="kn-rx-head">
             <div>
-                <h3 style="color: #1B5E20; margin: 0;">🌾 ಕೃಷಿನುಡಿ ಸ್ಮಾರ್ಟ್ ಔಷಧ ಚೀಟಿ (KrushiNudi Prescription)</h3>
-                <span style="color: #4A5A4A; font-size: 0.9rem;">ದಿನಾಂಕ / Date: {now_date} | ವಿನ್ಯಾಸಕರು: ಅಭಿಷೇಕ್ ಹಿಟಬುತ್ತಿ</span>
+                <h3>🌾 ಕೃಷಿನುಡಿ ಸ್ಮಾರ್ಟ್ ಔಷಧ ಚೀಟಿ (KrushiNudi Prescription)</h3>
+                <span class="kn-rx-meta">ದಿನಾಂಕ / Date: {now_date} | ವಿನ್ಯಾಸಕರು: ಅಭಿಷೇಕ್ ಹಿಟಬುತ್ತಿ</span>
             </div>
             <div style="text-align: right;">
                 <span style="background: #2E7D32; color: #fff; padding: 0.3rem 0.8rem; border-radius: 20px; font-weight: bold; font-size: 0.85rem;">RX VERIFIED</span>
@@ -423,9 +423,9 @@ with tab_calc:
         <p><b>ಬೆಳೆ & ಸಮಸ್ಯೆ / Crop & Problem:</b> {active_presc['crop_kn'] if is_kn else active_presc['crop_en']} — {active_presc['problem_kn'] if is_kn else active_presc['problem_en']}</p>
         <p><b>ಜಮೀನಿನ ವಿಸ್ತೀರ್ಣ / Land Size:</b> {acres} ಎಕರೆ {guntas} ಗುಂಟೆ ({total_acres:.2f} Acres)</p>
         <p><b>ಸ್ಪ್ರೇಯರ್ ಮಾದರಿ / Equipment:</b> {sprayer_cfg['name_kn'] if is_kn else sprayer_cfg['name_en']}</p>
-        <p><b>ಒಟ್ಟು ಸಿಂಪರಣಾ ಪಂಪ್‌ಗಳು / Total Pumps:</b> <b style="color: #C62828; font-size: 1.2rem;">{total_pumps} ಪಂಪ್‌ಗಳು</b> (ಒಟ್ಟು ನೀರು: <b>{total_water_litres} ಲೀಟರ್</b>)</p>
-        <hr style="border: 0; border-top: 1px dashed #A5D6A7; margin: 0.8rem 0;">
-        <h4 style="color: #1B5E20; margin-bottom: 0.5rem;">💊 ಸಿಂಪಡಿಸಬೇಕಾದ ಔಷಧಿಗಳ ಪ್ರಮಾಣ (Dosage per Pump & Total to Buy):</h4>
+        <p><b>ಒಟ್ಟು ಸಿಂಪರಣಾ ಪಂಪ್‌ಗಳು / Total Pumps:</b> <b style="color: var(--kd-red-text); font-size: 1.2rem;">{total_pumps} ಪಂಪ್‌ಗಳು</b> (ಒಟ್ಟು ನೀರು: <b>{total_water_litres} ಲೀಟರ್</b>)</p>
+        <hr style="border: 0; border-top: 1px dashed var(--kd-border); margin: 0.8rem 0;">
+        <h4 style="color: var(--kd-primary); margin-bottom: 0.5rem;">💊 ಸಿಂಪಡಿಸಬೇಕಾದ ಔಷಧಿಗಳ ಪ್ರಮಾಣ (Dosage per Pump & Total to Buy):</h4>
         <ol style="margin-left: 1.2rem; line-height: 1.6;">
             <li><b>ಮುಖ್ಯ ಕೀಟನಾಶಕ / ಶಿಲೀಂಧ್ರನಾಶಕ:</b> {primary_chem['trade_name_kn'] if is_kn else primary_chem['trade_name']} ({primary_chem['active']})<br>
                 ➔ ಪ್ರತಿ ಪಂಪ್‌ಗೆ ಡೋಸ್: <b>{primary_chem['dose_per_pump_15l']}</b><br>
@@ -434,7 +434,7 @@ with tab_calc:
             {"<li><b>ಇಳುವರಿ ಬೂಸ್ಟರ್ / ಪೋಷಕಾಂಶ:</b> " + (selected_booster['name_kn'] if is_kn else selected_booster['name_en']) + "<br>➔ ಪ್ರತಿ ಪಂಪ್‌ಗೆ ಡೋಸ್: <b>" + selected_booster['dose_per_pump_15l'] + "</b></li>" if selected_booster else ""}
             <li><b>ಸಿಲಿಕಾನ್ ಅಂಟು ದ್ರಾವಣ (Silicon Spreader):</b> ಪ್ರತಿ ಪಂಪ್‌ಗೆ <b>5 ಮಿಲಿ</b> (ಔಷಧ ಎಲೆಯ ಮೇಲೆ ಹರಡಲು ಮತ್ತು ಮಳೆಗೆ ತೊಳೆದುಹೋಗದಿರಲು).</li>
         </ol>
-        <div style="background: #E8F5E9; border-left: 4px solid #2E7D32; padding: 0.6rem 0.8rem; border-radius: 6px; margin-top: 0.8rem;">
+        <div class="kn-rx-note">
             <b>💧 ಔಷಧಿ ಬೆರೆಸುವ ಸರಿಯಾದ ವಿಧಾನ (Mixing Sequence):</b><br>
             1. ಮೊದಲು ಪಂಪ್‌ಗೆ ಅರ್ಧ ಭಾಗ ನೀರು ತುಂಬಿ ➔ 2. ಕರಗುವ ಗೊಬ್ಬರ/ಪುಡಿ ಔಷಧ ಬೆರೆಸಿ ಕಲಕಿ ➔ 3. ದ್ರವ ಔಷಧ ಹಾಕಿ ➔ 4. ಪೋಷಕಾಂಶ/ಟಾನಿಕ್ ಹಾಕಿ ➔ 5. ಕೊನೆಯಲ್ಲಿ ಅಂಟು ದ್ರಾವಣ ಬೆರೆಸಿ ಪೂರ್ತಿ ನೀರು ತುಂಬಿ.
         </div>

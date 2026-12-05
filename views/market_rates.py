@@ -138,7 +138,7 @@ with tab_krama:
                     v_title = s_item["variety_kn"] if is_kn else s_item["variety_en"]
                     st.markdown(f"**{c_title}**")
                     st.caption(f"{v_title}")
-                    st.markdown(f"<div style='font-size:1.3rem; font-weight:800; color:#1B5E20;'>₹{s_item['modal_price']:,}</div>", unsafe_allow_html=True)
+                    st.markdown(f"<div class='kn-price-spot'>₹{s_item['modal_price']:,}</div>", unsafe_allow_html=True)
                     st.caption(f"ವ್ಯಾಪ್ತಿ: ₹{s_item['min_price']:,} - ₹{s_item['max_price']:,}")
 
     # Search & Category Filters
@@ -549,13 +549,13 @@ with tab_rates:
         with st.container(border=True):
             trend_icon = "📈" if crop_data["trend"] == "up" else ("📉" if crop_data["trend"] == "down" else "⚖️")
             st.markdown(f"**{trend_icon} " + ("ಇಂದಿನ ಸರಾಸರಿ ದರ {Modal}" if is_kn else "Today's Modal Rate") + "**")
-            st.markdown(f"<div style='font-size:1.75rem; font-weight:800; color:#1B5E20;'>₹{crop_data['today_modal']:,}</div>", unsafe_allow_html=True)
+            st.markdown(f"<div class='kn-price-primary'>₹{crop_data['today_modal']:,}</div>", unsafe_allow_html=True)
             st.caption(f"{crop_data['unit']} · {crop_data['pct_change']} " + ("ಹಿಂದಿನ ವಾರಕ್ಕಿಂತ" if is_kn else "vs last week"))
 
     with k2:
         with st.container(border=True):
             st.markdown("**📊 " + ("30 ದಿನಗಳ ಸರಾಸರಿ {30-Day Avg}" if is_kn else "30-Day Average Rate") + "**")
-            st.markdown(f"<div style='font-size:1.75rem; font-weight:700; color:#2E4B2E;'>₹{crop_data['avg_30d']:,}</div>", unsafe_allow_html=True)
+            st.markdown(f"<div class='kn-price-muted'>₹{crop_data['avg_30d']:,}</div>", unsafe_allow_html=True)
             diff_avg = crop_data['today_modal'] - crop_data['avg_30d']
             diff_sign = "+" if diff_avg >= 0 else ""
             diff_color = "#2E7D32" if diff_avg >= 0 else "#C62828"
@@ -566,7 +566,7 @@ with tab_rates:
             msp_val = crop_data["msp"]
             msp_txt = f"₹{msp_val:,}" if msp_val > 0 else ("MSP ಅನ್ವಯಿಸುವುದಿಲ್ಲ" if is_kn else "No Govt MSP")
             st.markdown("**🏛️ " + ("ಸರ್ಕಾರಿ MSP ಬೆಂಬಲ ಬೆಲೆ" if is_kn else "Government MSP Rate") + "**")
-            st.markdown(f"<div style='font-size:1.75rem; font-weight:700; color:#1565C0;'>{msp_txt}</div>", unsafe_allow_html=True)
+            st.markdown(f"<div class='kn-price-blue'>{msp_txt}</div>", unsafe_allow_html=True)
             if msp_val > 0:
                 diff_msp = crop_data['today_modal'] - msp_val
                 sign_msp = "+" if diff_msp >= 0 else ""
@@ -579,7 +579,7 @@ with tab_rates:
     with k4:
         with st.container(border=True):
             st.markdown("**↕️ " + ("ದೈನಂದಿನ ಬೆಲೆ ವ್ಯಾಪ್ತಿ {Min-Max}" if is_kn else "Today's Price Range") + "**")
-            st.markdown(f"<div style='font-size:1.45rem; font-weight:700; color:#455A64;'>₹{crop_data['min_price']:,} - ₹{crop_data['max_price']:,}</div>", unsafe_allow_html=True)
+            st.markdown(f"<div class='kn-price-range'>₹{crop_data['min_price']:,} - ₹{crop_data['max_price']:,}</div>", unsafe_allow_html=True)
             st.caption("ಕನಿಷ್ಠ ಮತ್ತು ಗರಿಷ್ಠ ಗುಣಮಟ್ಟದ ದರ" if is_kn else "Quality-based min & max range")
 
     # Interactive Visual Chart (Graph) of 30-Day History and 14-Day Prediction
@@ -701,18 +701,18 @@ with tab_rates:
     # AI / Statistical Price Trend Verdict Box
     verdict_type = crop_data["verdict_type"]
     if verdict_type == "sell_now":
-        box_bg = "#E8F5E9"
-        box_border = "#2E7D32"
+        verdict_cls = "kn-verdict-box kn-verdict-box--sell"
+        target_clr = "var(--kd-primary)"
         badge_icon = "🟢"
         badge_txt = "ಮಾರಾಟಕ್ಕೆ ಅತ್ಯುತ್ತಮ ಸಮಯ {Sell Now}" if is_kn else "Optimal Selling Window: Sell Now"
     elif verdict_type == "hold":
-        box_bg = "#FFF8E1"
-        box_border = "#F9A825"
+        verdict_cls = "kn-verdict-box kn-verdict-box--wait"
+        target_clr = "#F9A825"
         badge_icon = "🟡"
         badge_txt = "ದಾಸ್ತಾನು ಮಾಡಿ ಕಾಯಿರಿ {Hold & Wait}" if is_kn else "Recommendation: Hold & Store"
     else:
-        box_bg = "#E3F2FD"
-        box_border = "#1565C0"
+        verdict_cls = "kn-verdict-box kn-verdict-box--hold"
+        target_clr = "var(--kd-blue-text)"
         badge_icon = "🏛️"
         badge_txt = "ಸರ್ಕಾರಿ MSP ಕೇಂದ್ರಕ್ಕೆ ನೀಡಿ {Sell at Govt Depot}" if is_kn else "Sell at Government MSP Purchase Depot"
 
@@ -721,16 +721,16 @@ with tab_rates:
 
     st.markdown(
         f"""
-        <div style="background:{box_bg}; border: 2px solid {box_border}; border-radius: 14px; padding: 18px 20px; margin-top: 14px; margin-bottom: 20px;">
-            <div style="font-size: 1.15rem; font-weight: 800; color: #1B2A1B; margin-bottom: 6px;">
+        <div class="{verdict_cls}">
+            <div class="kn-verdict-title">
                 {badge_icon} {escape(verdict_title)}
             </div>
-            <div style="font-size: 0.95rem; color: #2E4B2E; line-height: 1.5; font-weight: 500;">
+            <div class="kn-verdict-body">
                 {escape(reason_txt)}
             </div>
-            <div style="margin-top: 10px; font-size: 0.85rem; color: #555;">
+            <div class="kn-verdict-target">
                 🎯 <b>{"ಮುಂದಿನ 14 ದಿನಗಳ ನಿರೀಕ್ಷಿತ ದರ {Target Price}:" if is_kn else "Projected 14-Day Price Target:"}</b>
-                <span style="font-size: 1.05rem; font-weight: 800; color: {box_border}; margin-left: 6px;">₹{crop_data['target_14d']:,} {crop_data['unit']}</span>
+                <span style="font-size: 1.05rem; font-weight: 800; color: {target_clr}; margin-left: 6px;">₹{crop_data['target_14d']:,} {crop_data['unit']}</span>
             </div>
         </div>
         """,
@@ -869,7 +869,7 @@ with tab_centers:
                         <span style="background:{cat_badge_style[0]}; color:white; font-size:0.75rem; font-weight:700; padding:2px 8px; border-radius:10px;">
                             {cat_badge_style[1]}
                         </span>
-                        <span style="background:#E8F5E9; color:#1B5E20; font-size:0.75rem; font-weight:700; padding:2px 8px; border-radius:10px; margin-left:6px;">
+                        <span class="kn-verified-pill">
                             {verified_badge_txt}
                         </span>
                         """,
@@ -887,28 +887,28 @@ with tab_centers:
                         for cid, rval in rates.items():
                             c_info = mandi_data.get_crop_data(cid)
                             c_lbl = c_info["name_kn"] if is_kn else c_info["name_en"]
-                            rate_badges.append(f"<b>{c_lbl}:</b> <span style='color:#1B5E20; font-weight:800;'>₹{rval:,}</span> /qtl")
+                            rate_badges.append(f"<b>{c_lbl}:</b> <span style='color:var(--kd-primary); font-weight:800;'>₹{rval:,}</span> /qtl")
 
                         st.markdown(
-                            "<div style='background:#F4F8F4; border-left:4px solid #2E7D32; padding:8px 12px; border-radius:8px; margin:8px 0; font-size:0.88rem;'>"
+                            "<div class='kn-rate-strip'>"
                             + " &nbsp;|&nbsp; ".join(rate_badges[:4]) +
                             "</div>",
                             unsafe_allow_html=True
                         )
 
                     # Premium over local middlemen
-                    st.markdown(f"⭐ **ಲಾಭದ ಅಂಶ:** <span style='color:#2E7D32; font-weight:700;'>{center['premium_vs_local']}</span>", unsafe_allow_html=True)
+                    st.markdown(f"⭐ **ಲಾಭದ ಅಂಶ:** <span style='color:var(--kd-primary); font-weight:700;'>{center['premium_vs_local']}</span>", unsafe_allow_html=True)
                     st.caption(f"💰 ಕಮಿಷನ್: **{center['commission']}** | ⚖️ ತೂಕ: **{center['weighing']}**")
 
                     # Facilities Badges
-                    fac_pills = "".join(f"<span style='background:#ECEFF1; color:#37474F; font-size:0.74rem; padding:2px 6px; border-radius:6px; margin-right:5px;'>{f}</span>" for f in center["facilities"])
+                    fac_pills = "".join(f"<span class='kn-fac-pill'>{f}</span>" for f in center["facilities"])
                     st.markdown(f"<div style='margin-top:4px;'>{fac_pills}</div>", unsafe_allow_html=True)
 
                 with col_c2:
                     st.markdown("<div style='text-align:right;'>", unsafe_allow_html=True)
                     # Contact & Direct Action Buttons
                     st.markdown(f"📞 **ಸಹಾಯವಾಣಿ / Phone:**")
-                    st.markdown(f"<div style='font-size:1.15rem; font-weight:800; color:#1565C0; margin-bottom:8px;'>{center['phone']}</div>", unsafe_allow_html=True)
+                    st.markdown(f"<div class='kn-phone-link'>{center['phone']}</div>", unsafe_allow_html=True)
                     st.caption(f"⏰ {center['timings']}")
 
                     call_href = f"tel:{center['phone'].replace(' ', '')}"
@@ -922,7 +922,7 @@ with tab_centers:
                             <a href="{call_href}" style="background:#2E7D32; color:white; text-decoration:none; text-align:center; padding:9px 12px; border-radius:10px; font-weight:700; font-size:0.88rem; box-shadow:0 2px 6px rgba(46,125,50,0.25);">
                                 {call_label}
                             </a>
-                            <a href="{maps_href}" target="_blank" style="background:#FFFFFF; color:#1B5E20; text-decoration:none; text-align:center; padding:8px 12px; border-radius:10px; font-weight:700; font-size:0.85rem; border:1px solid #A5D6A7;">
+                            <a href="{maps_href}" target="_blank" class="kn-maps-link">
                                 {maps_label}
                             </a>
                         </div>
