@@ -13,6 +13,6 @@ _gps_locator_component = components.declare_component(
 )
 
 
-def render_gps_locator(is_kn: bool, point_count: int = 0, key: str = "krushinudi_gps_widget", is_dark: bool = False):
+def render_gps_locator(is_kn: bool, point_count: int = 0, key: str = "krushinudi_gps_widget"):
     """Render the mobile GPS capture widget and return latest GPS payload dict or None."""
-    return _gps_locator_component(is_kn=is_kn, point_count=point_count, is_dark=is_dark, key=key)
+    return _gps_locator_component(is_kn=is_kn, point_count=point_count, key=key)

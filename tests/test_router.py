@@ -87,7 +87,8 @@ def test_app_always_stays_in_day_mode():
     assert not at.exception
     assert not any(b.key == "theme_toggle_top" for b in at.button)
     assert not any(r.key == "theme_radio" for r in at.radio)
-    assert ui.current_theme() == "light"
+    assert not hasattr(ui, "DARK_CSS")
+    assert not hasattr(ui, "toggle_theme")
     md_text = " ".join(m.value for m in at.markdown)
     assert "#0B120E" not in md_text
 

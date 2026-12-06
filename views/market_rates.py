@@ -557,8 +557,8 @@ with tab_rates:
             else:
                 dir_badge = f"<span class='kn-amber-badge'>● {escape(i18n.t('Steady'))}</span>"
             st.markdown(f"<div class='kn-price-primary'>₹{crop_data['today_modal']:,}</div> {dir_badge}", unsafe_allow_html=True)
-            cu_val_clr = "#86EFAC" if ui.current_theme() == "dark" else "#1B5E20"
-            cu_unit_clr = "#CBE4D1" if ui.current_theme() == "dark" else "#4E342E"
+            cu_val_clr = "#1B5E20"
+            cu_unit_clr = "#4E342E"
             components.html(
                 f"""
                 <div style="font-family:'Poppins',sans-serif;font-weight:800;font-size:16px;color:{cu_val_clr};">
