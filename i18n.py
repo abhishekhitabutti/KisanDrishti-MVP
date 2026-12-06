@@ -1,4 +1,5 @@
 """Simple English/Kannada switch. English text is the key; a missing translation falls back to English."""
+import base64
 import json
 from pathlib import Path
 
@@ -23,6 +24,41 @@ def _kannada():
 
 
 UNTRANSLATED_PAGES = set()
+
+
+@st.cache_resource
+def _karnataka_icon_css():
+    """Inject Karnataka map emblem right before 'ಕನ್ನಡ' in both language pickers."""
+    for base in (HERE, Path.cwd()):
+        path = base / "images" / "karnataka_map_icon.png"
+        if path.exists():
+            b64 = base64.b64encode(path.read_bytes()).decode("ascii")
+            return f"""
+            <style>
+            div.st-key-top_bar_kn button p,
+            div[data-testid="stSidebar"] div[role="radiogroup"] > label:nth-child(2) p {{
+              display: inline-flex !important;
+              align-items: center !important;
+              justify-content: center !important;
+              gap: 6px !important;
+            }}
+            div.st-key-top_bar_kn button p::before,
+            div[data-testid="stSidebar"] div[role="radiogroup"] > label:nth-child(2) p::before {{
+              content: "" !important;
+              display: inline-block !important;
+              width: 20px !important;
+              height: 20px !important;
+              min-width: 20px !important;
+              border-radius: 50% !important;
+              background-image: url("data:image/png;base64,{b64}") !important;
+              background-size: cover !important;
+              background-position: center !important;
+              border: 1.5px solid rgba(255, 255, 255, 0.75) !important;
+              box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25) !important;
+            }}
+            </style>
+            """
+    return ""
 
 
 def set_language(target_lang):
@@ -81,6 +117,9 @@ def crop(name):
 
 def language_picker(translated=True):
     lang = current_lang()
+    icon_css = _karnataka_icon_css()
+    if icon_css:
+        st.markdown(icon_css, unsafe_allow_html=True)
     with st.sidebar:
         brand_sub = t("The Voice of Intelligent Agriculture.")
         st.markdown(
@@ -127,6 +166,9 @@ def top_language_bar():
     """Prominent, compact, and accessible segmented language switcher rendered at the top."""
     lang = current_lang()
     is_kn = (lang == "kn")
+    icon_css = _karnataka_icon_css()
+    if icon_css:
+        st.markdown(icon_css, unsafe_allow_html=True)
 
     with st.container():
         col_l1, col_l2 = st.columns([2.6, 1.4], gap="small")
@@ -155,7 +197,7 @@ def top_language_bar():
                 )
             with b2:
                 st.button(
-                    "🌾 ಕನ್ನಡ",
+                    "ಕನ್ನಡ",
                     key="top_bar_kn",
                     type="primary" if is_kn else "secondary",
                     on_click=set_language,

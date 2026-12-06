@@ -31,15 +31,14 @@ if not hasattr(ui, "apply_styles") or not hasattr(ui, "render_footer") or not ha
 # Anyone can use KrushiNudi directly without any login or registration.
 # auth.require_auth()
 
-# Language picker positioned in the sidebar and top mobile bar for universal accessibility
-i18n.language_picker()
-
-if not hasattr(i18n, "top_language_bar"):
+if not hasattr(i18n, "top_language_bar") or not hasattr(i18n, "_karnataka_icon_css"):
     import importlib
     try:
         i18n = importlib.reload(i18n)
     except Exception:
         pass
+
+i18n.language_picker()
 
 if hasattr(i18n, "top_language_bar"):
     try:
