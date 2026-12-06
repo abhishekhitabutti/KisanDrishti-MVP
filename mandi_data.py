@@ -11,7 +11,33 @@ Comprehensive market intelligence for Karnataka farmers:
 - District and crop filtering with 'Highest Rate First' sorting.
 """
 
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
+import statistics
+
+_IST = timezone(timedelta(hours=5, minutes=30))
+
+_KRAMA_CROP_MAP = {
+    "paddy": ("Paddy", 1.0, ("sona", "fine", "medium", "paddy")),
+    "ragi": ("Ragi", 1.0, ()),
+    "maize": ("Maize", 1.0, ()),
+    "tur": ("Tur", 1.0, ("red", "tur")),
+    "bengal_gram": ("Bengalgram", 1.0, ()),
+    "cotton": ("Cotton", 1.0, ()),
+    "byadgi_chilli": ("Dry Chillies", 1.0, ("byadgi", "kdl", "dabbi")),
+    "green_chilli": ("Green Chilly", 1.0, ()),
+    "onion": ("Onion", 1.0, ("bellary", "local", "puna", "bangalore")),
+    "tomato": ("Tomato", 1.0, ()),
+    "arecanut": ("Arecanut", 1.0, ("rashi", "chali", "bette", "red")),
+    "coconut": ("Coconut (Per 1000)", 1.0, ()),
+    "groundnut": ("Groundnut", 1.0, ()),
+    "soybean": ("Soyabeen", 1.0, ()),
+    "sunflower": ("Sunflower", 1.0, ()),
+    "jowar": ("Jowar", 1.0, ("white", "maldandi", "hybrid")),
+    "ginger": ("Green Ginger", 0.6, ()),      # KRAMA Rs/Qtl -> Rs/60kg bag
+    "black_pepper": ("Pepper", 0.01, ()),      # KRAMA Rs/Qtl -> Rs/kg
+    "banana": ("Banana", 1.0, ()),
+    "potato": ("Potato", 1.0, ()),
+}
 
 # ==============================================================================
 # 1. COMPREHENSIVE KARNATAKA CROPS MARKET INTELLIGENCE
@@ -507,37 +533,49 @@ CROPS_MARKET_DATA = {
 
 def generate_crop_history(crop_info):
     """Generate calibrated 30-day historical prices and 14-day forecasted prices."""
-    base_price = crop_info["base_history_offset"]
-    slope = crop_info["trend_slope"]
-    today = datetime.now()
+    today = datetime.now(_IST)
+    current_modal = int(crop_info["today_modal"])
+    target = int(crop_info["target_14d"])
+    slope = float(crop_info["trend_slope"])
+
+    # Anchor 30-day history smoothly toward today's/latest live APMC modal rate
+    avg_30d = float(crop_info.get("avg_30d", current_modal))
+    start_price = max(10.0, (avg_30d * 2.0 - current_modal) if not crop_info.get("is_live_apmc") else (avg_30d * 0.98))
+    if not crop_info.get("is_live_apmc"):
+        base_price = float(crop_info["base_history_offset"])
+        eff_slope = slope
+    else:
+        base_price = start_price
+        eff_slope = (current_modal - base_price) / 30.0
 
     # 30-day past prices
     history = []
     for i in range(30, 0, -1):
         dt = today - timedelta(days=i)
         day_index = 30 - i
-        # smooth curve with realistic micro fluctuation
-        fluctuation = (day_index % 3 - 1) * (slope * 0.4)
-        price = round(base_price + (day_index * slope) + fluctuation)
+        fluctuation = (day_index % 3 - 1) * (eff_slope * 0.4)
+        price = round(base_price + (day_index * eff_slope) + fluctuation)
         history.append({
             "date": dt.strftime("%Y-%m-%d"),
             "price": max(10, price),
             "label": dt.strftime("%d %b")
         })
 
-    # Today's price
+    # Latest reported / today's price
+    if crop_info.get("live_report_date") and not crop_info.get("live_is_today", True):
+        latest_lbl = f"{crop_info['live_report_date']} (Last Report)"
+    else:
+        latest_lbl = "ಇಂದು / Today"
+
     history.append({
         "date": today.strftime("%Y-%m-%d"),
-        "price": crop_info["today_modal"],
-        "label": "ಇಂದು / Today"
+        "price": current_modal,
+        "label": latest_lbl
     })
 
     # 14-day future prediction
     forecast = []
-    current_modal = crop_info["today_modal"]
-    target = crop_info["target_14d"]
     step = (target - current_modal) / 14.0
-
     for i in range(1, 15):
         dt = today + timedelta(days=i)
         f_price = round(current_modal + (step * i) + ((i % 2) * (slope * 0.2)))
@@ -2216,14 +2254,152 @@ SELLING_CENTERS = [
 # 3. HELPER FUNCTIONS FOR FILTERING, SORTING & QUERYING
 # ==============================================================================
 
-def get_all_crops():
-    """Return all crops with basic metadata."""
-    return list(CROPS_MARKET_DATA.values())
+def _load_live_krama_bundles():
+    """Safely load KRAMA district-wise & state-summary bundles without raising."""
+    try:
+        import krishi_marata_vahini as kmv
+        dist_b = kmv.fetch_district_apmc_daily_prices(force_refresh=False)
+        home_b = kmv.fetch_latest_krama_prices(force_refresh=False)
+        return dist_b, home_b
+    except Exception:
+        return {}, {}
 
 
-def get_crop_data(crop_id):
-    """Return detailed market intelligence for a single crop."""
-    return CROPS_MARKET_DATA.get(crop_id, CROPS_MARKET_DATA["paddy"])
+def sync_crop_with_live_krama(crop_info: dict, dist_bundle: dict = None, home_bundle: dict = None) -> dict:
+    """
+    Overlay live Karnataka KRAMA APMC rates onto a crop entry.
+    Priority: today's live APMC trades -> yesterday's / last reported APMC date -> KRAMA Home -> baseline.
+    """
+    synced = dict(crop_info)
+    cid = synced.get("id", "")
+    spec = _KRAMA_CROP_MAP.get(cid)
+    if not spec:
+        synced.setdefault("is_live_apmc", False)
+        synced.setdefault("live_is_today", False)
+        synced.setdefault("live_report_date", datetime.now(_IST).strftime("%d/%m/%Y"))
+        synced.setdefault("live_source_markets", 0)
+        return synced
+
+    comm_name, scale, pref_varieties = spec
+    dm_rows = (dist_bundle or {}).get("data", [])
+    home_rows = (home_bundle or {}).get("data", [])
+    today_str = datetime.now(_IST).strftime("%d/%m/%Y")
+
+    # 1. Look up in DailyMar (prefer today's trades; otherwise take most recent available date)
+    matched_dm = [r for r in dm_rows if (r.get("commodity_en") or "").strip().lower() == comm_name.lower()]
+    if pref_varieties and matched_dm:
+        pref_hits = [
+            r for r in matched_dm
+            if any(pv in (r.get("variety") or "").lower() for pv in pref_varieties)
+        ]
+        if pref_hits:
+            matched_dm = pref_hits
+
+    today_hits = [r for r in matched_dm if r.get("report_date") == today_str]
+    chosen_dm = today_hits if today_hits else matched_dm
+    if not today_hits and chosen_dm:
+        # Pick only the newest reported date among available fallback rows
+        def _dt_key(r):
+            try:
+                return datetime.strptime(r.get("report_date", "01/01/2000"), "%d/%m/%Y")
+            except Exception:
+                return datetime(2000, 1, 1)
+        newest_dt = max(_dt_key(r) for r in chosen_dm)
+        chosen_dm = [r for r in chosen_dm if _dt_key(r) == newest_dt]
+
+    if chosen_dm:
+        modals = [max(10, round(r["modal_price"] * scale)) for r in chosen_dm if r.get("modal_price", 0) > 0]
+        mins = [max(10, round(r["min_price"] * scale)) for r in chosen_dm if r.get("min_price", 0) > 0]
+        maxs = [max(10, round(r["max_price"] * scale)) for r in chosen_dm if r.get("max_price", 0) > 0]
+        if modals:
+            live_modal = int(round(statistics.median(modals)))
+            live_min = min(mins) if mins else live_modal
+            live_max = max(maxs) if maxs else live_modal
+            rep_date = chosen_dm[0].get("report_date") or today_str
+            is_today = (rep_date == today_str)
+            mkts_n = len({r.get("market") for r in chosen_dm if r.get("market")})
+            synced.update({
+                "today_modal": live_modal,
+                "min_price": min(live_min, live_modal),
+                "max_price": max(live_max, live_modal),
+                "is_live_apmc": True,
+                "live_is_today": is_today,
+                "live_report_date": rep_date,
+                "live_source_markets": mkts_n,
+                "live_sample_market": chosen_dm[0].get("market", ""),
+            })
+    elif home_rows:
+        matched_home = [r for r in home_rows if (r.get("commodity_en") or "").strip().lower() == comm_name.lower()]
+        if pref_varieties and matched_home:
+            pref_h = [r for r in matched_home if any(pv in (r.get("variety_en") or "").lower() for pv in pref_varieties)]
+            if pref_h:
+                matched_home = pref_h
+        if matched_home:
+            modals = [max(10, round(r["modal_price"] * scale)) for r in matched_home if r.get("modal_price", 0) > 0]
+            mins = [max(10, round(r["min_price"] * scale)) for r in matched_home if r.get("min_price", 0) > 0]
+            maxs = [max(10, round(r["max_price"] * scale)) for r in matched_home if r.get("max_price", 0) > 0]
+            if modals:
+                live_modal = int(round(statistics.median(modals)))
+                rep_date = matched_home[0].get("report_date") or today_str
+                is_today = bool(matched_home[0].get("is_today", False))
+                synced.update({
+                    "today_modal": live_modal,
+                    "min_price": min(mins) if mins else live_modal,
+                    "max_price": max(maxs) if maxs else live_modal,
+                    "is_live_apmc": True,
+                    "live_is_today": is_today,
+                    "live_report_date": rep_date,
+                    "live_source_markets": home_bundle.get("markets_count", 73),
+                    "live_sample_market": "Karnataka KSAMB",
+                })
+
+    if synced.get("is_live_apmc"):
+        modal = synced["today_modal"]
+        # Anchor avg_30d reasonably around live modal while keeping trend signal consistent
+        base_ratio = crop_info["today_modal"] / max(1, crop_info["avg_30d"])
+        avg_est = max(10, round((synced["avg_30d"] * 0.45) + ((modal / max(0.7, base_ratio)) * 0.55)))
+        synced["avg_30d"] = avg_est
+        pct = ((modal - avg_est) / max(1, avg_est)) * 100.0
+        synced["pct_change"] = f"{'+' if pct >= 0 else ''}{pct:.1f}%"
+        if pct >= 1.0:
+            synced["trend"] = "up"
+        elif pct <= -1.0:
+            synced["trend"] = "down"
+        else:
+            synced["trend"] = "stable"
+
+        msp = synced.get("msp", 0)
+        if msp > 0 and modal < int(msp * 0.98):
+            synced["verdict_type"] = "sell_msp"
+            synced["verdict_en"] = f"Open APMC rate (₹{modal:,}) is below Govt MSP (₹{msp:,}). Sell at Govt MSP depot!"
+            synced["verdict_kn"] = f"ಸರ್ಕಾರಿ MSP ಖರೀದಿ ಕೇಂದ್ರಕ್ಕೆ ನೀಡಿ {{Sell at Govt MSP}} (MSP: ₹{msp:,})"
+            synced["target_14d"] = max(modal, round(modal * 0.995))
+        else:
+            if synced["verdict_type"] == "sell_msp" and (msp == 0 or modal >= msp):
+                synced["verdict_type"] = "sell_now"
+                synced["verdict_en"] = f"Live APMC modal rate (₹{modal:,}) is above Govt MSP (₹{msp:,}). Sell quality graded lots."
+                synced["verdict_kn"] = f"ಈಗಲೇ ಉತ್ತಮ ದರದಲ್ಲಿ ಮಾರಾಟ ಮಾಡಿ {{Sell Above MSP}} (₹{modal:,})"
+            synced["target_14d"] = max(10, round(modal * (1.03 if synced["trend"] == "up" else 0.98)))
+
+    return synced
+
+
+def get_all_crops(live: bool = True):
+    """Return all crops synced with latest Karnataka APMC prices (today or last reported date)."""
+    crops = list(CROPS_MARKET_DATA.values())
+    if not live:
+        return [dict(c) for c in crops]
+    dist_b, home_b = _load_live_krama_bundles()
+    return [sync_crop_with_live_krama(c, dist_b, home_b) for c in crops]
+
+
+def get_crop_data(crop_id, live: bool = True):
+    """Return detailed market intelligence for a single crop, synced with live KRAMA APMC rates."""
+    base = CROPS_MARKET_DATA.get(crop_id, CROPS_MARKET_DATA["paddy"])
+    if not live:
+        return dict(base)
+    dist_b, home_b = _load_live_krama_bundles()
+    return sync_crop_with_live_krama(base, dist_b, home_b)
 
 
 def get_selling_centers(crop_id=None, district=None, category=None, sort_by="highest_rate", search_query=None):

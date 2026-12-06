@@ -66,11 +66,15 @@ tab_krama, tab_district, tab_rates, tab_centers, tab_guide = st.tabs([
 # TAB 1: KRISHI MARATA VAHINI (GOVT OF KARNATAKA APMC DAILY COMMODITY RATES)
 # ==============================================================================
 with tab_krama:
+    # Auto-refresh daily/hourly from Krishi Marata Vahini (+ carry forward missing crops)
     krama_bundle = kmv.fetch_latest_krama_prices() if kmv else {}
     krama_data = krama_bundle.get("data", [])
-    rep_date = krama_bundle.get("report_date", "02/11/2026")
+    rep_date = krama_bundle.get("report_date", "06/12/2026")
     mkts_count = krama_bundle.get("markets_count", 73)
     total_count = krama_bundle.get("total_items", len(krama_data))
+    fetched_at = krama_bundle.get("fetched_at", "")
+    today_cnt_home = krama_bundle.get("today_items_count", 0)
+    fallback_cnt_home = krama_bundle.get("fallback_items_count", 0)
 
     # Official Government Header & Live Refresh Strip
     with st.container(border=True):
@@ -84,15 +88,22 @@ with tab_krama:
                 )
             )
             st.caption(
-                "ಭಾರತ ಸರ್ಕಾರ ಹಾಗೂ ಕರ್ನಾಟಕ ಸರ್ಕಾರದ ಅಧಿಕೃತ ಕೃಷಿ ಮಾರುಕಟ್ಟೆ ಪೋರ್ಟಲ್‌ನಿಂದ ನೇರ ದೈನಂದಿನ ಎಪಿಎಂಸಿ ಬೆಳೆ ದರಗಳು."
+                "ಭಾರತ ಸರ್ಕಾರ ಹಾಗೂ ಕರ್ನಾಟಕ ಸರ್ಕಾರದ ಅಧಿಕೃತ ಕೃಷಿ ಮಾರುಕಟ್ಟೆ ಪೋರ್ಟಲ್‌ನಿಂದ ನೇರ ದೈನಂದಿನ ಎಪಿಎಂಸಿ ಬೆಳೆ ದರಗಳು (ಇಂದಿನ ದರ ಇಲ್ಲದ ಬೆಳೆಗಳಿಗೆ ನಿನ್ನೆ / ಕೊನೆಯ ವರದಿ ದಿನಾಂಕದ ದರ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ತೋರಿಸಲಾಗುತ್ತದೆ)."
                 if is_kn else
-                "Official daily APMC mandi market commodity prices directly from Government of Karnataka's Krishi Marata Vahini portal."
+                "Auto-updated daily APMC commodity prices from Krishi Marata Vahini (if today's trade is not reported for a crop, yesterday's / last reported rate is shown automatically)."
             )
+            sync_time_tag = f" &nbsp;|&nbsp; ⏱️ `{fetched_at[11:16]} IST`" if len(fetched_at) >= 16 else ""
             st.markdown(
                 f"📅 **{'ವರದಿ ದಿನಾಂಕ:' if is_kn else 'Report Date:'}** `{rep_date}` &nbsp;|&nbsp; "
                 f"🏬 **{'ವರದಿ ಮಾಡಿದ ಮಾರುಕಟ್ಟೆಗಳು:' if is_kn else 'Reporting APMCs:'}** `{mkts_count} APMCs` &nbsp;|&nbsp; "
-                f"🌾 **{'ದಾಖಲಾದ ತಳಿಗಳು:' if is_kn else 'Varieties Tracked:'}** `{total_count} Varieties`"
+                f"🌾 **{'ದಾಖಲಾದ ತಳಿಗಳು:' if is_kn else 'Varieties Tracked:'}** `{total_count} Varieties`{sync_time_tag}"
             )
+            if today_cnt_home or fallback_cnt_home:
+                st.caption(
+                    f"🟢 ಇಂದು ನವೀಕರಿಸಲ್ಪಟ್ಟ ತಳಿಗಳು: {today_cnt_home} · 🕒 ನಿನ್ನೆ/ಕೊನೆಯ ವರದಿ ದಿನಾಂಕದಿಂದ: {fallback_cnt_home}"
+                    if is_kn
+                    else f"🟢 Reported Today: {today_cnt_home} · 🕒 Carried Forward (Yesterday / Last Report): {fallback_cnt_home}"
+                )
         with col_hdr2:
             st.link_button(
                 "🌐 " + ("ಅಧಿಕೃತ ಪೋರ್ಟಲ್ {KRAMA}" if is_kn else "Official KRAMA Portal"),
@@ -120,6 +131,7 @@ with tab_krama:
             if kmv:
                 with st.spinner("ಕೃಷಿ ಮಾರಾಟ ವಾಹಿನಿ ಪೋರ್ಟಲ್‌ನಿಂದ ದರಗಳನ್ನು ಪಡೆಯಲಾಗುತ್ತಿದೆ..." if is_kn else "Fetching live rates from Krishi Marata Vahini..."):
                     updated = kmv.fetch_latest_krama_prices(force_refresh=True)
+                    st.session_state["krama_dist_bundle"] = kmv.fetch_district_apmc_daily_prices(force_refresh=False)
                     krama_bundle = updated
                     krama_data = updated.get("data", krama_data)
                     rep_date = updated.get("report_date", rep_date)
@@ -235,7 +247,9 @@ with tab_krama:
                 ("ಮಾದರಿ ದರ {Modal}" if is_kn else "Modal Rate"): f"₹{item['modal_price']:,}",
                 ("ವ್ಯತ್ಯಾಸ {Spread}" if is_kn else "Spread"): f"₹{spread:,}",
                 ("ಪ್ರಮಾಣ {Unit}" if is_kn else "Unit"): item["unit"],
-                ("ದಿನಾಂಕ {Date}" if is_kn else "Report Date"): item["report_date"]
+                ("ದಿನಾಂಕ {Date}" if is_kn else "Report Date"): (
+                    f"{item['report_date']} 🟢" if item.get("is_today") else f"{item['report_date']} 🕒"
+                ),
             })
 
         df_krama = pd.DataFrame(krama_table_rows)
@@ -298,10 +312,13 @@ with tab_district:
         else "Select a date, Karnataka district, and APMC yard to inspect every crop marketed on that day with arrivals, min, max, and modal prices."
     )
 
-    if "krama_dist_bundle" not in st.session_state:
-        st.session_state["krama_dist_bundle"] = (
-            kmv.fetch_district_apmc_daily_prices(force_refresh=False) if kmv else {}
-        )
+    if kmv and (
+        "krama_dist_bundle" not in st.session_state
+        or (not kmv._running_under_pytest() and kmv._is_cache_stale(st.session_state["krama_dist_bundle"]))
+    ):
+        st.session_state["krama_dist_bundle"] = kmv.fetch_district_apmc_daily_prices(force_refresh=False)
+    elif "krama_dist_bundle" not in st.session_state:
+        st.session_state["krama_dist_bundle"] = {}
 
     dist_bundle = st.session_state["krama_dist_bundle"]
     default_dt_str = dist_bundle.get("report_date") or date.today().strftime("%d/%m/%Y")
@@ -309,13 +326,43 @@ with tab_district:
         default_dt_obj = datetime.strptime(default_dt_str, "%d/%m/%Y").date()
     except Exception:
         default_dt_obj = date.today()
+    max_dt_allowed = max(date.today(), default_dt_obj)
+
+    today_lots_cnt = dist_bundle.get("today_items_count", 0)
+    fallback_lots_cnt = dist_bundle.get("fallback_items_count", 0)
+    latest_full_dt = dist_bundle.get("latest_full_report_date", default_dt_str)
+    if dist_bundle.get("total_items", 0) > 0:
+        if today_lots_cnt > 0 and fallback_lots_cnt > 0:
+            st.info(
+                (
+                    f"📅 **{default_dt_str}:** ಇಂದು ವರದಿಯಾದ ಬೆಳೆ ಲಾಟ್‌ಗಳು: **{today_lots_cnt}** · "
+                    f"ಇಂದು ವರದಿಯಾಗದ ಬೆಳೆ/ಮಾರುಕಟ್ಟೆಗಳಿಗೆ ಹಿಂದಿನ ವರದಿ ದಿನಾಂಕದಿಂದ ({latest_full_dt}) **{fallback_lots_cnt}** ಲಾಟ್‌ಗಳನ್ನು ತೋರಿಸಲಾಗುತ್ತಿದೆ."
+                )
+                if is_kn
+                else (
+                    f"📅 **{default_dt_str}:** **{today_lots_cnt}** crop lots reported today · "
+                    f"**{fallback_lots_cnt}** crop/market lots not traded today are automatically shown from yesterday / last reported date (**{latest_full_dt}**)."
+                )
+            )
+        elif today_lots_cnt == 0 and fallback_lots_cnt > 0:
+            st.info(
+                (
+                    f"📅 **{default_dt_str}** ರಂದು ಇನ್ನೂ ಎಪಿಎಂಸಿ ವಹಿವಾಟು ವರದಿಯಾಗಿಲ್ಲ — "
+                    f"ಇತ್ತೀಚಿನ ವರದಿ ದಿನಾಂಕದ (**{latest_full_dt}**) **{fallback_lots_cnt}** ಲಾಟ್‌ಗಳ ದರಗಳನ್ನು ತೋರಿಸಲಾಗುತ್ತಿದೆ."
+                )
+                if is_kn
+                else (
+                    f"📅 No APMC trades reported yet on **{default_dt_str}** — "
+                    f"automatically showing **{fallback_lots_cnt}** latest rates from last reported date (**{latest_full_dt}**)."
+                )
+            )
 
     col_dt, col_sync = st.columns([1.8, 1.5])
     with col_dt:
         sel_apmc_date = st.date_input(
             "ವರದಿ ದಿನಾಂಕ {Report Date}:" if is_kn else "APMC Report Date:",
             value=default_dt_obj,
-            max_value=date.today(),
+            max_value=max_dt_allowed,
             format="DD/MM/YYYY",
             key="dist_apmc_date",
         )
@@ -340,14 +387,16 @@ with tab_district:
                     st.session_state["krama_dist_bundle"] = live_bundle
                     dist_bundle = live_bundle
                     if live_bundle.get("total_items", 0) > 0:
+                        t_cnt = live_bundle.get("today_items_count", 0)
+                        f_cnt = live_bundle.get("fallback_items_count", 0)
                         st.success(
-                            f"✅ {live_bundle['report_date']} — {live_bundle['markets_count']} APMC yards, {live_bundle['total_items']} crop lots loaded!"
+                            f"✅ {live_bundle['report_date']} — {live_bundle['markets_count']} APMC yards, {live_bundle['total_items']} crop lots loaded (Today: {t_cnt}, Last Report Carry-Forward: {f_cnt})!"
                         )
                     else:
                         st.warning(
                             f"⚠️ {sel_date_str} ರಂದು ಯಾವುದೇ ಎಪಿಎಂಸಿ ವರದಿ ಲಭ್ಯವಿಲ್ಲ (ರಜೆ ದಿನವಾಗಿರಬಹುದು)."
                             if is_kn
-                            else f"⚠️ No APMC trades reported on {sel_date_str} (may be a market holiday). Try another date."
+                            else f"⚠️ No APMC trades reported around {sel_date_str}. Try another date."
                         )
 
     dist_rows_all = dist_bundle.get("data", [])
@@ -483,7 +532,9 @@ with tab_district:
                 ("ಕನಿಷ್ಠ ₹ {Min}" if is_kn else "Min ₹"): f"₹{item['min_price']:,}",
                 ("ಗರಿಷ್ಠ ₹ {Max}" if is_kn else "Max ₹"): f"₹{item['max_price']:,}",
                 ("ಮಾದರಿ ದರ ₹ {Modal}" if is_kn else "Modal Rate ₹"): f"₹{item['modal_price']:,}",
-                ("ದಿನಾಂಕ {Date}" if is_kn else "Date"): item["report_date"],
+                ("ದಿನಾಂಕ {Date}" if is_kn else "Date"): (
+                    f"{item['report_date']} (Today)" if item.get("is_today") else f"{item['report_date']} (Last Report)"
+                ),
             })
         df_dist = pd.DataFrame(table_rows)
         st.dataframe(df_dist, width="stretch", hide_index=True)
@@ -548,7 +599,17 @@ with tab_rates:
     with k1:
         with st.container(border=True):
             trend_icon = "📈" if crop_data["trend"] == "up" else ("📉" if crop_data["trend"] == "down" else "⚖️")
-            st.markdown(f"**{trend_icon} " + ("ಇಂದಿನ ಸರಾಸರಿ ದರ {Modal}" if is_kn else "Today's Modal Rate") + "**")
+            rep_dt_lbl = crop_data.get("live_report_date", "")
+            is_live_today = crop_data.get("live_is_today", False)
+            if crop_data.get("is_live_apmc"):
+                k1_hdr = (
+                    ("ಇಂದಿನ ಎಪಿಎಂಸಿ ದರ" if is_live_today else f"ಕೊನೆಯ ವರದಿ ದರ ({rep_dt_lbl})")
+                    if is_kn
+                    else ("Today's Live APMC Rate" if is_live_today else f"Latest APMC Rate ({rep_dt_lbl})")
+                )
+            else:
+                k1_hdr = "ಇಂದಿನ ಸರಾಸರಿ ದರ {Modal}" if is_kn else "Today's Modal Rate"
+            st.markdown(f"**{trend_icon} {k1_hdr}**")
             if crop_data["trend"] == "up":
                 dir_badge = f"<span class='kn-trend-up'>▲ {escape(i18n.t('Rose'))}</span>"
             elif crop_data["trend"] == "down":
@@ -580,7 +641,16 @@ with tab_rates:
                 """,
                 height=34,
             )
-            st.caption(f"{crop_data['unit']} · {crop_data['pct_change']} " + ("ಹಿಂದಿನ ವಾರಕ್ಕಿಂತ" if is_kn else "vs last week"))
+            src_note = (
+                f" · {'ಇಂದಿನ ವರದಿ' if crop_data.get('live_is_today') else 'ಕೊನೆಯ ವರದಿ'} {crop_data.get('live_report_date')}"
+                if is_kn and crop_data.get("is_live_apmc")
+                else (
+                    f" · {'Today' if crop_data.get('live_is_today') else 'Last Report'} ({crop_data.get('live_report_date')})"
+                    if crop_data.get("is_live_apmc")
+                    else ""
+                )
+            )
+            st.caption(f"{crop_data['unit']} · {crop_data['pct_change']} " + ("ಹಿಂದಿನ ವಾರಕ್ಕಿಂತ" if is_kn else "vs 30D avg") + src_note)
 
     with k2:
         with st.container(border=True):
@@ -788,6 +858,7 @@ with tab_rates:
                         ("ಕನಿಷ್ಠ ₹" if is_kn else "Min ₹"): f"₹{r['min_price']:,}",
                         ("ಗರಿಷ್ಠ ₹" if is_kn else "Max ₹"): f"₹{r['max_price']:,}",
                         ("ಮಾದರಿ ದರ ₹" if is_kn else "Modal Rate ₹"): f"₹{r['modal_price']:,}",
+                        ("ದಿನಾಂಕ" if is_kn else "Date"): r.get("report_date", ""),
                     }
                     for r in dist_crop_rows[:25]
                 ])
@@ -915,7 +986,7 @@ with tab_centers:
                     if rates:
                         rate_badges = []
                         for cid, rval in rates.items():
-                            c_info = mandi_data.get_crop_data(cid)
+                            c_info = mandi_data.get_crop_data(cid, live=False)
                             c_lbl = c_info["name_kn"] if is_kn else c_info["name_en"]
                             rate_badges.append(f"<b>{c_lbl}:</b> <span style='color:var(--kd-primary); font-weight:800;'>₹{rval:,}</span> /qtl")
 

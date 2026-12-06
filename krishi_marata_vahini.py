@@ -11,8 +11,9 @@ Extracts and synchronizes day-to-day APMC mandi commodity prices across all 31 d
 - Full Kannada localization with technical terms in braces {...}
 """
 
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 import json
+import os
 from pathlib import Path
 import re
 import ssl
@@ -21,6 +22,44 @@ import urllib.request
 
 import requests
 import urllib3
+
+IST = timezone(timedelta(hours=5, minutes=30))
+AUTO_REFRESH_TTL_SECONDS = 3600  # Refresh live KRAMA APMC rates every 1 hour automatically
+
+
+def _ist_now() -> datetime:
+    """Return current time in IST (Asia/Kolkata) regardless of server timezone."""
+    return datetime.now(IST)
+
+
+def _today_ist_str() -> str:
+    """Return today's date string in DD/MM/YYYY (IST)."""
+    return _ist_now().strftime("%d/%m/%Y")
+
+
+def _running_under_pytest() -> bool:
+    """Avoid unmocked external network calls during offline unit test runs."""
+    return bool(os.environ.get("PYTEST_CURRENT_TEST"))
+
+
+def _is_cache_stale(bundle: dict, target_date: str = None, ttl_seconds: int = AUTO_REFRESH_TTL_SECONDS) -> bool:
+    """Return True if cached bundle is missing, for an older date, or past TTL."""
+    if not bundle or bundle.get("total_items", 0) <= 0:
+        return True
+    expected_date = target_date or _today_ist_str()
+    if bundle.get("report_date") != expected_date:
+        return True
+    fetched_at = bundle.get("fetched_at")
+    if not fetched_at:
+        return True
+    try:
+        dt = datetime.fromisoformat(str(fetched_at))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=IST)
+        age = (_ist_now() - dt).total_seconds()
+        return age >= ttl_seconds
+    except Exception:
+        return True
 
 ROOT_DIR = Path(__file__).resolve().parent
 CACHE_FILE = ROOT_DIR / "krama_daily_cache.json"
@@ -158,32 +197,115 @@ def parse_krama_html(html_text: str) -> dict:
 def fetch_latest_krama_prices(force_refresh: bool = False) -> dict:
     """
     Fetch daily day-to-day APMC prices from Krishi Marata Vahini.
-    If online, attempts live HTTP fetch; if offline or network blocks, uses local cache.
+    Automatically refreshes once per hour (or whenever cached report_date != today IST),
+    and carries forward yesterday/last-date prices for any crop not listed in today's table.
     """
-    if force_refresh:
+    cached = load_cached_krama_data()
+    today_str = _today_ist_str()
+    should_fetch = force_refresh or (
+        not _running_under_pytest() and _is_cache_stale(cached, target_date=today_str)
+    )
+
+    if should_fetch:
         try:
-            ctx = ssl.create_default_context()
-            ctx.check_hostname = False
-            ctx.verify_mode = ssl.CERT_NONE
-            req = urllib.request.Request(
+            urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+            resp = requests.get(
                 KRAMA_HOME_URL,
-                headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) KrushiNudi/2.0"}
+                headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) KrushiNudi/2.0"},
+                timeout=8,
+                verify=False,
             )
-            with urllib.request.urlopen(req, context=ctx, timeout=6) as response:
-                if response.status == 200:
-                    html_data = response.read().decode("utf-8", errors="ignore")
-                    parsed = parse_krama_html(html_data)
-                    if parsed and parsed.get("total_items", 0) > 50:
-                        try:
-                            with open(CACHE_FILE, "w", encoding="utf-8") as f:
-                                json.dump(parsed, f, ensure_ascii=False, indent=2)
-                        except Exception:
-                            pass
-                        return parsed
+            if resp.status_code == 200:
+                html_data = resp.text
+                m_rep = re.search(r'Markets Reported For.*?(\d{2}/\d{2}/\d{4}).*?(\d+)', html_data, re.I | re.S)
+                live_reported_today = int(m_rep.group(2)) if m_rep else 0
+
+                parsed = parse_krama_html(html_data)
+                if parsed and parsed.get("total_items", 0) > 50:
+                    # Preserve realistic active APMC count if portal shows 0 markets reported so far today
+                    if live_reported_today == 0:
+                        parsed["markets_count"] = max(cached.get("markets_count", 73), 73)
+                    parsed["live_reported_markets"] = live_reported_today
+                    parsed["fetched_at"] = _ist_now().isoformat(timespec="seconds")
+
+                    # Sync/read DailyMar to accurately tag which commodities traded today vs last reported date
+                    dm_cached = (
+                        load_cached_district_apmc_data()
+                        if _running_under_pytest()
+                        else fetch_district_apmc_daily_prices(force_refresh=force_refresh)
+                    )
+                    dm_today_comms = {
+                        x.get("commodity_en", "").strip().lower()
+                        for x in dm_cached.get("data", [])
+                        if x.get("report_date") == parsed.get("report_date")
+                    }
+                    dm_last_date_by_comm = {}
+                    for x in dm_cached.get("data", []):
+                        ck = x.get("commodity_en", "").strip().lower()
+                        rd = x.get("report_date", "")
+                        if ck and rd and ck not in dm_last_date_by_comm:
+                            dm_last_date_by_comm[ck] = rd
+
+                    # Carry forward any crop/variety from prior cache missing in today's Home table
+                    cached_by_key = {
+                        (x.get("commodity_en", "").lower(), x.get("variety_en", "").lower()): x
+                        for x in cached.get("data", [])
+                    }
+                    live_keys = set()
+                    today_updated = 0
+                    fallback_carried = 0
+
+                    for item in parsed["data"]:
+                        key = (item["commodity_en"].lower(), item["variety_en"].lower())
+                        live_keys.add(key)
+                        ck = item["commodity_en"].lower()
+                        prev = cached_by_key.get(key)
+                        traded_today = (
+                            live_reported_today > 0
+                            and "(*)" not in item.get("variety_raw", "")
+                        ) or (ck in dm_today_comms)
+
+                        if traded_today:
+                            item["is_today"] = True
+                            item["price_source"] = "today"
+                            today_updated += 1
+                        else:
+                            # Crop wasn't reported today -> keep KRAMA's latest/yesterday price and record last date
+                            last_dt = dm_last_date_by_comm.get(ck)
+                            if not last_dt and prev and prev.get("min_price") == item["min_price"] and prev.get("max_price") == item["max_price"]:
+                                last_dt = prev.get("report_date")
+                            if last_dt:
+                                item["report_date"] = last_dt
+                            item["is_today"] = (item["report_date"] == today_str and live_reported_today > 0)
+                            item["price_source"] = "today" if item["is_today"] else "last_report"
+                            if item["is_today"]:
+                                today_updated += 1
+                            else:
+                                fallback_carried += 1
+
+                    # Preserve any extra crops/varieties from yesterday's cache absent from today's table
+                    for key, prev_item in cached_by_key.items():
+                        if key not in live_keys:
+                            carried = dict(prev_item)
+                            carried["is_today"] = False
+                            carried["price_source"] = "last_report"
+                            parsed["data"].append(carried)
+                            fallback_carried += 1
+
+                    parsed["total_items"] = len(parsed["data"])
+                    parsed["today_items_count"] = today_updated
+                    parsed["fallback_items_count"] = fallback_carried
+
+                    try:
+                        with open(CACHE_FILE, "w", encoding="utf-8") as f:
+                            json.dump(parsed, f, ensure_ascii=False, indent=2)
+                    except Exception:
+                        pass
+                    return parsed
         except Exception:
             pass
 
-    return load_cached_krama_data()
+    return cached
 
 
 def get_krama_categories(data_list: list = None) -> list:
@@ -351,6 +473,7 @@ MARKET_TO_DISTRICT = {
     "HOSAPETE": "Vijayanagara",
     "KUDLIGI": "Vijayanagara",
     "HUVINA HADAGALI": "Vijayanagara",
+    "HOOVINAHADAGALI": "Vijayanagara",
     "BELAGAVI": "Belagavi",
     "BAILHONGAL": "Belagavi",
     "CHIKKODI": "Belagavi",
@@ -361,12 +484,14 @@ MARKET_TO_DISTRICT = {
     "RAMDURGA": "Belagavi",
     "RAMDURG": "Belagavi",
     "SAUNDATTI": "Belagavi",
+    "SAVADATTI": "Belagavi",
     "SANKESHWAR": "Belagavi",
     "HUKKERI": "Belagavi",
     "YARAGATTI": "Belagavi",
     "RAIBAG": "Belagavi",
     "KHANAPUR": "Belagavi",
     "NANDGAD": "Belagavi",
+    "NANDAGAD": "Belagavi",
     "BENGALURU": "Bengaluru Urban",
     "BINNY MILL (F&V)": "Bengaluru Urban",
     "BINNY MILL": "Bengaluru Urban",
@@ -383,12 +508,14 @@ MARKET_TO_DISTRICT = {
     "AURAD": "Bidar",
     "CHAMARAJANAGARA": "Chamarajanagar",
     "CHAMARAJANAGAR": "Chamarajanagar",
+    "C.R.NAGAR": "Chamarajanagar",
     "GUNDLUPET": "Chamarajanagar",
     "KOLLEGAL": "Chamarajanagar",
     "BAGEPALLI": "Chikkaballapura",
     "CHIKKABALLAPURA": "Chikkaballapura",
     "CHINTAMANI": "Chikkaballapura",
     "GOWRIBIDANUR": "Chikkaballapura",
+    "GOWRIBIDNUR": "Chikkaballapura",
     "SIDLAGHATTA": "Chikkaballapura",
     "KADUR": "Chikkamagaluru",
     "CHIKKAMAGALURU": "Chikkamagaluru",
@@ -406,7 +533,9 @@ MARKET_TO_DISTRICT = {
     "PUTTUR": "Dakshina Kannada",
     "MANGALURU": "Dakshina Kannada",
     "BELTHANGADY": "Dakshina Kannada",
+    "BELTHANGADI": "Dakshina Kannada",
     "SULLIA": "Dakshina Kannada",
+    "SULYA": "Dakshina Kannada",
     "DAVANAGERE": "Davanagere",
     "HONNALI": "Davanagere",
     "JAGALUR": "Davanagere",
@@ -415,6 +544,7 @@ MARKET_TO_DISTRICT = {
     "NYAMATHI": "Davanagere",
     "HUBBALLI": "Dharwad",
     "DHARWAD": "Dharwad",
+    "DHARWAR": "Dharwad",
     "KALGHATGI": "Dharwad",
     "KUNDGOL": "Dharwad",
     "ANNIGERI": "Dharwad",
@@ -431,6 +561,7 @@ MARKET_TO_DISTRICT = {
     "HASSAN": "Hassan",
     "BELUR": "Hassan",
     "CHANNARAYAPATNA": "Hassan",
+    "C.R.PATNA": "Hassan",
     "HOLENARASIPURA": "Hassan",
     "SAKALESHAPURA": "Hassan",
     "ARKALGUD": "Hassan",
@@ -466,6 +597,7 @@ MARKET_TO_DISTRICT = {
     "KOPPAL": "Koppal",
     "YELBURGA": "Koppal",
     "KARATAGI": "Koppal",
+    "KARTAGI": "Koppal",
     "K.R.PET": "Mandya",
     "KRISHNARAJPET": "Mandya",
     "MANDYA": "Mandya",
@@ -480,7 +612,10 @@ MARKET_TO_DISTRICT = {
     "HUNSUR": "Mysuru",
     "K.R.NAGAR": "Mysuru",
     "PIRIYAPATNA": "Mysuru",
+    "PERIYAPATNA": "Mysuru",
+    "SANTHESARGUR": "Mysuru",
     "T.NARASIPURA": "Mysuru",
+    "T.NARSIPUR": "Mysuru",
     "LINGASARGUR": "Raichur",
     "LINGSUGUR": "Raichur",
     "MASKI": "Raichur",
@@ -500,6 +635,7 @@ MARKET_TO_DISTRICT = {
     "BHADRAVATHI": "Shivamogga",
     "SAGAR": "Shivamogga",
     "SORABA": "Shivamogga",
+    "SORABHA": "Shivamogga",
     "MADHUGIRI": "Tumakuru",
     "TUMAKURU": "Tumakuru",
     "TIPTUR": "Tumakuru",
@@ -509,6 +645,7 @@ MARKET_TO_DISTRICT = {
     "PAVAGADA": "Tumakuru",
     "TURUVEKERE": "Tumakuru",
     "KORATAGERE": "Tumakuru",
+    "HULIYAR": "Tumakuru",
     "KUNDAPUR": "Udupi",
     "UDIPI": "Udupi",
     "KARKALA": "Udupi",
@@ -520,6 +657,7 @@ MARKET_TO_DISTRICT = {
     "KARWAR": "Uttara Kannada",
     "SIDDAPUR": "Uttara Kannada",
     "MUNDGOD": "Uttara Kannada",
+    "MUNDAGOD": "Uttara Kannada",
     "TALIKOTE": "Vijayapura",
     "VIJAYAPURA": "Vijayapura",
     "INDI": "Vijayapura",
@@ -711,68 +849,187 @@ def _resolve_latest_krama_date(sess: requests.Session) -> str:
     return datetime.now().strftime("%d/%m/%Y")
 
 
+def _fetch_single_krama_daily_market_date(sess: requests.Session, date_str: str) -> dict:
+    """Query KRAMA DailyMar for a single DD/MM/YYYY date and parse all APMC yards."""
+    try:
+        r1 = sess.get(KRAMA_MAIN_REP_URL, timeout=8, verify=False)
+        if r1.status_code != 200:
+            return {"report_date": date_str, "markets_count": 0, "districts_count": 0, "total_items": 0, "data": []}
+        hiddens = _extract_hidden_inputs(r1.text)
+        hiddens["_ctl0:MainContent:TxtDate"] = date_str
+        hiddens["_ctl0:MainContent:RadBtnSel"] = "M"
+        hiddens["_ctl0:MainContent:BtnRep"] = "Submit"
+
+        r2 = sess.post(
+            KRAMA_MAIN_REP_URL,
+            data=hiddens,
+            headers={"Referer": KRAMA_MAIN_REP_URL},
+            timeout=10,
+            verify=False,
+        )
+        cbs = re.findall(r'<input[^>]*type=["\']checkbox["\'][^>]*name=["\']([^"\']+)["\']', r2.text, re.I)
+        if r2.status_code == 200 and cbs:
+            h2 = _extract_hidden_inputs(r2.text)
+            h2[cbs[0]] = "on"
+            h2["_ctl0:MainContent:BtnRep"] = "View Report"
+            r3 = sess.post(
+                r2.url,
+                data=h2,
+                headers={"Referer": r2.url},
+                timeout=14,
+                verify=False,
+            )
+            if r3.status_code == 200:
+                return parse_krama_daily_market_html(r3.text, report_date=date_str)
+    except Exception:
+        pass
+    return {"report_date": date_str, "markets_count": 0, "districts_count": 0, "total_items": 0, "data": []}
+
+
+def merge_district_apmc_batches(batches_newest_first: list[dict], target_date: str) -> dict:
+    """
+    Merge multiple DailyMar date batches ordered newest -> oldest.
+    For every (APMC market, commodity, variety, grade) present on target_date, keeps target_date live prices.
+    For any crop/market lot missing on target_date, automatically carries forward yesterday's or the
+    most recent available date's report with its exact original report_date preserved.
+    """
+    merged_by_key: dict[tuple, dict] = {}
+    today_count = 0
+    fallback_count = 0
+    dates_covered: list[str] = []
+    markets_seen = set()
+    districts_seen = set()
+
+    for batch in batches_newest_first:
+        rows = batch.get("data", []) if batch else []
+        if not rows:
+            continue
+        batch_date = batch.get("report_date", "")
+        is_target_day = (batch_date == target_date)
+        added_this_batch = 0
+
+        for raw in rows:
+            row = dict(raw)
+            row_date = row.get("report_date") or batch_date
+            key = (
+                (row.get("market") or "").strip().upper(),
+                (row.get("commodity_en") or "").strip().lower(),
+                (row.get("variety") or "").strip().lower(),
+                (row.get("grade") or "").strip().lower(),
+            )
+            if key in merged_by_key:
+                continue
+
+            row["report_date"] = row_date
+            row["is_today"] = is_target_day
+            row["price_source"] = "today" if is_target_day else "last_report"
+            merged_by_key[key] = row
+            added_this_batch += 1
+
+            markets_seen.add(row.get("market", ""))
+            dist = row.get("district", "Other / State")
+            if dist != "Other / State":
+                districts_seen.add(dist)
+
+            if is_target_day:
+                today_count += 1
+            else:
+                fallback_count += 1
+
+        if added_this_batch > 0 and batch_date and batch_date not in dates_covered:
+            dates_covered.append(batch_date)
+
+    items = list(merged_by_key.values())
+    fallback_dates = [d for d in dates_covered if d != target_date]
+    latest_full = fallback_dates[0] if (today_count < 100 and fallback_dates) else (dates_covered[0] if dates_covered else target_date)
+
+    return {
+        "report_date": target_date,
+        "latest_full_report_date": latest_full,
+        "dates_covered": dates_covered,
+        "markets_count": len(markets_seen),
+        "districts_count": len(districts_seen),
+        "total_items": len(items),
+        "today_items_count": today_count,
+        "fallback_items_count": fallback_count,
+        "source": "https://www.krama.karnataka.gov.in/reports/DailyMar",
+        "fetched_at": _ist_now().isoformat(timespec="seconds"),
+        "data": items,
+    }
+
+
 def fetch_district_apmc_daily_prices(date_str: str = None, force_refresh: bool = False) -> dict:
     """
     Fetch day-to-day market-wise & district-wise APMC crop rates from Krishi Marata Vahini.
-    - date_str: optional 'DD/MM/YYYY' string (defaults to latest reporting date on KRAMA)
-    - force_refresh: when True, queries live KRAMA DailyMar across all reported APMC yards
+    - Auto-refreshes live every day (and hourly via TTL) when not running under pytest.
+    - If today (or date_str) is missing a crop or market, automatically carries forward
+      yesterday's / last reported date's rates per (market, crop, variety, grade).
     """
     cached = load_cached_district_apmc_data()
-    if not force_refresh and cached.get("total_items", 0) > 0:
-        if not date_str or date_str == cached.get("report_date"):
-            return cached
+    target_date = date_str or _today_ist_str()
 
-    if force_refresh:
+    should_fetch = force_refresh or (
+        not _running_under_pytest()
+        and (
+            _is_cache_stale(cached, target_date=target_date)
+            or (date_str is not None and date_str != cached.get("report_date"))
+        )
+    )
+
+    if not should_fetch and cached.get("total_items", 0) > 0:
+        return cached
+
+    if should_fetch:
         try:
             urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
             sess = requests.Session()
             sess.headers.update({"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) KrushiNudi/2.0"})
 
-            target_date = date_str or _resolve_latest_krama_date(sess)
-            r1 = sess.get(KRAMA_MAIN_REP_URL, timeout=8, verify=False)
-            if r1.status_code == 200:
-                hiddens = _extract_hidden_inputs(r1.text)
-                hiddens["_ctl0:MainContent:TxtDate"] = target_date
-                hiddens["_ctl0:MainContent:RadBtnSel"] = "M"
-                hiddens["_ctl0:MainContent:BtnRep"] = "Submit"
+            try:
+                target_dt = datetime.strptime(target_date, "%d/%m/%Y")
+            except Exception:
+                target_date = _today_ist_str()
+                target_dt = datetime.strptime(target_date, "%d/%m/%Y")
 
-                r2 = sess.post(
-                    KRAMA_MAIN_REP_URL,
-                    data=hiddens,
-                    headers={"Referer": KRAMA_MAIN_REP_URL},
-                    timeout=10,
-                    verify=False,
-                )
-                cbs = re.findall(r'<input[^>]*type=["\']checkbox["\'][^>]*name=["\']([^"\']+)["\']', r2.text, re.I)
-                if r2.status_code == 200 and cbs:
-                    h2 = _extract_hidden_inputs(r2.text)
-                    h2[cbs[0]] = "on"
-                    h2["_ctl0:MainContent:BtnRep"] = "View Report"
-                    r3 = sess.post(
-                        r2.url,
-                        data=h2,
-                        headers={"Referer": r2.url},
-                        timeout=14,
-                        verify=False,
-                    )
-                    if r3.status_code == 200:
-                        parsed = parse_krama_daily_market_html(r3.text, report_date=target_date)
-                        if parsed.get("total_items", 0) > 0:
-                            try:
-                                with open(MARKET_CACHE_FILE, "w", encoding="utf-8") as f:
-                                    json.dump(parsed, f, ensure_ascii=False, indent=2)
-                            except Exception:
-                                pass
-                            return parsed
-                        return {
-                            "report_date": target_date,
-                            "markets_count": 0,
-                            "districts_count": 0,
-                            "total_items": 0,
-                            "source": r3.url,
-                            "data": [],
-                            "no_data_for_date": True,
-                        }
+            batches: list[dict] = []
+            seen_keys = set()
+            seen_mkts = set()
+            seen_dists = set()
+
+            for offset in range(0, 7):
+                d_str = (target_dt - timedelta(days=offset)).strftime("%d/%m/%Y")
+                batch = _fetch_single_krama_daily_market_date(sess, d_str)
+                if batch and batch.get("total_items", 0) > 0:
+                    batches.append(batch)
+                    for row in batch["data"]:
+                        seen_keys.add((
+                            (row.get("market") or "").strip().upper(),
+                            (row.get("commodity_en") or "").strip().lower(),
+                            (row.get("variety") or "").strip().lower(),
+                            (row.get("grade") or "").strip().lower(),
+                        ))
+                        seen_mkts.add(row.get("market", ""))
+                        if row.get("district") != "Other / State":
+                            seen_dists.add(row.get("district"))
+
+                # Always inspect at least today (0) + yesterday (1) for missing crop fallback,
+                # then stop once we have broad statewide APMC coverage.
+                if offset >= 1 and len(seen_keys) >= 350 and len(seen_mkts) >= 50 and len(seen_dists) >= 20:
+                    break
+
+            if batches:
+                merged = merge_district_apmc_batches(batches, target_date=target_date)
+                # Preserve anything from prior cache only if still sparse (< 200 items)
+                if merged["total_items"] < 200 and cached.get("data"):
+                    merged = merge_district_apmc_batches([merged, cached], target_date=target_date)
+
+                if merged["total_items"] > 0:
+                    try:
+                        with open(MARKET_CACHE_FILE, "w", encoding="utf-8") as f:
+                            json.dump(merged, f, ensure_ascii=False, indent=2)
+                    except Exception:
+                        pass
+                    return merged
         except Exception:
             pass
 

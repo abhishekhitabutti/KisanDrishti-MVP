@@ -1,24 +1,10 @@
 {
-  "report_date": "02/11/2026",
+  "report_date": "06/12/2026",
   "markets_count": 73,
   "source": "https://www.krama.karnataka.gov.in/Home",
   "title": "Krishi Marata Vahini - Karnataka State Agricultural Marketing Board (KSAMB)",
-  "total_items": 288,
+  "total_items": 295,
   "data": [
-    {
-      "category_en": "Cereals",
-      "category_kn": "ಧಾನ್ಯಗಳು {Cereals}",
-      "commodity_en": "Wheat",
-      "commodity_kn": "ಗೋಧಿ",
-      "variety_en": "Bansi",
-      "variety_kn": "ಬನ್ಸಿ",
-      "variety_raw": "Bansi / ಬನ್ಸಿ (*)",
-      "min_price": 5000,
-      "max_price": 5000,
-      "modal_price": 5000,
-      "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
-    },
     {
       "category_en": "Cereals",
       "category_kn": "ಧಾನ್ಯಗಳು {Cereals}",
@@ -27,11 +13,13 @@
       "variety_en": "Mexican",
       "variety_kn": "ಮೆಕ್ಸಿಕನ್",
       "variety_raw": "Mexican / ಮೆಕ್ಸಿಕನ್ (*)",
-      "min_price": 2500,
-      "max_price": 2700,
-      "modal_price": 2600,
+      "min_price": 2550,
+      "max_price": 3750,
+      "modal_price": 3150,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Cereals",
@@ -41,11 +29,13 @@
       "variety_en": "Sona",
       "variety_kn": "ಸೋನ",
       "variety_raw": "Sona / ಸೋನ (*)",
-      "min_price": 2829,
-      "max_price": 3800,
-      "modal_price": 3314,
+      "min_price": 3456,
+      "max_price": 3760,
+      "modal_price": 3608,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Cereals",
@@ -55,11 +45,13 @@
       "variety_en": "Red",
       "variety_kn": "ಕೆಂಪು",
       "variety_raw": "Red / ಕೆಂಪು (*)",
-      "min_price": 2600,
-      "max_price": 5499,
-      "modal_price": 4049,
+      "min_price": 2625,
+      "max_price": 3600,
+      "modal_price": 3112,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Cereals",
@@ -69,11 +61,13 @@
       "variety_en": "White",
       "variety_kn": "ಬಿಳಿ",
       "variety_raw": "White / ಬಿಳಿ (*)",
-      "min_price": 2169,
-      "max_price": 5025,
-      "modal_price": 3597,
+      "min_price": 2065,
+      "max_price": 6765,
+      "modal_price": 4415,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Cereals",
@@ -83,11 +77,13 @@
       "variety_en": "H.D.",
       "variety_kn": "ಹೈಬ್ರಿಡ್",
       "variety_raw": "H.D. / ಹೈಬ್ರಿಡ್ (*)",
-      "min_price": 2900,
-      "max_price": 2975,
-      "modal_price": 2937,
+      "min_price": 2300,
+      "max_price": 4100,
+      "modal_price": 3200,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Cereals",
@@ -97,11 +93,13 @@
       "variety_en": "Jawari",
       "variety_kn": "ಜವರಿ",
       "variety_raw": "Jawari / ಜವರಿ (*)",
-      "min_price": 2610,
-      "max_price": 2729,
-      "modal_price": 2669,
+      "min_price": 2370,
+      "max_price": 3469,
+      "modal_price": 2919,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Cereals",
@@ -112,10 +110,12 @@
       "variety_kn": "ಸ್ಥಳೀಯ",
       "variety_raw": "Local / ಸ್ಥಳೀಯ (*)",
       "min_price": 2400,
-      "max_price": 4600,
-      "modal_price": 3500,
+      "max_price": 5200,
+      "modal_price": 3800,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Cereals",
@@ -125,11 +125,13 @@
       "variety_en": "Medium",
       "variety_kn": "ಸಾಧಾರಣ",
       "variety_raw": "Medium / ಸಾಧಾರಣ (*)",
-      "min_price": 2300,
-      "max_price": 3801,
-      "modal_price": 3050,
+      "min_price": 3180,
+      "max_price": 3180,
+      "modal_price": 3180,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Cereals",
@@ -139,11 +141,13 @@
       "variety_en": "Mill Wheat",
       "variety_kn": "ಗಿರಣಿ ಗೋಧಿ",
       "variety_raw": "Mill Wheat / ಗಿರಣಿ ಗೋಧಿ (*)",
-      "min_price": 3100,
-      "max_price": 5800,
-      "modal_price": 4450,
+      "min_price": 5300,
+      "max_price": 5500,
+      "modal_price": 5400,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Cereals",
@@ -153,11 +157,13 @@
       "variety_en": "Sharabathi",
       "variety_kn": "ಶರಬತಿ",
       "variety_raw": "Sharabathi / ಶರಬತಿ (*)",
-      "min_price": 2250,
-      "max_price": 3400,
-      "modal_price": 2825,
+      "min_price": 2400,
+      "max_price": 3300,
+      "modal_price": 2850,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Cereals",
@@ -167,11 +173,13 @@
       "variety_en": "Other",
       "variety_kn": "ಇತರೆ",
       "variety_raw": "Other / ಇತರೆ (*)",
-      "min_price": 1800,
-      "max_price": 6800,
-      "modal_price": 4300,
+      "min_price": 3967,
+      "max_price": 7300,
+      "modal_price": 5633,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Cereals",
@@ -181,11 +189,13 @@
       "variety_en": "Paddy",
       "variety_kn": "ಭತ್ತ-1",
       "variety_raw": "Paddy / ಭತ್ತ-1 (*)",
-      "min_price": 2100,
-      "max_price": 5400,
-      "modal_price": 3750,
+      "min_price": 1700,
+      "max_price": 5000,
+      "modal_price": 3350,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Cereals",
@@ -195,11 +205,45 @@
       "variety_en": "I.R. 64",
       "variety_kn": "ಐ.ಆರ್.64",
       "variety_raw": "I.R. 64 / ಐ.ಆರ್.64 (*)",
-      "min_price": 2000,
-      "max_price": 3250,
-      "modal_price": 2625,
+      "min_price": 1907,
+      "max_price": 2500,
+      "modal_price": 2203,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
+    },
+    {
+      "category_en": "Cereals",
+      "category_kn": "ಧಾನ್ಯಗಳು {Cereals}",
+      "commodity_en": "Paddy",
+      "commodity_kn": "ಭತ್ತ",
+      "variety_en": "Paddy 1001",
+      "variety_kn": "ಭತ್ತ-1001",
+      "variety_raw": "Paddy 1001 / ಭತ್ತ-1001 (*)",
+      "min_price": 2200,
+      "max_price": 2973,
+      "modal_price": 2586,
+      "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
+    },
+    {
+      "category_en": "Cereals",
+      "category_kn": "ಧಾನ್ಯಗಳು {Cereals}",
+      "commodity_en": "Paddy",
+      "commodity_kn": "ಭತ್ತ",
+      "variety_en": "Sanna Bhatta",
+      "variety_kn": "ಸಣ್ಣ ಭತ್ತ",
+      "variety_raw": "Sanna Bhatta / ಸಣ್ಣ ಭತ್ತ (*)",
+      "min_price": 4173,
+      "max_price": 4395,
+      "modal_price": 4284,
+      "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Cereals",
@@ -209,11 +253,13 @@
       "variety_en": "Paddy Sona",
       "variety_kn": "ಭತ್ತ ಸೋನ",
       "variety_raw": "Paddy Sona / ಭತ್ತ ಸೋನ (*)",
-      "min_price": 2480,
-      "max_price": 5450,
-      "modal_price": 3965,
+      "min_price": 1600,
+      "max_price": 3960,
+      "modal_price": 2780,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Cereals",
@@ -223,11 +269,13 @@
       "variety_en": "Sona Mahsuri",
       "variety_kn": "ಸೋನ ಮಸೂರಿ",
       "variety_raw": "Sona Mahsuri / ಸೋನ ಮಸೂರಿ (*)",
-      "min_price": 2180,
-      "max_price": 4728,
-      "modal_price": 3454,
+      "min_price": 2335,
+      "max_price": 4300,
+      "modal_price": 3317,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Cereals",
@@ -237,25 +285,13 @@
       "variety_en": "Rajahamsa",
       "variety_kn": "ರಾಜಹಂಸ",
       "variety_raw": "Rajahamsa / ರಾಜಹಂಸ (*)",
-      "min_price": 1501,
-      "max_price": 2150,
-      "modal_price": 1825,
+      "min_price": 2389,
+      "max_price": 2459,
+      "modal_price": 2424,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
-    },
-    {
-      "category_en": "Cereals",
-      "category_kn": "ಧಾನ್ಯಗಳು {Cereals}",
-      "commodity_en": "Paddy",
-      "commodity_kn": "ಭತ್ತ",
-      "variety_en": "Hassan Dappa",
-      "variety_kn": "ಹಾಸನ್ ದಪ್ಪ",
-      "variety_raw": "Hassan Dappa / ಹಾಸನ್ ದಪ್ಪ (*)",
-      "min_price": 2000,
-      "max_price": 2300,
-      "modal_price": 2150,
-      "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Cereals",
@@ -266,24 +302,28 @@
       "variety_kn": "ಜಯ",
       "variety_raw": "Jaya / ಜಯ (*)",
       "min_price": 2000,
-      "max_price": 2000,
-      "modal_price": 2000,
+      "max_price": 3900,
+      "modal_price": 2950,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Cereals",
       "category_kn": "ಧಾನ್ಯಗಳು {Cereals}",
       "commodity_en": "Paddy",
       "commodity_kn": "ಭತ್ತ",
-      "variety_en": "Paddy Malnad Gidda",
-      "variety_kn": "ಭತ್ತ ಮಲ್ನಾಡ್ ಗಿಡ್ಡ",
-      "variety_raw": "Paddy Malnad Gidda / ಭತ್ತ ಮಲ್ನಾಡ್ ಗಿಡ್ಡ (*)",
-      "min_price": 3300,
-      "max_price": 3700,
-      "modal_price": 3500,
+      "variety_en": "Padma",
+      "variety_kn": "ಪದ್ಮ",
+      "variety_raw": "Padma / ಪದ್ಮ (*)",
+      "min_price": 2750,
+      "max_price": 2750,
+      "modal_price": 2750,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Cereals",
@@ -293,11 +333,29 @@
       "variety_en": "Paddy Dappa",
       "variety_kn": "ಭತ್ತ ದಪ್ಪ",
       "variety_raw": "Paddy Dappa / ಭತ್ತ ದಪ್ಪ (*)",
-      "min_price": 2000,
-      "max_price": 2400,
-      "modal_price": 2200,
+      "min_price": 1800,
+      "max_price": 3400,
+      "modal_price": 2600,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
+    },
+    {
+      "category_en": "Cereals",
+      "category_kn": "ಧಾನ್ಯಗಳು {Cereals}",
+      "commodity_en": "Paddy",
+      "commodity_kn": "ಭತ್ತ",
+      "variety_en": "Paddy Jyoti",
+      "variety_kn": "ಭತ್ತ ಜ್ಯೋತಿ",
+      "variety_raw": "Paddy Jyoti /  ಭತ್ತ ಜ್ಯೋತಿ (*)",
+      "min_price": 2600,
+      "max_price": 2600,
+      "modal_price": 2600,
+      "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Cereals",
@@ -307,11 +365,13 @@
       "variety_en": "Paddy Fine Variety",
       "variety_kn": "ಉತ್ತಮ",
       "variety_raw": "Paddy Fine Variety / ಉತ್ತಮ (*)",
-      "min_price": 3800,
-      "max_price": 4200,
-      "modal_price": 4000,
+      "min_price": 2800,
+      "max_price": 5262,
+      "modal_price": 4031,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Cereals",
@@ -322,10 +382,12 @@
       "variety_kn": "ಸಾಧಾರಣ",
       "variety_raw": "Paddy Medium Variety / ಸಾಧಾರಣ (*)",
       "min_price": 2000,
-      "max_price": 5135,
-      "modal_price": 3567,
+      "max_price": 4000,
+      "modal_price": 3000,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Cereals",
@@ -335,11 +397,13 @@
       "variety_en": "Paddy Coarse Variety",
       "variety_kn": "ದಪ್ಪ",
       "variety_raw": "Paddy Coarse Variety / ದಪ್ಪ (*)",
-      "min_price": 2900,
-      "max_price": 2900,
-      "modal_price": 2900,
+      "min_price": 2000,
+      "max_price": 2000,
+      "modal_price": 2000,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Cereals",
@@ -349,11 +413,13 @@
       "variety_en": "Sona Masuri Old",
       "variety_kn": "ಹಳೇ ಸೋನ ಮಸೂರಿ",
       "variety_raw": "Sona Masuri Old  / ಹಳೇ ಸೋನ ಮಸೂರಿ (*)",
-      "min_price": 3900,
-      "max_price": 6000,
-      "modal_price": 4950,
+      "min_price": 2142,
+      "max_price": 5220,
+      "modal_price": 3681,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Cereals",
@@ -363,11 +429,13 @@
       "variety_en": "Sona Masuri New",
       "variety_kn": "ಹೊಸ ಸೋನ ಮಸೂರಿ",
       "variety_raw": "Sona Masuri New / ಹೊಸ ಸೋನ ಮಸೂರಿ (*)",
-      "min_price": 2200,
+      "min_price": 1600,
       "max_price": 4000,
-      "modal_price": 3100,
+      "modal_price": 2800,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Cereals",
@@ -377,11 +445,13 @@
       "variety_en": "Kaveri sona",
       "variety_kn": "ಕಾವೇರಿ ಸೋನ",
       "variety_raw": "Kaveri sona / ಕಾವೇರಿ ಸೋನ  (*)",
-      "min_price": 2900,
-      "max_price": 3800,
-      "modal_price": 3350,
+      "min_price": 2750,
+      "max_price": 3765,
+      "modal_price": 3257,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Cereals",
@@ -391,11 +461,13 @@
       "variety_en": "Paddy RNR New",
       "variety_kn": "ಭತ್ತದ ಆರ್ಎನ್ಆರ್ ಹೊಸದು",
       "variety_raw": "Paddy RNR New / ಭತ್ತದ ಆರ್ಎನ್ಆರ್ ಹೊಸದು (*)",
-      "min_price": 2250,
-      "max_price": 4500,
-      "modal_price": 3375,
+      "min_price": 2800,
+      "max_price": 4653,
+      "modal_price": 3726,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Cereals",
@@ -405,11 +477,13 @@
       "variety_en": "Paddy RNR Old",
       "variety_kn": "ಭತ್ತದ ಆರ್ಎನ್ಆರ್ ಹಳೆಯದು",
       "variety_raw": "Paddy RNR Old / ಭತ್ತದ ಆರ್ಎನ್ಆರ್ ಹಳೆಯದು (*)",
-      "min_price": 3110,
-      "max_price": 5550,
-      "modal_price": 4330,
+      "min_price": 2850,
+      "max_price": 6200,
+      "modal_price": 4525,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Cereals",
@@ -420,10 +494,12 @@
       "variety_kn": "ದಪ್ಪ",
       "variety_raw": "Coarse / ದಪ್ಪ (*)",
       "min_price": 2320,
-      "max_price": 10000,
-      "modal_price": 6160,
+      "max_price": 3130,
+      "modal_price": 2725,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Cereals",
@@ -433,11 +509,13 @@
       "variety_en": "Coarse (I.R.20)",
       "variety_kn": "ದಪ್ಪ (ಐ.ಆರ್.20)",
       "variety_raw": "Coarse (I.R.20) / ದಪ್ಪ (ಐ.ಆರ್.20) (*)",
-      "min_price": 2900,
-      "max_price": 3000,
-      "modal_price": 2950,
+      "min_price": 3200,
+      "max_price": 3200,
+      "modal_price": 3200,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Cereals",
@@ -447,11 +525,13 @@
       "variety_en": "CR 1009 (Coarse) Boiled",
       "variety_kn": "ಸಿ.ಆರ್.1009 (ಸಾಧಾರಣ )",
       "variety_raw": "CR 1009 (Coarse) Boiled / ಸಿ.ಆರ್.1009 (ಸಾಧಾರಣ ) (*)",
-      "min_price": 4700,
-      "max_price": 15000,
-      "modal_price": 9850,
+      "min_price": 2800,
+      "max_price": 6500,
+      "modal_price": 4650,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Cereals",
@@ -462,10 +542,12 @@
       "variety_kn": "ಉತ್ತಮ",
       "variety_raw": "Fine / ಉತ್ತಮ (*)",
       "min_price": 2500,
-      "max_price": 10096,
-      "modal_price": 6298,
+      "max_price": 10800,
+      "modal_price": 6650,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Cereals",
@@ -475,11 +557,29 @@
       "variety_en": "Govt. Quality",
       "variety_kn": "ಸರಕಾರಿ ಗುಣಮಟ್ಟ",
       "variety_raw": "Govt. Quality / ಸರಕಾರಿ ಗುಣಮಟ್ಟ (*)",
-      "min_price": 2600,
-      "max_price": 2600,
-      "modal_price": 2600,
+      "min_price": 2700,
+      "max_price": 2700,
+      "modal_price": 2700,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "category_en": "Cereals",
+      "category_kn": "ಧಾನ್ಯಗಳು {Cereals}",
+      "commodity_en": "Rice",
+      "commodity_kn": "ಅಕ್ಕಿ",
+      "variety_en": "IR 20 Fine Raw",
+      "variety_kn": "ಐ.ಆರ್.20 ಉತ್ತಮ",
+      "variety_raw": "IR 20 Fine Raw / ಐ.ಆರ್.20 ಉತ್ತಮ (*)",
+      "min_price": 2800,
+      "max_price": 2800,
+      "modal_price": 2800,
+      "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Cereals",
@@ -490,10 +590,12 @@
       "variety_kn": "ಐ.ಆರ್.20",
       "variety_raw": "IR 20 / ಐ.ಆರ್.20  (*)",
       "min_price": 3000,
-      "max_price": 7000,
-      "modal_price": 5000,
+      "max_price": 5000,
+      "modal_price": 4000,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Cereals",
@@ -503,11 +605,13 @@
       "variety_en": "Boiled Rice",
       "variety_kn": "ಬಾಯ್ಲಡ್ ರೈಸ್",
       "variety_raw": "Boiled Rice / ಬಾಯ್ಲಡ್ ರೈಸ್ (*)",
-      "min_price": 2510,
+      "min_price": 2600,
       "max_price": 6000,
-      "modal_price": 4255,
+      "modal_price": 4300,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Cereals",
@@ -517,25 +621,13 @@
       "variety_en": "Medium",
       "variety_kn": "ಮಧ್ಯಮ",
       "variety_raw": "Medium / ಮಧ್ಯಮ (*)",
-      "min_price": 2320,
-      "max_price": 74000,
-      "modal_price": 38160,
+      "min_price": 2158,
+      "max_price": 6900,
+      "modal_price": 4529,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
-    },
-    {
-      "category_en": "Cereals",
-      "category_kn": "ಧಾನ್ಯಗಳು {Cereals}",
-      "commodity_en": "Rice",
-      "commodity_kn": "ಅಕ್ಕಿ",
-      "variety_en": "Sona Masuri Old",
-      "variety_kn": "ಹಳೇ ಸೋನ ಮಸೂರಿ",
-      "variety_raw": "Sona Masuri Old  / ಹಳೇ ಸೋನ ಮಸೂರಿ (*)",
-      "min_price": 7000,
-      "max_price": 7900,
-      "modal_price": 7450,
-      "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Cereals",
@@ -545,25 +637,13 @@
       "variety_en": "Sona Masuri New",
       "variety_kn": "ಹೊಸ ಸೋನ ಮಸೂರಿ",
       "variety_raw": "Sona Masuri New / ಹೊಸ ಸೋನ ಮಸೂರಿ (*)",
-      "min_price": 4086,
-      "max_price": 6390,
-      "modal_price": 5238,
+      "min_price": 6400,
+      "max_price": 6400,
+      "modal_price": 6400,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
-    },
-    {
-      "category_en": "Cereals",
-      "category_kn": "ಧಾನ್ಯಗಳು {Cereals}",
-      "commodity_en": "Rice",
-      "commodity_kn": "ಅಕ್ಕಿ",
-      "variety_en": "I. R. - 64",
-      "variety_kn": "ಐ.ಆರ್.64",
-      "variety_raw": "I. R. - 64 / ಐ.ಆರ್.64 (*)",
-      "min_price": 3000,
-      "max_price": 3200,
-      "modal_price": 3100,
-      "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Cereals",
@@ -573,11 +653,13 @@
       "variety_en": "Jaya",
       "variety_kn": "ಜಯ",
       "variety_raw": "Jaya / ಜಯ (*)",
-      "min_price": 2100,
-      "max_price": 2100,
-      "modal_price": 2100,
+      "min_price": 2210,
+      "max_price": 3328,
+      "modal_price": 2769,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Cereals",
@@ -587,11 +669,13 @@
       "variety_en": "Basumathi",
       "variety_kn": "ಬಾಸುಮತಿ",
       "variety_raw": "Basumathi / ಬಾಸುಮತಿ (*)",
-      "min_price": 10480,
-      "max_price": 10480,
-      "modal_price": 10480,
+      "min_price": 12000,
+      "max_price": 12000,
+      "modal_price": 12000,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Cereals",
@@ -601,11 +685,29 @@
       "variety_en": "Sona",
       "variety_kn": "ಸೋನ",
       "variety_raw": "Sona / ಸೋನ (*)",
-      "min_price": 5200,
-      "max_price": 6650,
-      "modal_price": 5925,
+      "min_price": 3725,
+      "max_price": 6000,
+      "modal_price": 4862,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "category_en": "Cereals",
+      "category_kn": "ಧಾನ್ಯಗಳು {Cereals}",
+      "commodity_en": "Rice",
+      "commodity_kn": "ಅಕ್ಕಿ",
+      "variety_en": "Hassan Dappa",
+      "variety_kn": "ಹಾಸನ್ ದಪ್ಪ",
+      "variety_raw": "Hassan Dappa / ಹಾಸನ್ ದಪ್ಪ (*)",
+      "min_price": 3200,
+      "max_price": 3200,
+      "modal_price": 3200,
+      "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Cereals",
@@ -616,10 +718,12 @@
       "variety_kn": "ನುಚ್ಚಕ್ಕಿ",
       "variety_raw": "Broken Rice / ನುಚ್ಚಕ್ಕಿ (*)",
       "min_price": 1600,
-      "max_price": 5500,
-      "modal_price": 3550,
+      "max_price": 4325,
+      "modal_price": 2962,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Cereals",
@@ -629,11 +733,13 @@
       "variety_en": "Dappa",
       "variety_kn": "ದಪ್ಪ",
       "variety_raw": "Dappa / ದಪ್ಪ (*)",
-      "min_price": 2320,
+      "min_price": 2800,
       "max_price": 3400,
-      "modal_price": 2860,
+      "modal_price": 3100,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Cereals",
@@ -643,11 +749,13 @@
       "variety_en": "Other",
       "variety_kn": "ಇತರೆ",
       "variety_raw": "Other / ಇತರೆ (*)",
-      "min_price": 2000,
-      "max_price": 8100,
-      "modal_price": 5050,
+      "min_price": 1835,
+      "max_price": 8360,
+      "modal_price": 5097,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Cereals",
@@ -657,11 +765,13 @@
       "variety_en": "Hybrid",
       "variety_kn": "Local",
       "variety_raw": "Hybrid/Local / ಹೈಬ್ರಿಡ್ ಸ್ಥಳೀಯ (*)",
-      "min_price": 1530,
-      "max_price": 3340,
-      "modal_price": 2435,
+      "min_price": 2000,
+      "max_price": 3600,
+      "modal_price": 2800,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Cereals",
@@ -671,11 +781,13 @@
       "variety_en": "Local",
       "variety_kn": "ಸ್ಥಳೀಯ",
       "variety_raw": "Local / ಸ್ಥಳೀಯ (*)",
-      "min_price": 2000,
-      "max_price": 3888,
-      "modal_price": 2944,
+      "min_price": 1400,
+      "max_price": 3670,
+      "modal_price": 2535,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Cereals",
@@ -685,11 +797,13 @@
       "variety_en": "Yellow",
       "variety_kn": "ಹಳದಿ",
       "variety_raw": "Yellow / ಹಳದಿ (*)",
-      "min_price": 2560,
-      "max_price": 3350,
-      "modal_price": 2955,
+      "min_price": 2500,
+      "max_price": 12000,
+      "modal_price": 7250,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Cereals",
@@ -699,11 +813,13 @@
       "variety_en": "Sweet Corn (For Biscuits)",
       "variety_kn": "ಸ್ವೀಟ್ ಕಾರನ್",
       "variety_raw": "Sweet Corn (For Biscuits) / ಸ್ವೀಟ್ ಕಾರನ್ (*)",
-      "min_price": 1000,
-      "max_price": 1500,
-      "modal_price": 1250,
+      "min_price": 1200,
+      "max_price": 1600,
+      "modal_price": 1400,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Cereals",
@@ -713,11 +829,13 @@
       "variety_en": "Popcorn",
       "variety_kn": "ಜೋಳದ ಅರಳು",
       "variety_raw": "Popcorn / ಜೋಳದ ಅರಳು (*)",
-      "min_price": 3090,
-      "max_price": 7000,
-      "modal_price": 5045,
+      "min_price": 3000,
+      "max_price": 7500,
+      "modal_price": 5250,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Cereals",
@@ -727,11 +845,13 @@
       "variety_en": "Other",
       "variety_kn": "ಇತರೆ",
       "variety_raw": "Other / ಇತರೆ (*)",
-      "min_price": 2600,
-      "max_price": 2976,
-      "modal_price": 2788,
+      "min_price": 2900,
+      "max_price": 3300,
+      "modal_price": 3100,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Cereals",
@@ -741,11 +861,13 @@
       "variety_en": "Jowar ( White)",
       "variety_kn": "ಜೋಳ ಬಿಳಿ",
       "variety_raw": "Jowar ( White) / ಜೋಳ ಬಿಳಿ (*)",
-      "min_price": 800,
-      "max_price": 9500,
-      "modal_price": 5150,
+      "min_price": 1899,
+      "max_price": 8800,
+      "modal_price": 5349,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Cereals",
@@ -755,11 +877,13 @@
       "variety_en": "Local",
       "variety_kn": "ಸ್ಥಳೀಯ",
       "variety_raw": "Local / ಸ್ಥಳೀಯ (*)",
-      "min_price": 2100,
-      "max_price": 4019,
-      "modal_price": 3059,
+      "min_price": 2400,
+      "max_price": 7800,
+      "modal_price": 5100,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Cereals",
@@ -769,11 +893,13 @@
       "variety_en": "Jowar Hybrid",
       "variety_kn": "ಹೈಬ್ರಿಡ್ ಜೋಳ",
       "variety_raw": "Jowar Hybrid / ಹೈಬ್ರಿಡ್ ಜೋಳ (*)",
-      "min_price": 2323,
-      "max_price": 4072,
-      "modal_price": 3197,
+      "min_price": 1706,
+      "max_price": 6362,
+      "modal_price": 4034,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Cereals",
@@ -783,11 +909,13 @@
       "variety_en": "Other",
       "variety_kn": "ಇತರೆ",
       "variety_raw": "Other / ಇತರೆ (*)",
-      "min_price": 4500,
-      "max_price": 4500,
-      "modal_price": 4500,
+      "min_price": 2500,
+      "max_price": 3950,
+      "modal_price": 3225,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Cereals",
@@ -797,11 +925,13 @@
       "variety_en": "Hybrid",
       "variety_kn": "ಹೈಬ್ರಿಡ್",
       "variety_raw": "Hybrid / ಹೈಬ್ರಿಡ್ (*)",
-      "min_price": 2450,
-      "max_price": 5900,
-      "modal_price": 4175,
+      "min_price": 2605,
+      "max_price": 4200,
+      "modal_price": 3402,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Cereals",
@@ -811,25 +941,29 @@
       "variety_en": "Local",
       "variety_kn": "ಸ್ಥಳೀಯ",
       "variety_raw": "Local / ಸ್ಥಳೀಯ (*)",
-      "min_price": 2350,
-      "max_price": 3601,
-      "modal_price": 2975,
+      "min_price": 1900,
+      "max_price": 3750,
+      "modal_price": 2825,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Cereals",
       "category_kn": "ಧಾನ್ಯಗಳು {Cereals}",
-      "commodity_en": "Bajra",
-      "commodity_kn": "ಸಜ್ಜೆ",
-      "variety_en": "Other",
-      "variety_kn": "ಇತರೆ",
-      "variety_raw": "Other / ಇತರೆ (*)",
-      "min_price": 3000,
-      "max_price": 3300,
-      "modal_price": 3150,
+      "commodity_en": "Barley",
+      "commodity_kn": "ಬಾರ್ಲಿ",
+      "variety_en": "Local",
+      "variety_kn": "ಸ್ಥಳೀಯ",
+      "variety_raw": "Local / ಸ್ಥಳೀಯ (*)",
+      "min_price": 6200,
+      "max_price": 6200,
+      "modal_price": 6200,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Cereals",
@@ -839,11 +973,13 @@
       "variety_en": "Fine",
       "variety_kn": "ಉತ್ತಮ",
       "variety_raw": "Fine / ಉತ್ತಮ (*)",
-      "min_price": 3300,
-      "max_price": 5100,
-      "modal_price": 4200,
+      "min_price": 2775,
+      "max_price": 4800,
+      "modal_price": 3787,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Cereals",
@@ -853,11 +989,13 @@
       "variety_en": "Local",
       "variety_kn": "ಸ್ಥಳೀಯ",
       "variety_raw": "Local / ಸ್ಥಳೀಯ (*)",
-      "min_price": 2311,
-      "max_price": 5205,
-      "modal_price": 3758,
+      "min_price": 2480,
+      "max_price": 5000,
+      "modal_price": 3740,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Cereals",
@@ -868,10 +1006,12 @@
       "variety_kn": "ಕೆಂಪು",
       "variety_raw": "Red / ಕೆಂಪು (*)",
       "min_price": 3000,
-      "max_price": 3300,
-      "modal_price": 3150,
+      "max_price": 3200,
+      "modal_price": 3100,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Cereals",
@@ -881,11 +1021,29 @@
       "variety_en": "Hybrid",
       "variety_kn": "ಹೈಬ್ರಿಡ್",
       "variety_raw": "Hybrid / ಹೈಬ್ರಿಡ್ (*)",
-      "min_price": 3220,
-      "max_price": 3671,
-      "modal_price": 3445,
+      "min_price": 2424,
+      "max_price": 3489,
+      "modal_price": 2956,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
+    },
+    {
+      "category_en": "Cereals",
+      "category_kn": "ಧಾನ್ಯಗಳು {Cereals}",
+      "commodity_en": "Ragi",
+      "commodity_kn": "ರಾಗಿ",
+      "variety_en": "Feeds (Poultry Quality)",
+      "variety_kn": "ಫೀಡ್ಸ್ (ಪೌಲ್ಟ್ರಿ ಕ್ವಾಲಿಟಿ)",
+      "variety_raw": "Feeds (Poultry Quality) / ಫೀಡ್ಸ್ (ಪೌಲ್ಟ್ರಿ ಕ್ವಾಲಿಟಿ) (*)",
+      "min_price": 3100,
+      "max_price": 5000,
+      "modal_price": 4050,
+      "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Cereals",
@@ -895,11 +1053,13 @@
       "variety_en": "Medium",
       "variety_kn": "ಮಧ್ಯಮ",
       "variety_raw": "Medium / ಮಧ್ಯಮ (*)",
-      "min_price": 3280,
-      "max_price": 5000,
-      "modal_price": 4140,
+      "min_price": 3050,
+      "max_price": 3400,
+      "modal_price": 3225,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Cereals",
@@ -909,11 +1069,13 @@
       "variety_en": "Other",
       "variety_kn": "ಇತರೆ",
       "variety_raw": "Other / ಇತರೆ (*)",
-      "min_price": 3400,
-      "max_price": 3800,
-      "modal_price": 3600,
+      "min_price": 3000,
+      "max_price": 3900,
+      "modal_price": 3450,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Cereals",
@@ -923,11 +1085,13 @@
       "variety_en": "Navane Hybrid",
       "variety_kn": "ನವಣೆ ಹೈಬ್ರಿಡ್",
       "variety_raw": "Navane Hybrid / ನವಣೆ ಹೈಬ್ರಿಡ್ (*)",
-      "min_price": 3010,
-      "max_price": 5308,
-      "modal_price": 4159,
+      "min_price": 3810,
+      "max_price": 5500,
+      "modal_price": 4655,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Cereals",
@@ -937,25 +1101,61 @@
       "variety_en": "Other",
       "variety_kn": "ಇತರೆ",
       "variety_raw": "Other / ಇತರೆ (*)",
-      "min_price": 3780,
-      "max_price": 6000,
-      "modal_price": 4890,
+      "min_price": 3100,
+      "max_price": 8219,
+      "modal_price": 5659,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
+    },
+    {
+      "category_en": "Cereals",
+      "category_kn": "ಧಾನ್ಯಗಳು {Cereals}",
+      "commodity_en": "Same",
+      "commodity_kn": "Savi",
+      "variety_en": "Same",
+      "variety_kn": "Savi Local",
+      "variety_raw": "Same/Savi Local / ಸಾಮೆ / ಸಾವಿ (*)",
+      "min_price": 8000,
+      "max_price": 20000,
+      "modal_price": 14000,
+      "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
+      "report_date": "06/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "category_en": "Cereals",
+      "category_kn": "ಧಾನ್ಯಗಳು {Cereals}",
+      "commodity_en": "Sajje",
+      "commodity_kn": "ಸಜ್ಜೆ",
+      "variety_en": "Sajje",
+      "variety_kn": "ಸಜ್ಜೆ",
+      "variety_raw": "Sajje / ಸಜ್ಜೆ (*)",
+      "min_price": 1809,
+      "max_price": 3300,
+      "modal_price": 2554,
+      "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Cereals",
       "category_kn": "ಧಾನ್ಯಗಳು {Cereals}",
       "commodity_en": "Cashewnut",
       "commodity_kn": "ಗೋಡಂಬಿ",
-      "variety_en": "Local(Raw)",
-      "variety_kn": "ಲೋಕಲ್ (ರಾ)",
-      "variety_raw": "Local(Raw) / ಲೋಕಲ್ (ರಾ) (*)",
-      "min_price": 15810,
-      "max_price": 16600,
-      "modal_price": 16205,
+      "variety_en": "Other",
+      "variety_kn": "ಇತರೆ",
+      "variety_raw": "Other / ಇತರೆ (*)",
+      "min_price": 18000,
+      "max_price": 19600,
+      "modal_price": 18800,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Cereals",
@@ -965,25 +1165,13 @@
       "variety_en": "Dry Grapes",
       "variety_kn": "ಒಣದ್ರಾಕ್ಷಿ",
       "variety_raw": "Dry Grapes / ಒಣದ್ರಾಕ್ಷಿ (*)",
-      "min_price": 16000,
+      "min_price": 1500,
       "max_price": 85000,
-      "modal_price": 50500,
+      "modal_price": 43250,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
-    },
-    {
-      "category_en": "Fibre Crops",
-      "category_kn": "ನಾರಿನ ಬೆಳೆಗಳು {Fibre Crops}",
-      "commodity_en": "Cotton",
-      "commodity_kn": "ಹತ್ತಿ",
-      "variety_en": "Suyodhar",
-      "variety_kn": "ಸುಯೋಧರ್",
-      "variety_raw": "Suyodhar / ಸುಯೋಧರ್ (*)",
-      "min_price": 8100,
-      "max_price": 12200,
-      "modal_price": 10150,
-      "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Fibre Crops",
@@ -993,11 +1181,13 @@
       "variety_en": "NH-44 COTTON",
       "variety_kn": "ಎನ್.ಹಚ್.44 ಹತ್ತಿ",
       "variety_raw": "NH-44 COTTON / ಎನ್.ಹಚ್.44 ಹತ್ತಿ (*)",
-      "min_price": 7700,
-      "max_price": 10100,
-      "modal_price": 8900,
+      "min_price": 9200,
+      "max_price": 9200,
+      "modal_price": 9200,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Fibre Crops",
@@ -1007,11 +1197,13 @@
       "variety_en": "BANNI",
       "variety_kn": "ಬನಿ",
       "variety_raw": "BANNI / ಬನಿ (*)",
-      "min_price": 6568,
-      "max_price": 10780,
-      "modal_price": 8674,
+      "min_price": 7082,
+      "max_price": 12800,
+      "modal_price": 9941,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Fibre Crops",
@@ -1021,11 +1213,13 @@
       "variety_en": "HYBRID-44",
       "variety_kn": "ಹೈಬ್ರಿಡ್-44",
       "variety_raw": "HYBRID-44 / ಹೈಬ್ರಿಡ್-44 (*)",
-      "min_price": 8400,
-      "max_price": 9700,
-      "modal_price": 9050,
+      "min_price": 8000,
+      "max_price": 9650,
+      "modal_price": 8825,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Fibre Crops",
@@ -1035,11 +1229,13 @@
       "variety_en": "Jaydhar",
       "variety_kn": "ಜಯಧರ್",
       "variety_raw": "Jaydhar / ಜಯಧರ್ (*)",
-      "min_price": 17100,
-      "max_price": 17500,
-      "modal_price": 17300,
+      "min_price": 8000,
+      "max_price": 17300,
+      "modal_price": 12650,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Fibre Crops",
@@ -1049,11 +1245,13 @@
       "variety_en": "Jayadhar (Ginned)",
       "variety_kn": "ಜಯಧರ್ (ಜಿನ್ನಡ್)",
       "variety_raw": "Jayadhar (Ginned) / ಜಯಧರ್ (ಜಿನ್ನಡ್) (*)",
-      "min_price": 7501,
-      "max_price": 9689,
-      "modal_price": 8595,
+      "min_price": 5009,
+      "max_price": 9719,
+      "modal_price": 7364,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Fibre Crops",
@@ -1063,11 +1261,13 @@
       "variety_en": "D.C.H.",
       "variety_kn": "ಡಿ.ಸಿ.ಹೆಚ್.",
       "variety_raw": "D.C.H. / ಡಿ.ಸಿ.ಹೆಚ್.  (*)",
-      "min_price": 9000,
-      "max_price": 12800,
-      "modal_price": 10900,
+      "min_price": 8250,
+      "max_price": 13289,
+      "modal_price": 10769,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Fibre Crops",
@@ -1077,11 +1277,13 @@
       "variety_en": "Cotton-64",
       "variety_kn": "ಕಾಟನ್ -64",
       "variety_raw": "Cotton-64 / ಕಾಟನ್ -64 (*)",
-      "min_price": 7200,
-      "max_price": 7200,
-      "modal_price": 7200,
+      "min_price": 10596,
+      "max_price": 10596,
+      "modal_price": 10596,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Fibre Crops",
@@ -1091,11 +1293,13 @@
       "variety_en": "",
       "variety_kn": "",
       "variety_raw": "(*)",
-      "min_price": 3119,
-      "max_price": 12209,
-      "modal_price": 7664,
+      "min_price": 6021,
+      "max_price": 12800,
+      "modal_price": 9410,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Fibre Crops",
@@ -1105,11 +1309,13 @@
       "variety_en": "Other",
       "variety_kn": "ಇತರೆ",
       "variety_raw": "Other / ಇತರೆ (*)",
-      "min_price": 8000,
-      "max_price": 9500,
-      "modal_price": 8750,
+      "min_price": 7600,
+      "max_price": 16000,
+      "modal_price": 11800,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Fibre Crops",
@@ -1119,11 +1325,13 @@
       "variety_en": "Jaydhar",
       "variety_kn": "ಜಯಧರ್",
       "variety_raw": "Jaydhar / ಜಯಧರ್ (*)",
-      "min_price": 9500,
-      "max_price": 18400,
-      "modal_price": 13950,
+      "min_price": 17000,
+      "max_price": 17400,
+      "modal_price": 17200,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Fibre Crops",
@@ -1133,11 +1341,13 @@
       "variety_en": "Others",
       "variety_kn": "ಇತರೆ",
       "variety_raw": "Others / ಇತರೆ (*)",
-      "min_price": 17000,
-      "max_price": 19032,
-      "modal_price": 18016,
+      "min_price": 14000,
+      "max_price": 17000,
+      "modal_price": 15500,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Flowers",
@@ -1147,11 +1357,13 @@
       "variety_en": "Other",
       "variety_kn": "ಇತರೆ",
       "variety_raw": "Other / ಇತರೆ (*)",
-      "min_price": 6000,
-      "max_price": 10000,
-      "modal_price": 8000,
+      "min_price": 4000,
+      "max_price": 8000,
+      "modal_price": 6000,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Flowers",
@@ -1161,11 +1373,13 @@
       "variety_en": "Other",
       "variety_kn": "ಇತರೆ",
       "variety_raw": "Other / ಇತರೆ (*)",
-      "min_price": 1000,
-      "max_price": 2000,
-      "modal_price": 1500,
+      "min_price": 3000,
+      "max_price": 9000,
+      "modal_price": 6000,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Flowers",
@@ -1176,10 +1390,12 @@
       "variety_kn": "ಇತರೆ",
       "variety_raw": "Other / ಇತರೆ (*)",
       "min_price": 1000,
-      "max_price": 3000,
-      "modal_price": 2000,
+      "max_price": 6000,
+      "modal_price": 3500,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Flowers",
@@ -1189,39 +1405,45 @@
       "variety_en": "Other",
       "variety_kn": "ಇತರೆ",
       "variety_raw": "Other / ಇತರೆ (*)",
-      "min_price": 927,
-      "max_price": 2000,
-      "modal_price": 1463,
+      "min_price": 1000,
+      "max_price": 4000,
+      "modal_price": 2500,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Flowers",
       "category_kn": "ಹೂಗಳು {Flowers}",
       "commodity_en": "Soapnut",
       "commodity_kn": "ಸೀಗೇಕಾಯಿ",
-      "variety_en": "Fine New",
-      "variety_kn": "ಫೈನ್ ನ್ಯೂ",
-      "variety_raw": "Fine New / ಫೈನ್ ನ್ಯೂ (*)",
-      "min_price": 13000,
-      "max_price": 13500,
-      "modal_price": 13250,
+      "variety_en": "Medium",
+      "variety_kn": "ಮಧ್ಯಮ",
+      "variety_raw": "Medium / ಮಧ್ಯಮ (*)",
+      "min_price": 5400,
+      "max_price": 9100,
+      "modal_price": 7250,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Flowers",
       "category_kn": "ಹೂಗಳು {Flowers}",
-      "commodity_en": "Soapnut",
-      "commodity_kn": "ಸೀಗೇಕಾಯಿ",
-      "variety_en": "Other",
-      "variety_kn": "ಇತರೆ",
-      "variety_raw": "Other / ಇತರೆ (*)",
-      "min_price": 1600,
-      "max_price": 1600,
-      "modal_price": 1600,
+      "commodity_en": "Tamarind Seed",
+      "commodity_kn": "ಹುಣಸೇಬೀಜ",
+      "variety_en": "Tamarind Seed",
+      "variety_kn": "ಹುಣಸೆ ಬೀಜ",
+      "variety_raw": "Tamarind Seed / ಹುಣಸೆ ಬೀಜ (*)",
+      "min_price": 2650,
+      "max_price": 17500,
+      "modal_price": 10075,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Flowers",
@@ -1231,11 +1453,13 @@
       "variety_en": "Tamarind Fruit",
       "variety_kn": "ಹುಣಸೆಹಣ್ಣು",
       "variety_raw": "Tamarind Fruit / ಹುಣಸೆಹಣ್ಣು (*)",
-      "min_price": 6209,
-      "max_price": 16500,
-      "modal_price": 11354,
+      "min_price": 5760,
+      "max_price": 18000,
+      "modal_price": 11880,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Fruits",
@@ -1245,11 +1469,13 @@
       "variety_en": "Kasmir",
       "variety_kn": "Shimla - II",
       "variety_raw": "Kasmir/Shimla - II / ಕಾಶ್ಮೀರ್ / ಸಿಮ್ಲಾ-11 (*)",
-      "min_price": 17360,
-      "max_price": 17730,
-      "modal_price": 17545,
+      "min_price": 16660,
+      "max_price": 16660,
+      "modal_price": 16660,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Fruits",
@@ -1259,25 +1485,13 @@
       "variety_en": "Apple",
       "variety_kn": "ಸೇಬು",
       "variety_raw": "Apple / ಸೇಬು (*)",
-      "min_price": 3500,
-      "max_price": 19000,
-      "modal_price": 11250,
+      "min_price": 1000,
+      "max_price": 18000,
+      "modal_price": 9500,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
-    },
-    {
-      "category_en": "Fruits",
-      "category_kn": "ಹಣ್ಣುಗಳು {Fruits}",
-      "commodity_en": "Apple",
-      "commodity_kn": "ಸೇಬು",
-      "variety_en": "Other",
-      "variety_kn": "ಇತರೆ",
-      "variety_raw": "Other / ಇತರೆ (*)",
-      "min_price": 1800,
-      "max_price": 1800,
-      "modal_price": 1800,
-      "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Fruits",
@@ -1288,10 +1502,12 @@
       "variety_kn": "ಕಿತ್ತಳೆ",
       "variety_raw": "Orange / ಕಿತ್ತಳೆ (*)",
       "min_price": 3000,
-      "max_price": 6800,
-      "modal_price": 4900,
+      "max_price": 6000,
+      "modal_price": 4500,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Fruits",
@@ -1301,11 +1517,13 @@
       "variety_en": "Medium",
       "variety_kn": "ಮಧ್ಯಮ",
       "variety_raw": "Medium / ಮಧ್ಯಮ (*)",
-      "min_price": 1500,
-      "max_price": 8000,
-      "modal_price": 4750,
+      "min_price": 1400,
+      "max_price": 5000,
+      "modal_price": 3200,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Fruits",
@@ -1316,10 +1534,12 @@
       "variety_kn": "ನೇಂದ್ರಬಾಳೆ",
       "variety_raw": "Nendra Bale / ನೇಂದ್ರಬಾಳೆ (*)",
       "min_price": 1000,
-      "max_price": 4000,
-      "modal_price": 2500,
+      "max_price": 4200,
+      "modal_price": 2600,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Fruits",
@@ -1333,7 +1553,9 @@
       "max_price": 2600,
       "modal_price": 1600,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Fruits",
@@ -1344,10 +1566,12 @@
       "variety_kn": "ಏಲಕ್ಕಿ ಬಾಳೆ",
       "variety_raw": "Elakki Bale / ಏಲಕ್ಕಿ ಬಾಳೆ (*)",
       "min_price": 1000,
-      "max_price": 8500,
-      "modal_price": 4750,
+      "max_price": 8200,
+      "modal_price": 4600,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Fruits",
@@ -1361,7 +1585,25 @@
       "max_price": 2800,
       "modal_price": 1750,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "category_en": "Fruits",
+      "category_kn": "ಹಣ್ಣುಗಳು {Fruits}",
+      "commodity_en": "Banana",
+      "commodity_kn": "ಬಾಳೆಹಣ್ಣು",
+      "variety_en": "Other",
+      "variety_kn": "ಇತರೆ",
+      "variety_raw": "Other / ಇತರೆ (*)",
+      "min_price": 3448,
+      "max_price": 3448,
+      "modal_price": 3448,
+      "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Fruits",
@@ -1371,11 +1613,13 @@
       "variety_en": "Other",
       "variety_kn": "ಇತರೆ",
       "variety_raw": "Other / ಇತರೆ (*)",
-      "min_price": 7140,
-      "max_price": 8330,
-      "modal_price": 7735,
+      "min_price": 6250,
+      "max_price": 7140,
+      "modal_price": 6695,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Fruits",
@@ -1385,11 +1629,13 @@
       "variety_en": "Pine Apple",
       "variety_kn": "ಅನಾನಸ್",
       "variety_raw": "Pine Apple / ಅನಾನಸ್ (*)",
-      "min_price": 10,
+      "min_price": 2000,
       "max_price": 4000,
-      "modal_price": 2005,
+      "modal_price": 3000,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Fruits",
@@ -1399,11 +1645,13 @@
       "variety_en": "Black",
       "variety_kn": "ಕಪ್ಪು",
       "variety_raw": "Black / ಕಪ್ಪು (*)",
-      "min_price": 3000,
+      "min_price": 4000,
       "max_price": 8370,
-      "modal_price": 5685,
+      "modal_price": 6185,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Fruits",
@@ -1413,11 +1661,13 @@
       "variety_en": "Green",
       "variety_kn": "ಹಸಿರು",
       "variety_raw": "Green / ಹಸಿರು (*)",
-      "min_price": 8375,
-      "max_price": 8375,
-      "modal_price": 8375,
+      "min_price": 7140,
+      "max_price": 7140,
+      "modal_price": 7140,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Fruits",
@@ -1427,11 +1677,13 @@
       "variety_en": "White",
       "variety_kn": "ಬಿಳಿ",
       "variety_raw": "White / ಬಿಳಿ (*)",
-      "min_price": 3000,
+      "min_price": 2000,
       "max_price": 4000,
-      "modal_price": 3500,
+      "modal_price": 3000,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Fruits",
@@ -1442,10 +1694,12 @@
       "variety_kn": "ಸಪೋಟ",
       "variety_raw": "Sapota / ಸಪೋಟ (*)",
       "min_price": 2000,
-      "max_price": 8500,
-      "modal_price": 5250,
+      "max_price": 4000,
+      "modal_price": 3000,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Fruits",
@@ -1456,10 +1710,12 @@
       "variety_kn": "ಪಪ್ಪಾಯಿ",
       "variety_raw": "Papaya / ಪಪ್ಪಾಯಿ (*)",
       "min_price": 800,
-      "max_price": 4500,
-      "modal_price": 2650,
+      "max_price": 2500,
+      "modal_price": 1650,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Fruits",
@@ -1470,10 +1726,12 @@
       "variety_kn": "ಕಲ್ಲಂಗಡಿ",
       "variety_raw": "Water Melon / ಕಲ್ಲಂಗಡಿ (*)",
       "min_price": 800,
-      "max_price": 3500,
-      "modal_price": 2150,
+      "max_price": 4000,
+      "modal_price": 2400,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Fruits",
@@ -1483,11 +1741,13 @@
       "variety_en": "Mousambi",
       "variety_kn": "ಮೊಸಂಬಿ",
       "variety_raw": "Mousambi / ಮೊಸಂಬಿ (*)",
-      "min_price": 2800,
-      "max_price": 40000,
-      "modal_price": 21400,
+      "min_price": 3000,
+      "max_price": 4460,
+      "modal_price": 3730,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Fruits",
@@ -1497,11 +1757,13 @@
       "variety_en": "Guava",
       "variety_kn": "ಸೀಬೆಕಾಯಿ",
       "variety_raw": "Guava / ಸೀಬೆಕಾಯಿ (*)",
-      "min_price": 2500,
-      "max_price": 8570,
-      "modal_price": 5535,
+      "min_price": 2000,
+      "max_price": 7550,
+      "modal_price": 4775,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Fruits",
@@ -1515,7 +1777,25 @@
       "max_price": 3000,
       "modal_price": 2000,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "category_en": "Fruits",
+      "category_kn": "ಹಣ್ಣುಗಳು {Fruits}",
+      "commodity_en": "Borehannu",
+      "commodity_kn": "ಬೋರೆಹಣ್ಣು",
+      "variety_en": "Borehannu",
+      "variety_kn": "ಬೋರೆಹಣ್ಣು",
+      "variety_raw": "Borehannu / ಬೋರೆಹಣ್ಣು (*)",
+      "min_price": 1000,
+      "max_price": 2000,
+      "modal_price": 1500,
+      "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Fruits",
@@ -1525,11 +1805,13 @@
       "variety_en": "Pomogranate",
       "variety_kn": "ದಾಳಿಂಬೆ",
       "variety_raw": "Pomogranate / ದಾಳಿಂಬೆ (*)",
-      "min_price": 3000,
-      "max_price": 18000,
-      "modal_price": 10500,
+      "min_price": 2000,
+      "max_price": 17125,
+      "modal_price": 9562,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Fruits",
@@ -1539,25 +1821,13 @@
       "variety_en": "Seethaphal",
       "variety_kn": "ಸೀತಾಫಲ",
       "variety_raw": "Seethaphal / ಸೀತಾಫಲ (*)",
-      "min_price": 7000,
-      "max_price": 7500,
-      "modal_price": 7250,
+      "min_price": 2000,
+      "max_price": 3000,
+      "modal_price": 2500,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
-    },
-    {
-      "category_en": "Fruits",
-      "category_kn": "ಹಣ್ಣುಗಳು {Fruits}",
-      "commodity_en": "Other Fruits",
-      "commodity_kn": "ಇತರೆ ಹಣ್ಣುಗಳು",
-      "variety_en": "Other",
-      "variety_kn": "ಇತರೆ",
-      "variety_raw": "Other / ಇತರೆ (*)",
-      "min_price": 7500,
-      "max_price": 7500,
-      "modal_price": 7500,
-      "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Fruits",
@@ -1567,11 +1837,13 @@
       "variety_en": "Cow",
       "variety_kn": "ಆಕಳು",
       "variety_raw": "Cow / ಆಕಳು (*)",
-      "min_price": 30000,
+      "min_price": 20000,
       "max_price": 95000,
-      "modal_price": 62500,
+      "modal_price": 57500,
       "unit": "₹ / ಪ್ರತಿ ಪ್ರಾಣಿ",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Fruits",
@@ -1581,11 +1853,13 @@
       "variety_en": "Ox",
       "variety_kn": "ಎತ್ತು",
       "variety_raw": "Ox / ಎತ್ತು (*)",
-      "min_price": 35000,
-      "max_price": 45000,
+      "min_price": 30000,
+      "max_price": 50000,
       "modal_price": 40000,
       "unit": "₹ / ಪ್ರತಿ ಪ್ರಾಣಿ",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Fruits",
@@ -1595,11 +1869,13 @@
       "variety_en": "Bull",
       "variety_kn": "ಹೋರಿ",
       "variety_raw": "Bull / ಹೋರಿ (*)",
-      "min_price": 20000,
-      "max_price": 65000,
-      "modal_price": 42500,
+      "min_price": 25000,
+      "max_price": 70000,
+      "modal_price": 47500,
       "unit": "₹ / ಪ್ರತಿ ಪ್ರಾಣಿ",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Fruits",
@@ -1610,10 +1886,12 @@
       "variety_kn": "ಇತರೆ",
       "variety_raw": "Other / ಇತರೆ (*)",
       "min_price": 8000,
-      "max_price": 40000,
-      "modal_price": 24000,
+      "max_price": 35000,
+      "modal_price": 21500,
       "unit": "₹ / ಪ್ರತಿ ಪ್ರಾಣಿ",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Fruits",
@@ -1623,11 +1901,13 @@
       "variety_en": "He Baffelo",
       "variety_kn": "ಕೋಣ",
       "variety_raw": "He Baffelo / ಕೋಣ (*)",
-      "min_price": 25000,
-      "max_price": 35000,
-      "modal_price": 30000,
+      "min_price": 30000,
+      "max_price": 50000,
+      "modal_price": 40000,
       "unit": "₹ / ಪ್ರತಿ ಪ್ರಾಣಿ",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Fruits",
@@ -1637,11 +1917,13 @@
       "variety_en": "She Baffelo",
       "variety_kn": "ಎಮ್ಮೆ",
       "variety_raw": "She Baffelo / ಎಮ್ಮೆ (*)",
-      "min_price": 40000,
-      "max_price": 80000,
-      "modal_price": 60000,
+      "min_price": 13000,
+      "max_price": 70000,
+      "modal_price": 41500,
       "unit": "₹ / ಪ್ರತಿ ಪ್ರಾಣಿ",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Fruits",
@@ -1652,10 +1934,12 @@
       "variety_kn": "ಕುರಿ ಚಿಕ್ಕದು",
       "variety_raw": "Sheep Small / ಕುರಿ ಚಿಕ್ಕದು (*)",
       "min_price": 8000,
-      "max_price": 15000,
-      "modal_price": 11500,
+      "max_price": 12000,
+      "modal_price": 10000,
       "unit": "₹ / ಪ್ರತಿ ಪ್ರಾಣಿ",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Fruits",
@@ -1666,24 +1950,12 @@
       "variety_kn": "ಕುರಿ ಮಧ್ಯಮ",
       "variety_raw": "Sheep Medium / ಕುರಿ ಮಧ್ಯಮ (*)",
       "min_price": 2800,
-      "max_price": 20000,
-      "modal_price": 11400,
+      "max_price": 15000,
+      "modal_price": 8900,
       "unit": "₹ / ಪ್ರತಿ ಪ್ರಾಣಿ",
-      "report_date": "02/11/2026"
-    },
-    {
-      "category_en": "Fruits",
-      "category_kn": "ಹಣ್ಣುಗಳು {Fruits}",
-      "commodity_en": "Sheep (For Each)",
-      "commodity_kn": "ಕುರಿ",
-      "variety_en": "Sheep Large",
-      "variety_kn": "ಕುರಿ ದೊಡ್ಡದು",
-      "variety_raw": "Sheep Large / ಕುರಿ ದೊಡ್ಡದು (*)",
-      "min_price": 21000,
-      "max_price": 25000,
-      "modal_price": 23000,
-      "unit": "₹ / ಪ್ರತಿ ಪ್ರಾಣಿ",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Fruits",
@@ -1693,11 +1965,13 @@
       "variety_en": "Goat",
       "variety_kn": "ಆಡು",
       "variety_raw": "Goat / ಆಡು (*)",
-      "min_price": 3700,
-      "max_price": 30000,
-      "modal_price": 16850,
+      "min_price": 3000,
+      "max_price": 18000,
+      "modal_price": 10500,
       "unit": "₹ / ಪ್ರತಿ ಪ್ರಾಣಿ",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Oil Seeds",
@@ -1707,11 +1981,13 @@
       "variety_en": "Big (With Shell)",
       "variety_kn": "ಶೇಂಗಾ",
       "variety_raw": "Big (With Shell) / ಶೇಂಗಾ (*)",
-      "min_price": 4000,
-      "max_price": 8000,
-      "modal_price": 6000,
+      "min_price": 4500,
+      "max_price": 9820,
+      "modal_price": 7160,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Oil Seeds",
@@ -1721,11 +1997,13 @@
       "variety_en": "Gungri (With Shell)",
       "variety_kn": "ಗುಂಗ್ರಿ",
       "variety_raw": "Gungri (With Shell) / ಗುಂಗ್ರಿ (*)",
-      "min_price": 4839,
-      "max_price": 7635,
-      "modal_price": 6237,
+      "min_price": 7325,
+      "max_price": 8285,
+      "modal_price": 7805,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Oil Seeds",
@@ -1735,11 +2013,13 @@
       "variety_en": "Balli",
       "variety_kn": "Habbu",
       "variety_raw": "Balli/Habbu / ಶೇಂಗಾ ಹಬ್ಬು (*)",
-      "min_price": 2189,
-      "max_price": 9025,
-      "modal_price": 5607,
+      "min_price": 4089,
+      "max_price": 7099,
+      "modal_price": 5594,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Oil Seeds",
@@ -1749,11 +2029,13 @@
       "variety_en": "Gejje",
       "variety_kn": "ಶೇಂಗಾ ಗೆಜ್ಜೆ",
       "variety_raw": "Gejje / ಶೇಂಗಾ ಗೆಜ್ಜೆ (*)",
-      "min_price": 2349,
-      "max_price": 11127,
-      "modal_price": 6738,
+      "min_price": 2009,
+      "max_price": 12416,
+      "modal_price": 7212,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Oil Seeds",
@@ -1763,11 +2045,13 @@
       "variety_en": "Natte",
       "variety_kn": "ನಾಟಿ",
       "variety_raw": "Natte / ನಾಟಿ (*)",
-      "min_price": 5099,
-      "max_price": 10500,
-      "modal_price": 7799,
+      "min_price": 3019,
+      "max_price": 9810,
+      "modal_price": 6414,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Oil Seeds",
@@ -1777,11 +2061,13 @@
       "variety_en": "Hybrid",
       "variety_kn": "ಹೈಬ್ರಿಡ್",
       "variety_raw": "Hybrid / ಹೈಬ್ರಿಡ್ (*)",
-      "min_price": 3569,
-      "max_price": 10809,
-      "modal_price": 7189,
+      "min_price": 2001,
+      "max_price": 10109,
+      "modal_price": 6055,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Oil Seeds",
@@ -1792,10 +2078,12 @@
       "variety_kn": "ಇತರೆ",
       "variety_raw": "Other / ಇತರೆ (*)",
       "min_price": 4000,
-      "max_price": 6000,
-      "modal_price": 5000,
+      "max_price": 14665,
+      "modal_price": 9332,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Oil Seeds",
@@ -1805,11 +2093,13 @@
       "variety_en": "White",
       "variety_kn": "ಬಿಳಿ",
       "variety_raw": "White / ಬಿಳಿ (*)",
-      "min_price": 10500,
-      "max_price": 18500,
-      "modal_price": 14500,
+      "min_price": 5890,
+      "max_price": 24000,
+      "modal_price": 14945,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Oil Seeds",
@@ -1819,11 +2109,13 @@
       "variety_en": "Black",
       "variety_kn": "ಕಪ್ಪು",
       "variety_raw": "Black / ಕಪ್ಪು (*)",
-      "min_price": 8050,
-      "max_price": 15400,
-      "modal_price": 11725,
+      "min_price": 6169,
+      "max_price": 13889,
+      "modal_price": 10029,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Oil Seeds",
@@ -1833,11 +2125,13 @@
       "variety_en": "Other",
       "variety_kn": "ಇತರೆ",
       "variety_raw": "Other / ಇತರೆ (*)",
-      "min_price": 4500,
-      "max_price": 13000,
-      "modal_price": 8750,
+      "min_price": 5000,
+      "max_price": 14000,
+      "modal_price": 9500,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Oil Seeds",
@@ -1847,11 +2141,13 @@
       "variety_en": "Yellow",
       "variety_kn": "ಹಳದಿ",
       "variety_raw": "Yellow / ಹಳದಿ (*)",
-      "min_price": 5600,
-      "max_price": 9500,
-      "modal_price": 7550,
+      "min_price": 6023,
+      "max_price": 7583,
+      "modal_price": 6803,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Oil Seeds",
@@ -1861,11 +2157,13 @@
       "variety_en": "Soyabeen",
       "variety_kn": "ಸೋಯಾಬಿನ್",
       "variety_raw": "Soyabeen / ಸೋಯಾಬಿನ್ (*)",
-      "min_price": 1230,
+      "min_price": 3100,
       "max_price": 9000,
-      "modal_price": 5115,
+      "modal_price": 6050,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Oil Seeds",
@@ -1875,11 +2173,13 @@
       "variety_en": "Other",
       "variety_kn": "ಇತರೆ",
       "variety_raw": "Other / ಇತರೆ (*)",
-      "min_price": 7400,
-      "max_price": 7400,
-      "modal_price": 7400,
+      "min_price": 8100,
+      "max_price": 8100,
+      "modal_price": 8100,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Oil Seeds",
@@ -1889,11 +2189,13 @@
       "variety_en": "Sunflower",
       "variety_kn": "ಸೂರ್ಯಪಾನ",
       "variety_raw": "Sunflower / ಸೂರ್ಯಪಾನ (*)",
-      "min_price": 5500,
-      "max_price": 22000,
-      "modal_price": 13750,
+      "min_price": 4300,
+      "max_price": 8300,
+      "modal_price": 6300,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Oil Seeds",
@@ -1903,11 +2205,13 @@
       "variety_en": "Local",
       "variety_kn": "ಸ್ಥಳೀಯ",
       "variety_raw": "Local / ಸ್ಥಳೀಯ (*)",
-      "min_price": 5439,
-      "max_price": 8462,
-      "modal_price": 6950,
+      "min_price": 3669,
+      "max_price": 7800,
+      "modal_price": 5734,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Oil Seeds",
@@ -1917,11 +2221,13 @@
       "variety_en": "Hybrid",
       "variety_kn": "ಹೈಬ್ರಿಡ್",
       "variety_raw": "Hybrid / ಹೈಬ್ರಿಡ್ (*)",
-      "min_price": 4979,
-      "max_price": 10556,
-      "modal_price": 7767,
+      "min_price": 5252,
+      "max_price": 8890,
+      "modal_price": 7071,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Oil Seeds",
@@ -1931,11 +2237,13 @@
       "variety_en": "Other",
       "variety_kn": "ಇತರೆ",
       "variety_raw": "Other / ಇತರೆ (*)",
-      "min_price": 6100,
-      "max_price": 8200,
-      "modal_price": 7150,
+      "min_price": 7400,
+      "max_price": 8000,
+      "modal_price": 7700,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Oil Seeds",
@@ -1945,11 +2253,29 @@
       "variety_en": "Safflower",
       "variety_kn": "ಸಾಫ್ ಫ್ಲವರ್",
       "variety_raw": "Safflower / ಸಾಫ್ ಫ್ಲವರ್ (*)",
-      "min_price": 4499,
-      "max_price": 7600,
-      "modal_price": 6049,
+      "min_price": 5825,
+      "max_price": 7000,
+      "modal_price": 6412,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "category_en": "Oil Seeds",
+      "category_kn": "ಎಣ್ಣೆಕಾಳುಗಳು {Oil Seeds}",
+      "commodity_en": "Linseed",
+      "commodity_kn": "ಅಗಸ ಬೀಜ",
+      "variety_en": "Other",
+      "variety_kn": "ಇತರೆ",
+      "variety_raw": "Other / ಇತರೆ (*)",
+      "min_price": 4624,
+      "max_price": 5035,
+      "modal_price": 4829,
+      "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
+      "report_date": "06/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Oil Seeds",
@@ -1959,11 +2285,13 @@
       "variety_en": "Other",
       "variety_kn": "ಇತರೆ",
       "variety_raw": "Other / ಇತರೆ (*)",
-      "min_price": 10585,
-      "max_price": 10585,
-      "modal_price": 10585,
+      "min_price": 11500,
+      "max_price": 19500,
+      "modal_price": 15500,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Oil Seeds",
@@ -1973,11 +2301,13 @@
       "variety_en": "Castor seed",
       "variety_kn": "ಕ್ಯಾಸ್ಟೊರ್ ಸೀಡ್",
       "variety_raw": "Castor seed / ಕ್ಯಾಸ್ಟೊರ್ ಸೀಡ್ (*)",
-      "min_price": 3900,
-      "max_price": 8108,
-      "modal_price": 6004,
+      "min_price": 6877,
+      "max_price": 7700,
+      "modal_price": 7288,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Oil Seeds",
@@ -1987,11 +2317,13 @@
       "variety_en": "Neem Seed",
       "variety_kn": "ಬೇವಿನ ಬೀಜ",
       "variety_raw": "Neem Seed / ಬೇವಿನ ಬೀಜ (*)",
-      "min_price": 1500,
-      "max_price": 1500,
-      "modal_price": 1500,
+      "min_price": 1700,
+      "max_price": 1700,
+      "modal_price": 1700,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Oil Seeds",
@@ -2001,11 +2333,13 @@
       "variety_en": "Copra",
       "variety_kn": "ಕೊಬ್ಬರಿ",
       "variety_raw": "Copra / ಕೊಬ್ಬರಿ (*)",
-      "min_price": 5022,
-      "max_price": 33000,
-      "modal_price": 19011,
+      "min_price": 5406,
+      "max_price": 36000,
+      "modal_price": 20703,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Oil Seeds",
@@ -2015,11 +2349,13 @@
       "variety_en": "Medium",
       "variety_kn": "ಮಧ್ಯಮ",
       "variety_raw": "Medium / ಮಧ್ಯಮ (*)",
-      "min_price": 6200,
-      "max_price": 33900,
-      "modal_price": 20050,
+      "min_price": 20000,
+      "max_price": 30800,
+      "modal_price": 25400,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Oil Seeds",
@@ -2029,11 +2365,13 @@
       "variety_en": "Ball",
       "variety_kn": "ಬಾಲ್",
       "variety_raw": "Ball / ಬಾಲ್ (*)",
-      "min_price": 30020,
-      "max_price": 31000,
-      "modal_price": 30510,
+      "min_price": 28000,
+      "max_price": 28500,
+      "modal_price": 28250,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Oil Seeds",
@@ -2043,11 +2381,13 @@
       "variety_en": "Milling",
       "variety_kn": "ಮಿಲ್ಲಿಂಗ್",
       "variety_raw": "Milling / ಮಿಲ್ಲಿಂಗ್ (*)",
-      "min_price": 19000,
-      "max_price": 22500,
-      "modal_price": 20750,
+      "min_price": 16000,
+      "max_price": 18500,
+      "modal_price": 17250,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Oil Seeds",
@@ -2057,11 +2397,13 @@
       "variety_en": "Other",
       "variety_kn": "ಇತರೆ",
       "variety_raw": "Other / ಇತರೆ (*)",
-      "min_price": 9500,
-      "max_price": 34800,
-      "modal_price": 22150,
+      "min_price": 8000,
+      "max_price": 24900,
+      "modal_price": 16450,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Oil Seeds",
@@ -2072,10 +2414,12 @@
       "variety_kn": "ಕಡ್ಲೆಕಾಯಿ ಬೀಜ",
       "variety_raw": "Ground Nut Seed / ಕಡ್ಲೆಕಾಯಿ ಬೀಜ (*)",
       "min_price": 8000,
-      "max_price": 18000,
-      "modal_price": 13000,
+      "max_price": 18500,
+      "modal_price": 13250,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Oil Seeds",
@@ -2085,11 +2429,13 @@
       "variety_en": "Gurellu",
       "variety_kn": "ಗುರೆಳ್ಳು",
       "variety_raw": "Gurellu / ಗುರೆಳ್ಳು (*)",
-      "min_price": 10799,
-      "max_price": 10799,
-      "modal_price": 10799,
+      "min_price": 12800,
+      "max_price": 13200,
+      "modal_price": 13000,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Other",
@@ -2099,11 +2445,13 @@
       "variety_en": "IISort  without Husk",
       "variety_kn": "ll ಸರಟ್ ವಿತೌಟ್ ಹಸ್ಕ್",
       "variety_raw": "IISort  without Husk / ll ಸರಟ್ ವಿತೌಟ್ ಹಸ್ಕ್ (*)",
-      "min_price": 12000,
-      "max_price": 38000,
+      "min_price": 16000,
+      "max_price": 34000,
       "modal_price": 25000,
       "unit": "₹ / 1000 ಕಾಯಿಗಳು",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Other",
@@ -2113,11 +2461,13 @@
       "variety_en": "Grade- II",
       "variety_kn": "ಗ್ರೇಡ್-ll",
       "variety_raw": "Grade- II / ಗ್ರೇಡ್-ll (*)",
-      "min_price": 20000,
-      "max_price": 25000,
-      "modal_price": 22500,
+      "min_price": 22000,
+      "max_price": 35000,
+      "modal_price": 28500,
       "unit": "₹ / 1000 ಕಾಯಿಗಳು",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Other",
@@ -2127,11 +2477,13 @@
       "variety_en": "Coconut",
       "variety_kn": "ತೆಂಗಿನಕಾಯಿ",
       "variety_raw": "Coconut / ತೆಂಗಿನಕಾಯಿ (*)",
-      "min_price": 18,
-      "max_price": 59000,
-      "modal_price": 29509,
+      "min_price": 51,
+      "max_price": 55000,
+      "modal_price": 27525,
       "unit": "₹ / 1000 ಕಾಯಿಗಳು",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Other",
@@ -2141,11 +2493,13 @@
       "variety_en": "Big",
       "variety_kn": "ದೊಡ್ಡದು",
       "variety_raw": "Big / ದೊಡ್ಡದು (*)",
-      "min_price": 23000,
-      "max_price": 27000,
-      "modal_price": 25000,
+      "min_price": 21000,
+      "max_price": 23000,
+      "modal_price": 22000,
       "unit": "₹ / 1000 ಕಾಯಿಗಳು",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Other",
@@ -2159,7 +2513,9 @@
       "max_price": 35000,
       "modal_price": 23750,
       "unit": "₹ / 1000 ಕಾಯಿಗಳು",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Other",
@@ -2169,11 +2525,13 @@
       "variety_en": "Small",
       "variety_kn": "ಸಣ್ಣ",
       "variety_raw": "Small / ಸಣ್ಣ (*)",
-      "min_price": 9500,
+      "min_price": 20000,
       "max_price": 24000,
-      "modal_price": 16750,
+      "modal_price": 22000,
       "unit": "₹ / 1000 ಕಾಯಿಗಳು",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Other",
@@ -2183,11 +2541,13 @@
       "variety_en": "Other",
       "variety_kn": "ಇತರೆ",
       "variety_raw": "Other / ಇತರೆ (*)",
-      "min_price": 22000,
+      "min_price": 25000,
       "max_price": 25000,
-      "modal_price": 23500,
+      "modal_price": 25000,
       "unit": "₹ / 1000 ಕಾಯಿಗಳು",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Other",
@@ -2197,11 +2557,13 @@
       "variety_en": "Achhu",
       "variety_kn": "ಅಚ್ಚು",
       "variety_raw": "Achhu / ಅಚ್ಚು (*)",
-      "min_price": 3200,
-      "max_price": 5700,
-      "modal_price": 4450,
+      "min_price": 4000,
+      "max_price": 5160,
+      "modal_price": 4580,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Other",
@@ -2211,11 +2573,13 @@
       "variety_en": "Mudde",
       "variety_kn": "ಮುದ್ದೆ",
       "variety_raw": "Mudde / ಮುದ್ದೆ (*)",
-      "min_price": 4500,
-      "max_price": 6000,
-      "modal_price": 5250,
+      "min_price": 4300,
+      "max_price": 6400,
+      "modal_price": 5350,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Other",
@@ -2225,11 +2589,13 @@
       "variety_en": "Unde",
       "variety_kn": "ಉಂಡೆ",
       "variety_raw": "Unde / ಉಂಡೆ (*)",
-      "min_price": 4454,
-      "max_price": 6000,
-      "modal_price": 5227,
+      "min_price": 3950,
+      "max_price": 6244,
+      "modal_price": 5097,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Other",
@@ -2239,11 +2605,13 @@
       "variety_en": "Yellow",
       "variety_kn": "ಹಳದಿ",
       "variety_raw": "Yellow / ಹಳದಿ (*)",
-      "min_price": 2000,
-      "max_price": 5130,
-      "modal_price": 3565,
+      "min_price": 4600,
+      "max_price": 5050,
+      "modal_price": 4825,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Other",
@@ -2254,10 +2622,12 @@
       "variety_kn": "ಕುರಿಕಟ್ಟು",
       "variety_raw": "Kurikatu / ಕುರಿಕಟ್ಟು (*)",
       "min_price": 4000,
-      "max_price": 5300,
-      "modal_price": 4650,
+      "max_price": 5200,
+      "modal_price": 4600,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Other",
@@ -2267,11 +2637,13 @@
       "variety_en": "PENTI",
       "variety_kn": "ಪೆಂಟಿ",
       "variety_raw": "PENTI / ಪೆಂಟಿ (*)",
-      "min_price": 4000,
-      "max_price": 5830,
-      "modal_price": 4915,
+      "min_price": 5728,
+      "max_price": 6056,
+      "modal_price": 5892,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Other",
@@ -2281,11 +2653,13 @@
       "variety_en": "Other",
       "variety_kn": "ಇತರೆ",
       "variety_raw": "Other / ಇತರೆ (*)",
-      "min_price": 2700,
-      "max_price": 12000,
-      "modal_price": 7350,
+      "min_price": 3300,
+      "max_price": 8500,
+      "modal_price": 5900,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Other",
@@ -2295,11 +2669,29 @@
       "variety_en": "Tender Coconut",
       "variety_kn": "ಎಳನೀರು",
       "variety_raw": "Tender Coconut / ಎಳನೀರು (*)",
-      "min_price": 2000,
-      "max_price": 40000,
-      "modal_price": 21000,
+      "min_price": 19,
+      "max_price": 44000,
+      "modal_price": 22009,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "category_en": "Other",
+      "category_kn": "ಇತರೆ ಕೃಷಿ ಉತ್ಪನ್ನಗಳು {Other}",
+      "commodity_en": "Millets",
+      "commodity_kn": "ಮಿಲೆಟ್ಸ್",
+      "variety_en": "Other",
+      "variety_kn": "ಇತರೆ",
+      "variety_raw": "Other / ಇತರೆ (*)",
+      "min_price": 6000,
+      "max_price": 7000,
+      "modal_price": 6500,
+      "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
+      "report_date": "06/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Other",
@@ -2309,11 +2701,13 @@
       "variety_en": "Coco Brooms",
       "variety_kn": "ತೆಂಗಿನ ಕಡ್ಡಿ (ಸೀಗು)",
       "variety_raw": "Coco Brooms / ತೆಂಗಿನ ಕಡ್ಡಿ (ಸೀಗು) (*)",
-      "min_price": 2000,
-      "max_price": 4500,
-      "modal_price": 3250,
+      "min_price": 3200,
+      "max_price": 5500,
+      "modal_price": 4350,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Other",
@@ -2323,11 +2717,13 @@
       "variety_en": "Red",
       "variety_kn": "ಕೆಂಪು",
       "variety_raw": "Red / ಕೆಂಪು (*)",
-      "min_price": 24000,
-      "max_price": 24600,
-      "modal_price": 24300,
+      "min_price": 21500,
+      "max_price": 26000,
+      "modal_price": 23750,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Other",
@@ -2337,11 +2733,13 @@
       "variety_en": "Sippegotu",
       "variety_kn": "ಸಿಪ್ಪೆಗೋಟು",
       "variety_raw": "Sippegotu / ಸಿಪ್ಪೆಗೋಟು (*)",
-      "min_price": 9889,
-      "max_price": 20789,
-      "modal_price": 15339,
+      "min_price": 5000,
+      "max_price": 18799,
+      "modal_price": 11899,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Other",
@@ -2351,11 +2749,13 @@
       "variety_en": "Bilegotu",
       "variety_kn": "ಬಿಳೆ ಗೋಟು",
       "variety_raw": "Bilegotu / ಬಿಳೆ ಗೋಟು (*)",
-      "min_price": 17869,
-      "max_price": 33999,
-      "modal_price": 25934,
+      "min_price": 13099,
+      "max_price": 30899,
+      "modal_price": 21999,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Other",
@@ -2365,11 +2765,13 @@
       "variety_en": "Api",
       "variety_kn": "ಅಪಿ",
       "variety_raw": "Api / ಅಪಿ (*)",
-      "min_price": 47819,
-      "max_price": 53219,
-      "modal_price": 50519,
+      "min_price": 44329,
+      "max_price": 45989,
+      "modal_price": 45159,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Other",
@@ -2379,11 +2781,13 @@
       "variety_en": "Kempugotu",
       "variety_kn": "ಕೆಂಪುಗೋಟು",
       "variety_raw": "Kempugotu / ಕೆಂಪುಗೋಟು (*)",
-      "min_price": 16211,
-      "max_price": 40209,
-      "modal_price": 28210,
+      "min_price": 13000,
+      "max_price": 32170,
+      "modal_price": 22585,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Other",
@@ -2393,11 +2797,13 @@
       "variety_en": "Coca",
       "variety_kn": "ಕೋಕ",
       "variety_raw": "Coca / ಕೋಕ (*)",
-      "min_price": 12857,
-      "max_price": 35949,
-      "modal_price": 24403,
+      "min_price": 9077,
+      "max_price": 31099,
+      "modal_price": 20088,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Other",
@@ -2408,10 +2814,12 @@
       "variety_kn": "ಬೆಟ್ಟೆ",
       "variety_raw": "Bette / ಬೆಟ್ಟೆ (*)",
       "min_price": 25000,
-      "max_price": 59619,
-      "modal_price": 42309,
+      "max_price": 54500,
+      "modal_price": 39750,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Other",
@@ -2421,11 +2829,13 @@
       "variety_en": "Saraku",
       "variety_kn": "ಸರಕು",
       "variety_raw": "Saraku / ಸರಕು (*)",
-      "min_price": 58099,
-      "max_price": 87200,
-      "modal_price": 72649,
+      "min_price": 53199,
+      "max_price": 86300,
+      "modal_price": 69749,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Other",
@@ -2435,11 +2845,29 @@
       "variety_en": "Gorabalu",
       "variety_kn": "ಗೊರಬಲು",
       "variety_raw": "Gorabalu / ಗೊರಬಲು (*)",
-      "min_price": 19000,
-      "max_price": 39410,
-      "modal_price": 29205,
+      "min_price": 20000,
+      "max_price": 32869,
+      "modal_price": 26434,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "category_en": "Other",
+      "category_kn": "ಇತರೆ ಕೃಷಿ ಉತ್ಪನ್ನಗಳು {Other}",
+      "commodity_en": "Arecanut",
+      "commodity_kn": "ಅಡಿಕೆ",
+      "variety_en": "Pudi",
+      "variety_kn": "ಪುಡಿ",
+      "variety_raw": "Pudi / ಪುಡಿ (*)",
+      "min_price": 11000,
+      "max_price": 12000,
+      "modal_price": 11500,
+      "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Other",
@@ -2449,11 +2877,13 @@
       "variety_en": "Churu",
       "variety_kn": "ಚೂರು",
       "variety_raw": "Churu / ಚೂರು (*)",
-      "min_price": 7500,
-      "max_price": 25000,
-      "modal_price": 16250,
+      "min_price": 7000,
+      "max_price": 22900,
+      "modal_price": 14950,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Other",
@@ -2463,11 +2893,13 @@
       "variety_en": "Tattibettee",
       "variety_kn": "ತಟ್ಟಿಬೆಟ್ಟೆ",
       "variety_raw": "Tattibettee / ತಟ್ಟಿಬೆಟ್ಟೆ (*)",
-      "min_price": 33499,
-      "max_price": 41099,
-      "modal_price": 37299,
+      "min_price": 28889,
+      "max_price": 38629,
+      "modal_price": 33759,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Other",
@@ -2477,11 +2909,13 @@
       "variety_en": "Chippu",
       "variety_kn": "ಚಿಪ್ಪು",
       "variety_raw": "Chippu / ಚಿಪ್ಪು (*)",
-      "min_price": 25089,
-      "max_price": 30099,
-      "modal_price": 27594,
+      "min_price": 22069,
+      "max_price": 29019,
+      "modal_price": 25544,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Other",
@@ -2491,11 +2925,13 @@
       "variety_en": "Rashi",
       "variety_kn": "ರಾಶಿ",
       "variety_raw": "Rashi / ರಾಶಿ (*)",
-      "min_price": 27500,
-      "max_price": 50889,
-      "modal_price": 39194,
+      "min_price": 10500,
+      "max_price": 47999,
+      "modal_price": 29249,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Other",
@@ -2505,11 +2941,13 @@
       "variety_en": "Factory",
       "variety_kn": "ಫ್ಯಾಕ್ಟರಿ",
       "variety_raw": "Factory / ಫ್ಯಾಕ್ಟರಿ (*)",
-      "min_price": 6569,
-      "max_price": 19249,
-      "modal_price": 12909,
+      "min_price": 6099,
+      "max_price": 16929,
+      "modal_price": 11514,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Other",
@@ -2520,10 +2958,12 @@
       "variety_kn": "ನ್ಯೂ ವೆರೈಟಿ",
       "variety_raw": "New Variety / ನ್ಯೂ ವೆರೈಟಿ (*)",
       "min_price": 20000,
-      "max_price": 49115,
-      "modal_price": 34557,
+      "max_price": 46000,
+      "modal_price": 33000,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Other",
@@ -2533,25 +2973,13 @@
       "variety_en": "EDI",
       "variety_kn": "ಈಡಿ",
       "variety_raw": "EDI / ಈಡಿ (*)",
-      "min_price": 23000,
-      "max_price": 50000,
-      "modal_price": 36500,
+      "min_price": 21500,
+      "max_price": 44719,
+      "modal_price": 33109,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
-    },
-    {
-      "category_en": "Other",
-      "category_kn": "ಇತರೆ ಕೃಷಿ ಉತ್ಪನ್ನಗಳು {Other}",
-      "commodity_en": "Arecanut",
-      "commodity_kn": "ಅಡಿಕೆ",
-      "variety_en": "Kole",
-      "variety_kn": "ಕೋಲೆ",
-      "variety_raw": "Kole / ಕೋಲೆ (*)",
-      "min_price": 10900,
-      "max_price": 35129,
-      "modal_price": 23014,
-      "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Other",
@@ -2561,11 +2989,13 @@
       "variety_en": "Raw",
       "variety_kn": "ರಾ",
       "variety_raw": "Raw / ರಾ (*)",
-      "min_price": 20000,
-      "max_price": 43819,
-      "modal_price": 31909,
+      "min_price": 4400,
+      "max_price": 45101,
+      "modal_price": 24750,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Other",
@@ -2579,7 +3009,9 @@
       "max_price": 55000,
       "modal_price": 42500,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Other",
@@ -2589,11 +3021,13 @@
       "variety_en": "Chali",
       "variety_kn": "ಚಾಲಿ",
       "variety_raw": "Chali / ಚಾಲಿ (*)",
-      "min_price": 17899,
-      "max_price": 46680,
-      "modal_price": 32289,
+      "min_price": 24200,
+      "max_price": 41690,
+      "modal_price": 32945,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Other",
@@ -2604,10 +3038,12 @@
       "variety_kn": "ಅರೆಕಾನಟ್ ಹಸ್ಕ್",
       "variety_raw": "ARECANUT-HUSK / ಅರೆಕಾನಟ್ ಹಸ್ಕ್ (*)",
       "min_price": 4000,
-      "max_price": 4500,
-      "modal_price": 4250,
+      "max_price": 5000,
+      "modal_price": 4500,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Other",
@@ -2621,7 +3057,9 @@
       "max_price": 37000,
       "modal_price": 31000,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Other",
@@ -2631,11 +3069,13 @@
       "variety_en": "Hale Chali",
       "variety_kn": "ಹಳೆ ಚಾಲಿ",
       "variety_raw": "Hale Chali / ಹಳೆ ಚಾಲಿ (*)",
-      "min_price": 36000,
-      "max_price": 48000,
-      "modal_price": 42000,
+      "min_price": 34999,
+      "max_price": 46500,
+      "modal_price": 40749,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Other",
@@ -2646,10 +3086,12 @@
       "variety_kn": "ಹಣ್ಣಡಿಕೆ",
       "variety_raw": "Hannadike / ಹಣ್ಣಡಿಕೆ (*)",
       "min_price": 4500,
-      "max_price": 7689,
-      "modal_price": 6094,
+      "max_price": 5829,
+      "modal_price": 5164,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Other",
@@ -2659,11 +3101,13 @@
       "variety_en": "Other",
       "variety_kn": "ಇತರೆ",
       "variety_raw": "Other / ಇತರೆ (*)",
-      "min_price": 4000,
-      "max_price": 49000,
-      "modal_price": 26500,
+      "min_price": 8500,
+      "max_price": 43500,
+      "modal_price": 26000,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Other",
@@ -2673,11 +3117,13 @@
       "variety_en": "Local",
       "variety_kn": "ಸ್ಥಳೀಯ",
       "variety_raw": "Local / ಸ್ಥಳೀಯ (*)",
-      "min_price": 2000,
+      "min_price": 2500,
       "max_price": 6000,
-      "modal_price": 4000,
+      "modal_price": 4250,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Pulses",
@@ -2687,11 +3133,13 @@
       "variety_en": "Average(Whole)",
       "variety_kn": "ಆವರೇಜ್ (ಇಡಿ)",
       "variety_raw": "Average(Whole) / ಆವರೇಜ್ (ಇಡಿ) (*)",
-      "min_price": 1339,
-      "max_price": 9700,
-      "modal_price": 5519,
+      "min_price": 4409,
+      "max_price": 9689,
+      "modal_price": 7049,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Pulses",
@@ -2701,25 +3149,29 @@
       "variety_en": "Jawari",
       "variety_kn": "Local",
       "variety_raw": "Jawari/Local / ಜವರಿ / ಸ್ಥಳಿಯ (*)",
-      "min_price": 2411,
-      "max_price": 8400,
-      "modal_price": 5405,
+      "min_price": 2289,
+      "max_price": 8410,
+      "modal_price": 5349,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Pulses",
       "category_kn": "ಕಾಳುಗಳು / ಬೇಳೆಕಾಳು {Pulses}",
-      "commodity_en": "Bengalgram",
-      "commodity_kn": "ಕಡಲೆಕಾಳು",
-      "variety_en": "Other",
-      "variety_kn": "ಇತರೆ",
-      "variety_raw": "Other / ಇತರೆ (*)",
-      "min_price": 7419,
-      "max_price": 7419,
-      "modal_price": 7419,
+      "commodity_en": "Redgram",
+      "commodity_kn": "ಕೆಂಪು ತೊಗರಿಬೇಳೆ",
+      "variety_en": "(Whole)",
+      "variety_kn": "ಇಡಿ",
+      "variety_raw": "(Whole) / ಇಡಿ (*)",
+      "min_price": 7000,
+      "max_price": 8000,
+      "modal_price": 7500,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Pulses",
@@ -2729,11 +3181,13 @@
       "variety_en": "Ordinary (Split)",
       "variety_kn": "ಸಾಮಾನ್ಯ (ಒಡೆದ)",
       "variety_raw": "Ordinary (Split) / ಸಾಮಾನ್ಯ (ಒಡೆದ) (*)",
-      "min_price": 7000,
-      "max_price": 7000,
-      "modal_price": 7000,
+      "min_price": 7192,
+      "max_price": 7400,
+      "modal_price": 7296,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Pulses",
@@ -2743,11 +3197,13 @@
       "variety_en": "Black Gram (Whole)",
       "variety_kn": "ಉದ್ದಿನ ಕಾಳು",
       "variety_raw": "Black Gram (Whole) / ಉದ್ದಿನ ಕಾಳು (*)",
-      "min_price": 1989,
-      "max_price": 13250,
-      "modal_price": 7619,
+      "min_price": 2589,
+      "max_price": 13000,
+      "modal_price": 7794,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Pulses",
@@ -2757,11 +3213,13 @@
       "variety_en": "Green Gram (Whole)",
       "variety_kn": "ಹೆಸರುಕಾಳು",
       "variety_raw": "Green Gram (Whole) / ಹೆಸರುಕಾಳು (*)",
-      "min_price": 1319,
-      "max_price": 12500,
-      "modal_price": 6909,
+      "min_price": 1669,
+      "max_price": 12000,
+      "modal_price": 6834,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Pulses",
@@ -2771,11 +3229,13 @@
       "variety_en": "Local (Whole)",
       "variety_kn": "ಸ್ಥಳೀಯ (ವೋಲ್)",
       "variety_raw": "Local (Whole) / ಸ್ಥಳೀಯ (ವೋಲ್) (*)",
-      "min_price": 7017,
-      "max_price": 8956,
-      "modal_price": 7986,
+      "min_price": 7825,
+      "max_price": 8270,
+      "modal_price": 8047,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Pulses",
@@ -2785,25 +3245,13 @@
       "variety_en": "Jawari",
       "variety_kn": "Local",
       "variety_raw": "Jawari/Local / ಜವರಿ / ಸ್ಥಳಿಯ (*)",
-      "min_price": 3009,
-      "max_price": 11288,
-      "modal_price": 7148,
+      "min_price": 5611,
+      "max_price": 9475,
+      "modal_price": 7543,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
-    },
-    {
-      "category_en": "Pulses",
-      "category_kn": "ಕಾಳುಗಳು / ಬೇಳೆಕಾಳು {Pulses}",
-      "commodity_en": "Greengram",
-      "commodity_kn": "ಹೆಸರುಕಾಳು",
-      "variety_en": "Medium",
-      "variety_kn": "ಮಧ್ಯಮ",
-      "variety_raw": "Medium / ಮಧ್ಯಮ (*)",
-      "min_price": 7175,
-      "max_price": 7175,
-      "modal_price": 7175,
-      "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Pulses",
@@ -2813,11 +3261,13 @@
       "variety_en": "Green Peas",
       "variety_kn": "ಹಸಿ ಬಟಾಣಿ",
       "variety_raw": "Green Peas / ಹಸಿ ಬಟಾಣಿ (*)",
-      "min_price": 4300,
-      "max_price": 8000,
-      "modal_price": 6150,
+      "min_price": 3920,
+      "max_price": 6000,
+      "modal_price": 4960,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Pulses",
@@ -2827,11 +3277,13 @@
       "variety_en": "Avare (Whole)",
       "variety_kn": "ಅವರೆ (ವೋಲ್)",
       "variety_raw": "Avare (Whole) / ಅವರೆ (ವೋಲ್) (*)",
-      "min_price": 4089,
+      "min_price": 2169,
       "max_price": 10000,
-      "modal_price": 7044,
+      "modal_price": 6084,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Pulses",
@@ -2841,11 +3293,13 @@
       "variety_en": "Cowpea (Whole)",
       "variety_kn": "ಕೌಪಿಯಾ (ವೋಲ್)",
       "variety_raw": "Cowpea (Whole) / ಕೌಪಿಯಾ (ವೋಲ್) (*)",
-      "min_price": 6157,
-      "max_price": 11000,
-      "modal_price": 8578,
+      "min_price": 2819,
+      "max_price": 10600,
+      "modal_price": 6709,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Pulses",
@@ -2855,11 +3309,29 @@
       "variety_en": "Mataki (W)",
       "variety_kn": "ಮಟಕಿ (ವೋಲ್)",
       "variety_raw": "Mataki (W) / ಮಟಕಿ (ವೋಲ್) (*)",
-      "min_price": 3505,
-      "max_price": 17509,
-      "modal_price": 10507,
+      "min_price": 8018,
+      "max_price": 14000,
+      "modal_price": 11009,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "category_en": "Pulses",
+      "category_kn": "ಕಾಳುಗಳು / ಬೇಳೆಕಾಳು {Pulses}",
+      "commodity_en": "Moath",
+      "commodity_kn": "ಮೋತ್",
+      "variety_en": "Moath (W)",
+      "variety_kn": "ಮೋತ್ (ವೋಲ್)",
+      "variety_raw": "Moath (W) / ಮೋತ್ (ವೋಲ್) (*)",
+      "min_price": 10500,
+      "max_price": 10800,
+      "modal_price": 10650,
+      "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Pulses",
@@ -2869,11 +3341,13 @@
       "variety_en": "Horse gram (Whole)",
       "variety_kn": "ಹುರುಳಿಕಾಳು (ವೋಲ್)",
       "variety_raw": "Horse gram (Whole) / ಹುರುಳಿಕಾಳು (ವೋಲ್)  (*)",
-      "min_price": 3050,
-      "max_price": 6800,
-      "modal_price": 4925,
+      "min_price": 4209,
+      "max_price": 6400,
+      "modal_price": 5304,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Pulses",
@@ -2883,11 +3357,13 @@
       "variety_en": "Tur Dal",
       "variety_kn": "ತೊಗರಿಬೇಳೆ",
       "variety_raw": "Tur Dal / ತೊಗರಿಬೇಳೆ (*)",
-      "min_price": 7525,
-      "max_price": 15000,
-      "modal_price": 11262,
+      "min_price": 8606,
+      "max_price": 16000,
+      "modal_price": 12303,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Pulses",
@@ -2897,11 +3373,13 @@
       "variety_en": "Bengal Gram Dal",
       "variety_kn": "ಕಡ್ಲೆಬೇಳೆ",
       "variety_raw": "Bengal Gram Dal / ಕಡ್ಲೆಬೇಳೆ (*)",
-      "min_price": 6350,
-      "max_price": 10000,
-      "modal_price": 8175,
+      "min_price": 6800,
+      "max_price": 15200,
+      "modal_price": 11000,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Pulses",
@@ -2911,11 +3389,13 @@
       "variety_en": "Black Gram Dal",
       "variety_kn": "ಉದ್ದಿನಬೇಳೆ",
       "variety_raw": "Black Gram Dal / ಉದ್ದಿನಬೇಳೆ (*)",
-      "min_price": 9300,
-      "max_price": 16400,
-      "modal_price": 12850,
+      "min_price": 11200,
+      "max_price": 16600,
+      "modal_price": 13900,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Pulses",
@@ -2925,11 +3405,29 @@
       "variety_en": "Green Gram Dal",
       "variety_kn": "ಹೆಸರುಬೇಳೆ",
       "variety_raw": "Green Gram Dal / ಹೆಸರುಬೇಳೆ (*)",
-      "min_price": 9200,
-      "max_price": 12000,
-      "modal_price": 10600,
+      "min_price": 9667,
+      "max_price": 11800,
+      "modal_price": 10733,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "category_en": "Pulses",
+      "category_kn": "ಕಾಳುಗಳು / ಬೇಳೆಕಾಳು {Pulses}",
+      "commodity_en": "Avaredal",
+      "commodity_kn": "ಅವರೆಬೇಳೆ",
+      "variety_en": "Avare Dal",
+      "variety_kn": "ಅವರೆಬೇಳೆ",
+      "variety_raw": "Avare Dal / ಅವರೆಬೇಳೆ (*)",
+      "min_price": 8300,
+      "max_price": 8300,
+      "modal_price": 8300,
+      "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
+      "report_date": "06/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Pulses",
@@ -2939,11 +3437,13 @@
       "variety_en": "Tur",
       "variety_kn": "ತೊಗರಿ",
       "variety_raw": "Tur / ತೊಗರಿ (*)",
-      "min_price": 2669,
-      "max_price": 11100,
-      "modal_price": 6884,
+      "min_price": 2946,
+      "max_price": 10650,
+      "modal_price": 6798,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Pulses",
@@ -2953,11 +3453,13 @@
       "variety_en": "White",
       "variety_kn": "ಬಿಳಿ",
       "variety_raw": "White / ಬಿಳಿ (*)",
-      "min_price": 9600,
-      "max_price": 10800,
-      "modal_price": 10200,
+      "min_price": 4000,
+      "max_price": 9600,
+      "modal_price": 6800,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Pulses",
@@ -2967,11 +3469,13 @@
       "variety_en": "Red",
       "variety_kn": "ಕೆಂಪು",
       "variety_raw": "Red / ಕೆಂಪು (*)",
-      "min_price": 6369,
-      "max_price": 9651,
-      "modal_price": 8010,
+      "min_price": 8206,
+      "max_price": 10209,
+      "modal_price": 9207,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Pulses",
@@ -2981,11 +3485,13 @@
       "variety_en": "Alasande Gram",
       "variety_kn": "ಅಲಸಂದೆಕಾಳು",
       "variety_raw": "Alasande Gram / ಅಲಸಂದೆಕಾಳು (*)",
-      "min_price": 2260,
-      "max_price": 11600,
-      "modal_price": 6930,
+      "min_price": 4659,
+      "max_price": 12000,
+      "modal_price": 8329,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Pulses",
@@ -2995,11 +3501,13 @@
       "variety_en": "Chennagidal",
       "variety_kn": "ಚನ್ನಂಗಿಬೇಳೆ",
       "variety_raw": "Chennagidal / ಚನ್ನಂಗಿಬೇಳೆ (*)",
-      "min_price": 7650,
+      "min_price": 7318,
       "max_price": 8200,
-      "modal_price": 7925,
+      "modal_price": 7759,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Spices",
@@ -3009,11 +3517,13 @@
       "variety_en": "Garlic",
       "variety_kn": "ಬೆಳ್ಳುಳ್ಳಿ",
       "variety_raw": "Garlic / ಬೆಳ್ಳುಳ್ಳಿ (*)",
-      "min_price": 5000,
-      "max_price": 25000,
-      "modal_price": 15000,
+      "min_price": 800,
+      "max_price": 26000,
+      "modal_price": 13400,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Spices",
@@ -3023,11 +3533,29 @@
       "variety_en": "Other",
       "variety_kn": "ಇತರೆ",
       "variety_raw": "Other / ಇತರೆ (*)",
-      "min_price": 13000,
+      "min_price": 11309,
       "max_price": 18000,
-      "modal_price": 15500,
+      "modal_price": 14654,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "category_en": "Spices",
+      "category_kn": "ಮಸಾಲೆ ಬೆಳೆಗಳು {Spices}",
+      "commodity_en": "Chilly Red",
+      "commodity_kn": "ಕೆಂಪು  ಮೆಣಸಿನಕಾಯಿ",
+      "variety_en": "Other",
+      "variety_kn": "ಇತರೆ",
+      "variety_raw": "Other / ಇತರೆ (*)",
+      "min_price": 46000,
+      "max_price": 47000,
+      "modal_price": 46500,
+      "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
+      "report_date": "06/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Spices",
@@ -3037,11 +3565,29 @@
       "variety_en": "Dry",
       "variety_kn": "ಒಣ",
       "variety_raw": "Dry / ಒಣ (*)",
-      "min_price": 10500,
-      "max_price": 37000,
-      "modal_price": 23750,
+      "min_price": 12000,
+      "max_price": 27500,
+      "modal_price": 19750,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "category_en": "Spices",
+      "category_kn": "ಮಸಾಲೆ ಬೆಳೆಗಳು {Spices}",
+      "commodity_en": "Ginger",
+      "commodity_kn": "ಶುಂಠಿ",
+      "variety_en": "Fresh Unbleached",
+      "variety_kn": "ಫ್ರಷ್ ಅನ್ ಬ್ಲೀಚಡ್",
+      "variety_raw": "Fresh Unbleached / ಫ್ರಷ್ ಅನ್ ಬ್ಲೀಚಡ್ (*)",
+      "min_price": 2100,
+      "max_price": 2100,
+      "modal_price": 2100,
+      "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Spices",
@@ -3051,11 +3597,13 @@
       "variety_en": "Other",
       "variety_kn": "ಇತರೆ",
       "variety_raw": "Other / ಇತರೆ (*)",
-      "min_price": 3700,
-      "max_price": 12000,
-      "modal_price": 7850,
+      "min_price": 16500,
+      "max_price": 16500,
+      "modal_price": 16500,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Spices",
@@ -3065,11 +3613,13 @@
       "variety_en": "Black Pepper",
       "variety_kn": "ಕರಿಮೆಣಸು",
       "variety_raw": "Black Pepper / ಕರಿಮೆಣಸು (*)",
-      "min_price": 13000,
-      "max_price": 74500,
-      "modal_price": 43750,
+      "min_price": 34000,
+      "max_price": 90000,
+      "modal_price": 62000,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Spices",
@@ -3079,11 +3629,13 @@
       "variety_en": "Other",
       "variety_kn": "ಇತರೆ",
       "variety_raw": "Other / ಇತರೆ (*)",
-      "min_price": 26000,
-      "max_price": 73000,
-      "modal_price": 49500,
+      "min_price": 19897,
+      "max_price": 80000,
+      "modal_price": 49948,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Spices",
@@ -3093,11 +3645,13 @@
       "variety_en": "Turmeric",
       "variety_kn": "ಅರಿಶಿಣ",
       "variety_raw": "Turmeric / ಅರಿಶಿಣ (*)",
-      "min_price": 21800,
-      "max_price": 21800,
-      "modal_price": 21800,
+      "min_price": 10500,
+      "max_price": 16000,
+      "modal_price": 13250,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Spices",
@@ -3107,11 +3661,13 @@
       "variety_en": "Local",
       "variety_kn": "ಸ್ಥಳೀಯ",
       "variety_raw": "Local / ಸ್ಥಳೀಯ (*)",
-      "min_price": 12000,
-      "max_price": 19500,
-      "modal_price": 15750,
+      "min_price": 11000,
+      "max_price": 16200,
+      "modal_price": 13600,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Spices",
@@ -3125,7 +3681,9 @@
       "max_price": 24000,
       "modal_price": 21500,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Spices",
@@ -3135,11 +3693,13 @@
       "variety_en": "Methiseeds",
       "variety_kn": "ಮೆಂತ್ಯ ಬೀಜ",
       "variety_raw": "Methiseeds / ಮೆಂತ್ಯ ಬೀಜ (*)",
-      "min_price": 4668,
+      "min_price": 5000,
       "max_price": 14000,
-      "modal_price": 9334,
+      "modal_price": 9500,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Spices",
@@ -3149,11 +3709,13 @@
       "variety_en": "Coriander Seed",
       "variety_kn": "ಧನಿಯಾ ಬೀಜ",
       "variety_raw": "Coriander Seed / ಧನಿಯಾ ಬೀಜ (*)",
-      "min_price": 10539,
-      "max_price": 20000,
-      "modal_price": 15269,
+      "min_price": 5000,
+      "max_price": 33000,
+      "modal_price": 19000,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Spices",
@@ -3163,11 +3725,13 @@
       "variety_en": "Byadgi",
       "variety_kn": "ಬ್ಯಾಡಗಿ",
       "variety_raw": "Byadgi / ಬ್ಯಾಡಗಿ (*)",
-      "min_price": 5900,
-      "max_price": 9000,
-      "modal_price": 7450,
+      "min_price": 13000,
+      "max_price": 26000,
+      "modal_price": 19500,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Spices",
@@ -3177,11 +3741,13 @@
       "variety_en": "Dabbi",
       "variety_kn": "ಡಬ್ಬಿ",
       "variety_raw": "Dabbi / ಡಬ್ಬಿ (*)",
-      "min_price": 5669,
-      "max_price": 74589,
-      "modal_price": 40129,
+      "min_price": 6429,
+      "max_price": 75189,
+      "modal_price": 40809,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Spices",
@@ -3191,11 +3757,13 @@
       "variety_en": "Kaddi",
       "variety_kn": "ಕಡ್ಡಿ",
       "variety_raw": "Kaddi / ಕಡ್ಡಿ (*)",
-      "min_price": 4599,
-      "max_price": 75199,
-      "modal_price": 39899,
+      "min_price": 5909,
+      "max_price": 75555,
+      "modal_price": 40732,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Spices",
@@ -3205,25 +3773,13 @@
       "variety_en": "Local",
       "variety_kn": "ಸ್ಥಳೀಯ",
       "variety_raw": "Local / ಸ್ಥಳೀಯ (*)",
-      "min_price": 4700,
-      "max_price": 42000,
-      "modal_price": 23350,
+      "min_price": 4500,
+      "max_price": 75509,
+      "modal_price": 40004,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
-    },
-    {
-      "category_en": "Spices",
-      "category_kn": "ಮಸಾಲೆ ಬೆಳೆಗಳು {Spices}",
-      "commodity_en": "Dry Chillies",
-      "commodity_kn": "ಒಣ ಮೆಣಸಿನಕಾಯಿ",
-      "variety_en": "Hybrid",
-      "variety_kn": "ಹೈಬ್ರಿಡ್",
-      "variety_raw": "Hybrid / ಹೈಬ್ರಿಡ್ (*)",
-      "min_price": 16500,
-      "max_price": 18000,
-      "modal_price": 17250,
-      "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Spices",
@@ -3233,11 +3789,13 @@
       "variety_en": "Guntur",
       "variety_kn": "ಗುಂಟೂರು",
       "variety_raw": "Guntur / ಗುಂಟೂರು (*)",
-      "min_price": 2129,
-      "max_price": 37000,
-      "modal_price": 19564,
+      "min_price": 2409,
+      "max_price": 39000,
+      "modal_price": 20704,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Spices",
@@ -3247,25 +3805,13 @@
       "variety_en": "Other",
       "variety_kn": "ಇತರೆ",
       "variety_raw": "Other / ಇತರೆ (*)",
-      "min_price": 6000,
+      "min_price": 10076,
       "max_price": 30000,
-      "modal_price": 18000,
+      "modal_price": 20038,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
-    },
-    {
-      "category_en": "Vegetables",
-      "category_kn": "ತರಕಾರಿಗಳು {Vegetables}",
-      "commodity_en": "Onion",
-      "commodity_kn": "ಈರುಳ್ಳಿ",
-      "variety_en": "Bombay (U.P.)",
-      "variety_kn": "ಬಾಂಬೆ (ಯು.ಪಿ.)",
-      "variety_raw": "Bombay (U.P.) / ಬಾಂಬೆ (ಯು.ಪಿ.) (*)",
-      "min_price": 4165,
-      "max_price": 5000,
-      "modal_price": 4582,
-      "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Vegetables",
@@ -3275,11 +3821,13 @@
       "variety_en": "Bellary Red",
       "variety_kn": "ಬಳ್ಳಾರಿ ಸಣ್ಣ",
       "variety_raw": "Bellary Red / ಬಳ್ಳಾರಿ ಸಣ್ಣ  (*)",
-      "min_price": 4800,
-      "max_price": 5000,
-      "modal_price": 4900,
+      "min_price": 4000,
+      "max_price": 4500,
+      "modal_price": 4250,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Vegetables",
@@ -3290,10 +3838,12 @@
       "variety_kn": "ಬೆಂಗಳೂರು ಸಣ್ಣ",
       "variety_raw": "Bangalore Small / ಬೆಂಗಳೂರು ಸಣ್ಣ (*)",
       "min_price": 1000,
-      "max_price": 2500,
-      "modal_price": 1750,
+      "max_price": 2000,
+      "modal_price": 1500,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Vegetables",
@@ -3304,10 +3854,12 @@
       "variety_kn": "ಪುಸ-ಕೆಂಪು",
       "variety_raw": "Pusa-Red / ಪುಸ-ಕೆಂಪು (*)",
       "min_price": 2000,
-      "max_price": 5200,
-      "modal_price": 3600,
+      "max_price": 5100,
+      "modal_price": 3550,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Vegetables",
@@ -3318,10 +3870,12 @@
       "variety_kn": "ಸ್ಥಳೀಯ",
       "variety_raw": "Local / ಸ್ಥಳೀಯ (*)",
       "min_price": 500,
-      "max_price": 5000,
-      "modal_price": 2750,
+      "max_price": 5100,
+      "modal_price": 2800,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Vegetables",
@@ -3335,7 +3889,9 @@
       "max_price": 6000,
       "modal_price": 3250,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Vegetables",
@@ -3345,11 +3901,13 @@
       "variety_en": "Puna",
       "variety_kn": "ಪೂನ",
       "variety_raw": "Puna / ಪೂನ (*)",
-      "min_price": 1800,
-      "max_price": 5500,
-      "modal_price": 3650,
+      "min_price": 1000,
+      "max_price": 4600,
+      "modal_price": 2800,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Vegetables",
@@ -3360,10 +3918,28 @@
       "variety_kn": "ಇತರೆ",
       "variety_raw": "Other / ಇತರೆ (*)",
       "min_price": 1000,
-      "max_price": 4400,
-      "modal_price": 2700,
+      "max_price": 4600,
+      "modal_price": 2800,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "category_en": "Vegetables",
+      "category_kn": "ತರಕಾರಿಗಳು {Vegetables}",
+      "commodity_en": "Potato",
+      "commodity_kn": "ಆಲೂಗಡ್ಡೆ",
+      "variety_en": "Jalander",
+      "variety_kn": "ಜಲಂಧರ್",
+      "variety_raw": "Jalander / ಜಲಂಧರ್ (*)",
+      "min_price": 1700,
+      "max_price": 2200,
+      "modal_price": 1950,
+      "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Vegetables",
@@ -3373,11 +3949,13 @@
       "variety_en": "Local",
       "variety_kn": "ಸ್ಥಳೀಯ",
       "variety_raw": "Local / ಸ್ಥಳೀಯ (*)",
-      "min_price": 1000,
-      "max_price": 4600,
-      "modal_price": 2800,
+      "min_price": 300,
+      "max_price": 3600,
+      "modal_price": 1950,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Vegetables",
@@ -3387,11 +3965,13 @@
       "variety_en": "Potato",
       "variety_kn": "ಆಲೂಗಡ್ಡೆ",
       "variety_raw": "Potato / ಆಲೂಗಡ್ಡೆ (*)",
-      "min_price": 900,
+      "min_price": 750,
       "max_price": 4666,
-      "modal_price": 2783,
+      "modal_price": 2708,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Vegetables",
@@ -3401,11 +3981,13 @@
       "variety_en": "Other",
       "variety_kn": "ಇತರೆ",
       "variety_raw": "Other / ಇತರೆ (*)",
-      "min_price": 1500,
+      "min_price": 600,
       "max_price": 2000,
-      "modal_price": 1750,
+      "modal_price": 1300,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Vegetables",
@@ -3415,11 +3997,13 @@
       "variety_en": "Local",
       "variety_kn": "ಸ್ಥಳೀಯ",
       "variety_raw": "Local / ಸ್ಥಳೀಯ (*)",
-      "min_price": 300,
-      "max_price": 3000,
-      "modal_price": 1650,
+      "min_price": 400,
+      "max_price": 4500,
+      "modal_price": 2450,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Vegetables",
@@ -3429,11 +4013,13 @@
       "variety_en": "Cauliflower",
       "variety_kn": "ಹೂಕೋಸು",
       "variety_raw": "Cauliflower / ಹೂಕೋಸು (*)",
-      "min_price": 700,
-      "max_price": 3600,
-      "modal_price": 2150,
+      "min_price": 800,
+      "max_price": 3200,
+      "modal_price": 2000,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Vegetables",
@@ -3444,10 +4030,12 @@
       "variety_kn": "ರೌಂಡ್",
       "variety_raw": "Round / ರೌಂಡ್ (*)",
       "min_price": 600,
-      "max_price": 3300,
-      "modal_price": 1950,
+      "max_price": 2800,
+      "modal_price": 1700,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Vegetables",
@@ -3457,11 +4045,13 @@
       "variety_en": "Round",
       "variety_kn": "Long",
       "variety_raw": "Round/Long / ರೌಂಡ್ / ಲಾಂಗ್ (*)",
-      "min_price": 800,
-      "max_price": 1800,
-      "modal_price": 1300,
+      "min_price": 600,
+      "max_price": 3000,
+      "modal_price": 1800,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Vegetables",
@@ -3471,11 +4061,13 @@
       "variety_en": "Brinjal",
       "variety_kn": "ಬದನೆಕಾಯಿ",
       "variety_raw": "Brinjal / ಬದನೆಕಾಯಿ (*)",
-      "min_price": 500,
-      "max_price": 5000,
-      "modal_price": 2750,
+      "min_price": 800,
+      "max_price": 4666,
+      "modal_price": 2733,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Vegetables",
@@ -3485,11 +4077,13 @@
       "variety_en": "Other",
       "variety_kn": "ಇತರೆ",
       "variety_raw": "Other / ಇತರೆ (*)",
-      "min_price": 800,
-      "max_price": 2500,
-      "modal_price": 1650,
+      "min_price": 1200,
+      "max_price": 3500,
+      "modal_price": 2350,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Vegetables",
@@ -3499,11 +4093,29 @@
       "variety_en": "Local",
       "variety_kn": "ಸ್ಥಳೀಯ",
       "variety_raw": "Local / ಸ್ಥಳೀಯ (*)",
-      "min_price": 8515,
-      "max_price": 13669,
-      "modal_price": 11092,
+      "min_price": 13500,
+      "max_price": 13500,
+      "modal_price": 13500,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "category_en": "Vegetables",
+      "category_kn": "ತರಕಾರಿಗಳು {Vegetables}",
+      "commodity_en": "Coriander",
+      "commodity_kn": "ಧನಿಯಾ",
+      "variety_en": "Coriander",
+      "variety_kn": "ಧನಿಯಾ",
+      "variety_raw": "Coriander / ಧನಿಯಾ (*)",
+      "min_price": 22000,
+      "max_price": 23000,
+      "modal_price": 22500,
+      "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
+      "report_date": "06/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Vegetables",
@@ -3513,11 +4125,13 @@
       "variety_en": "Hybrid",
       "variety_kn": "ಹೈಬ್ರಿಡ್",
       "variety_raw": "Hybrid / ಹೈಬ್ರಿಡ್ (*)",
-      "min_price": 2000,
-      "max_price": 3500,
-      "modal_price": 2750,
+      "min_price": 1200,
+      "max_price": 3000,
+      "modal_price": 2100,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Vegetables",
@@ -3527,11 +4141,13 @@
       "variety_en": "Tomato",
       "variety_kn": "ಟೊಮ್ಯೂಟೊ",
       "variety_raw": "Tomato / ಟೊಮ್ಯೂಟೊ (*)",
-      "min_price": 250,
-      "max_price": 5000,
-      "modal_price": 2625,
+      "min_price": 230,
+      "max_price": 4666,
+      "modal_price": 2448,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Vegetables",
@@ -3542,10 +4158,12 @@
       "variety_kn": "ಹಾಗಲಕಾಯಿ",
       "variety_raw": "Bitter Gourd / ಹಾಗಲಕಾಯಿ (*)",
       "min_price": 1000,
-      "max_price": 5000,
-      "modal_price": 3000,
+      "max_price": 4000,
+      "modal_price": 2500,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Vegetables",
@@ -3555,11 +4173,13 @@
       "variety_en": "Bottle Gourd",
       "variety_kn": "ಸೋರೆಕಾಯಿ",
       "variety_raw": "Bottle Gourd / ಸೋರೆಕಾಯಿ (*)",
-      "min_price": 900,
-      "max_price": 10000,
-      "modal_price": 5450,
+      "min_price": 300,
+      "max_price": 2500,
+      "modal_price": 1400,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Vegetables",
@@ -3569,11 +4189,13 @@
       "variety_en": "Ashgourd",
       "variety_kn": "ಬೂದುಕುಂಬಳ",
       "variety_raw": "Ashgourd / ಬೂದುಕುಂಬಳ (*)",
-      "min_price": 10,
+      "min_price": 15,
       "max_price": 2400,
-      "modal_price": 1205,
+      "modal_price": 1207,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Vegetables",
@@ -3584,10 +4206,12 @@
       "variety_kn": "ಹಸಿರು ಮೆಣಸಿನಕಾಯಿ",
       "variety_raw": "Green Chilly / ಹಸಿರು ಮೆಣಸಿನಕಾಯಿ (*)",
       "min_price": 1000,
-      "max_price": 6000,
-      "modal_price": 3500,
+      "max_price": 9100,
+      "modal_price": 5050,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Vegetables",
@@ -3601,7 +4225,9 @@
       "max_price": 6000,
       "modal_price": 3500,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Vegetables",
@@ -3611,11 +4237,13 @@
       "variety_en": "Cowpea (Veg)",
       "variety_kn": "ಅಲಸಂದಿಕಾಯಿ",
       "variety_raw": "Cowpea (Veg) / ಅಲಸಂದಿಕಾಯಿ (*)",
-      "min_price": 3500,
-      "max_price": 4000,
-      "modal_price": 3750,
+      "min_price": 1500,
+      "max_price": 2100,
+      "modal_price": 1800,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Vegetables",
@@ -3625,11 +4253,13 @@
       "variety_en": "Banana - Green (Balekai)",
       "variety_kn": "ಬಾಳೇಕಾಯಿ",
       "variety_raw": "Banana - Green (Balekai) / ಬಾಳೇಕಾಯಿ (*)",
-      "min_price": 1300,
+      "min_price": 2200,
       "max_price": 9300,
-      "modal_price": 5300,
+      "modal_price": 5750,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Vegetables",
@@ -3639,11 +4269,13 @@
       "variety_en": "Beans (Whole)",
       "variety_kn": "ಬೀನ್ಸ್ (ವೋಲ್)",
       "variety_raw": "Beans (Whole) / ಬೀನ್ಸ್ (ವೋಲ್) (*)",
-      "min_price": 1200,
-      "max_price": 10000,
-      "modal_price": 5600,
+      "min_price": 1000,
+      "max_price": 9100,
+      "modal_price": 5050,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Vegetables",
@@ -3657,7 +4289,9 @@
       "max_price": 14000,
       "modal_price": 7500,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Vegetables",
@@ -3667,11 +4301,13 @@
       "variety_en": "Sweet Potato",
       "variety_kn": "ಗೆಣಸು",
       "variety_raw": "Sweet Potato / ಗೆಣಸು (*)",
-      "min_price": 1000,
-      "max_price": 5000,
-      "modal_price": 3000,
+      "min_price": 800,
+      "max_price": 4000,
+      "modal_price": 2400,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Vegetables",
@@ -3681,11 +4317,13 @@
       "variety_en": "Pusakesar",
       "variety_kn": "ಪುಸಕೇಸರ್",
       "variety_raw": "Pusakesar / ಪುಸಕೇಸರ್ (*)",
-      "min_price": 4165,
-      "max_price": 4165,
-      "modal_price": 4165,
+      "min_price": 2776,
+      "max_price": 5700,
+      "modal_price": 4238,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Vegetables",
@@ -3699,7 +4337,9 @@
       "max_price": 6666,
       "modal_price": 3833,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Vegetables",
@@ -3710,10 +4350,12 @@
       "variety_kn": "ಇತರೆ",
       "variety_raw": "Others / ಇತರೆ (*)",
       "min_price": 2500,
-      "max_price": 3700,
-      "modal_price": 3100,
+      "max_price": 3600,
+      "modal_price": 3050,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Vegetables",
@@ -3723,11 +4365,13 @@
       "variety_en": "Cabbage",
       "variety_kn": "ಎಲೆಕೋಸು",
       "variety_raw": "Cabbage / ಎಲೆಕೋಸು (*)",
-      "min_price": 300,
-      "max_price": 5200,
-      "modal_price": 2750,
+      "min_price": 400,
+      "max_price": 4500,
+      "modal_price": 2450,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Vegetables",
@@ -3738,10 +4382,12 @@
       "variety_kn": "ಬೆಂಡೆಕಾಯಿ",
       "variety_raw": "Ladies Finger / ಬೆಂಡೆಕಾಯಿ (*)",
       "min_price": 1000,
-      "max_price": 7000,
-      "modal_price": 4000,
+      "max_price": 4500,
+      "modal_price": 2750,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Vegetables",
@@ -3751,11 +4397,13 @@
       "variety_en": "Snakeguard",
       "variety_kn": "ಪಡವಲಕಾಯಿ",
       "variety_raw": "Snakeguard / ಪಡವಲಕಾಯಿ (*)",
-      "min_price": 1000,
-      "max_price": 4400,
-      "modal_price": 2700,
+      "min_price": 700,
+      "max_price": 2500,
+      "modal_price": 1600,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Vegetables",
@@ -3765,11 +4413,13 @@
       "variety_en": "Beetroot",
       "variety_kn": "ಬೀಟ್ ರೂಟ್",
       "variety_raw": "Beetroot / ಬೀಟ್ ರೂಟ್ (*)",
-      "min_price": 600,
-      "max_price": 4000,
-      "modal_price": 2300,
+      "min_price": 800,
+      "max_price": 5700,
+      "modal_price": 3250,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Vegetables",
@@ -3779,11 +4429,13 @@
       "variety_en": "White Pumpkin",
       "variety_kn": "ಬೂದು ಕುಂಬಳಕಾಯಿ",
       "variety_raw": "White Pumpkin / ಬೂದು ಕುಂಬಳಕಾಯಿ (*)",
-      "min_price": 500,
-      "max_price": 1500,
-      "modal_price": 1000,
+      "min_price": 800,
+      "max_price": 1800,
+      "modal_price": 1300,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Vegetables",
@@ -3793,11 +4445,13 @@
       "variety_en": "Cucumbar",
       "variety_kn": "ಸೌತೆಕಾಯಿ",
       "variety_raw": "Cucumbar / ಸೌತೆಕಾಯಿ (*)",
-      "min_price": 400,
-      "max_price": 3300,
-      "modal_price": 1850,
+      "min_price": 100,
+      "max_price": 3500,
+      "modal_price": 1800,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Vegetables",
@@ -3807,11 +4461,13 @@
       "variety_en": "Ridgeguard",
       "variety_kn": "ಹೀರೆಕಾಯಿ",
       "variety_raw": "Ridgeguard / ಹೀರೆಕಾಯಿ (*)",
-      "min_price": 1000,
-      "max_price": 5000,
-      "modal_price": 3000,
+      "min_price": 600,
+      "max_price": 7000,
+      "modal_price": 3800,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Vegetables",
@@ -3821,11 +4477,13 @@
       "variety_en": "Raddish",
       "variety_kn": "ಮೂಲಂಗಿ",
       "variety_raw": "Raddish / ಮೂಲಂಗಿ (*)",
-      "min_price": 30,
-      "max_price": 4666,
-      "modal_price": 2348,
+      "min_price": 20,
+      "max_price": 6666,
+      "modal_price": 3343,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Vegetables",
@@ -3835,11 +4493,13 @@
       "variety_en": "Thondekai",
       "variety_kn": "ತೊಂಡೇಕಾಯಿ",
       "variety_raw": "Thondekai / ತೊಂಡೇಕಾಯಿ (*)",
-      "min_price": 800,
-      "max_price": 7000,
-      "modal_price": 3900,
+      "min_price": 1000,
+      "max_price": 3700,
+      "modal_price": 2350,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Vegetables",
@@ -3849,11 +4509,13 @@
       "variety_en": "Capsicum",
       "variety_kn": "ದಪ್ಪ ಮೆಣಸಿನಕಾಯಿ",
       "variety_raw": "Capsicum / ದಪ್ಪ ಮೆಣಸಿನಕಾಯಿ (*)",
-      "min_price": 700,
-      "max_price": 6000,
-      "modal_price": 3350,
+      "min_price": 1400,
+      "max_price": 5000,
+      "modal_price": 3200,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Vegetables",
@@ -3864,10 +4526,12 @@
       "variety_kn": "ಅವರೆಕಾಯಿ (ಇಡಿ)",
       "variety_raw": "Green Avare (W) / ಅವರೆಕಾಯಿ (ಇಡಿ) (*)",
       "min_price": 1000,
-      "max_price": 4600,
-      "modal_price": 2800,
+      "max_price": 4000,
+      "modal_price": 2500,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Vegetables",
@@ -3877,11 +4541,13 @@
       "variety_en": "Alasandikai",
       "variety_kn": "ಅಲಸಂದಿಕಾಯಿ",
       "variety_raw": "Alasandikai / ಅಲಸಂದಿಕಾಯಿ (*)",
-      "min_price": 2500,
-      "max_price": 3000,
+      "min_price": 2600,
+      "max_price": 2900,
       "modal_price": 2750,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Vegetables",
@@ -3892,10 +4558,12 @@
       "variety_kn": "ನುಗ್ಗೆಕಾಯಿ",
       "variety_raw": "Drumstick / ನುಗ್ಗೆಕಾಯಿ (*)",
       "min_price": 1000,
-      "max_price": 12000,
-      "modal_price": 6500,
+      "max_price": 10000,
+      "modal_price": 5500,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Vegetables",
@@ -3905,11 +4573,13 @@
       "variety_en": "Chapparada Avarekai",
       "variety_kn": "ಚಪ್ಪರದ ಅವರೆಕಾಯಿ",
       "variety_raw": "Chapparada Avarekai / ಚಪ್ಪರದ ಅವರೆಕಾಯಿ  (*)",
-      "min_price": 1500,
-      "max_price": 4000,
+      "min_price": 2000,
+      "max_price": 3500,
       "modal_price": 2750,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Vegetables",
@@ -3919,11 +4589,13 @@
       "variety_en": "Thogarikai",
       "variety_kn": "ತೊಗರಿಕಾಯಿ",
       "variety_raw": "Thogarikai / ತೊಗರಿಕಾಯಿ (*)",
-      "min_price": 4000,
-      "max_price": 9000,
-      "modal_price": 6500,
+      "min_price": 1000,
+      "max_price": 5500,
+      "modal_price": 3250,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Vegetables",
@@ -3937,7 +4609,9 @@
       "max_price": 2500,
       "modal_price": 2500,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Vegetables",
@@ -3951,7 +4625,9 @@
       "max_price": 1600,
       "modal_price": 1050,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Vegetables",
@@ -3961,11 +4637,13 @@
       "variety_en": "Peas Wet",
       "variety_kn": "ಹಸಿ ಬಟಾಣಿ",
       "variety_raw": "Peas Wet / ಹಸಿ ಬಟಾಣಿ (*)",
-      "min_price": 11000,
-      "max_price": 13000,
-      "modal_price": 12000,
+      "min_price": 4000,
+      "max_price": 6000,
+      "modal_price": 5000,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Vegetables",
@@ -3975,11 +4653,13 @@
       "variety_en": "Seemebadanekai",
       "variety_kn": "ಸೀಮೆಬದನೆಕಾಯಿ",
       "variety_raw": "Seemebadanekai / ಸೀಮೆಬದನೆಕಾಯಿ (*)",
-      "min_price": 800,
-      "max_price": 4000,
-      "modal_price": 2400,
+      "min_price": 700,
+      "max_price": 3300,
+      "modal_price": 2000,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Vegetables",
@@ -3989,11 +4669,13 @@
       "variety_en": "Knool Khol",
       "variety_kn": "ನವಿಲುಕೋಸು",
       "variety_raw": "Knool Khol / ನವಿಲುಕೋಸು (*)",
-      "min_price": 1200,
-      "max_price": 6500,
-      "modal_price": 3850,
+      "min_price": 1000,
+      "max_price": 3600,
+      "modal_price": 2300,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
     },
     {
       "category_en": "Vegetables",
@@ -4003,11 +4685,13 @@
       "variety_en": "Suvarnagadde",
       "variety_kn": "ಸುವರ್ಣ ಗೆಡ್ಡೆ",
       "variety_raw": "Suvarnagadde / ಸುವರ್ಣ ಗೆಡ್ಡೆ (*)",
-      "min_price": 900,
-      "max_price": 4500,
-      "modal_price": 2700,
+      "min_price": 1000,
+      "max_price": 3900,
+      "modal_price": 2450,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Vegetables",
@@ -4018,10 +4702,12 @@
       "variety_kn": "ನಿಂಬೆಹಣ್ಣು",
       "variety_raw": "Lime (Lemon) / ನಿಂಬೆಹಣ್ಣು (*)",
       "min_price": 500,
-      "max_price": 15000,
-      "modal_price": 7750,
+      "max_price": 13000,
+      "modal_price": 6750,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "category_en": "Vegetables",
@@ -4031,11 +4717,17 @@
       "variety_en": "Bunch Beans",
       "variety_kn": "ಗೋರಿಕಾಯಿ",
       "variety_raw": "Bunch Beans / ಗೋರಿಕಾಯಿ (*)",
-      "min_price": 1100,
-      "max_price": 4700,
-      "modal_price": 2900,
+      "min_price": 1000,
+      "max_price": 5500,
+      "modal_price": 3250,
       "unit": "₹ / ಕ್ವಿಂಟಾಲ್",
-      "report_date": "02/11/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     }
-  ]
+  ],
+  "live_reported_markets": 0,
+  "fetched_at": "2026-12-06T14:38:52+05:30",
+  "today_items_count": 84,
+  "fallback_items_count": 211
 }

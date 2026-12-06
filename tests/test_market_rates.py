@@ -204,3 +204,136 @@ def test_market_rates_district_filters_and_kannada():
     dist_sb[0].set_value("Dharwad").run()
     assert not at.exception
 
+
+def test_district_apmc_yesterday_fallback_merge():
+    """Verify today's crop prices take priority while missing crops carry forward from yesterday/last date."""
+    import krishi_marata_vahini as kmv
+
+    today_batch = {
+        "report_date": "06/12/2026",
+        "data": [
+            {
+                "district": "Koppal",
+                "market": "KUSTAGI",
+                "commodity_en": "Maize",
+                "commodity_kn": "ಮೆಕ್ಕೆಜೋಳ {Maize}",
+                "variety": "Hybrid",
+                "grade": "Average",
+                "arrivals": 120,
+                "unit": "Quintal",
+                "min_price": 3010,
+                "max_price": 3200,
+                "modal_price": 3113,
+                "report_date": "06/12/2026",
+            }
+        ],
+    }
+    yesterday_batch = {
+        "report_date": "05/12/2026",
+        "data": [
+            {
+                "district": "Koppal",
+                "market": "KUSTAGI",
+                "commodity_en": "Maize",
+                "commodity_kn": "ಮೆಕ್ಕೆಜೋಳ {Maize}",
+                "variety": "Hybrid",
+                "grade": "Average",
+                "arrivals": 90,
+                "unit": "Quintal",
+                "min_price": 2800,
+                "max_price": 3000,
+                "modal_price": 2900,
+                "report_date": "05/12/2026",
+            },
+            {
+                "district": "Gadag",
+                "market": "GADAG",
+                "commodity_en": "Onion",
+                "commodity_kn": "ಈರುಳ್ಳಿ {Onion}",
+                "variety": "Bellary",
+                "grade": "Medium",
+                "arrivals": 450,
+                "unit": "Quintal",
+                "min_price": 2900,
+                "max_price": 3600,
+                "modal_price": 3300,
+                "report_date": "05/12/2026",
+            },
+        ],
+    }
+
+    merged = kmv.merge_district_apmc_batches([today_batch, yesterday_batch], target_date="06/12/2026")
+    assert merged["report_date"] == "06/12/2026"
+    assert merged["today_items_count"] == 1
+    assert merged["fallback_items_count"] == 1
+    assert merged["total_items"] == 2
+
+    maize = [x for x in merged["data"] if x["commodity_en"] == "Maize"][0]
+    assert maize["modal_price"] == 3113
+    assert maize["is_today"] is True
+    assert maize["report_date"] == "06/12/2026"
+
+    onion = [x for x in merged["data"] if x["commodity_en"] == "Onion"][0]
+    assert onion["modal_price"] == 3300
+    assert onion["is_today"] is False
+    assert onion["report_date"] == "05/12/2026"
+
+
+def test_cache_staleness_and_apmc_aliases():
+    """Verify daily/hourly staleness detection and spelling aliases resolve cleanly."""
+    from datetime import timedelta
+    import krishi_marata_vahini as kmv
+
+    today = kmv._today_ist_str()
+    fresh_ts = kmv._ist_now().isoformat(timespec="seconds")
+    stale_ts = (kmv._ist_now() - timedelta(hours=3)).isoformat(timespec="seconds")
+
+    assert kmv._is_cache_stale({"report_date": today, "total_items": 100, "fetched_at": fresh_ts}, target_date=today) is False
+    assert kmv._is_cache_stale({"report_date": "01/01/2025", "total_items": 100, "fetched_at": fresh_ts}, target_date=today) is True
+    assert kmv._is_cache_stale({"report_date": today, "total_items": 100, "fetched_at": stale_ts}, target_date=today) is True
+    assert kmv._is_cache_stale({"report_date": today, "total_items": 0, "fetched_at": fresh_ts}, target_date=today) is True
+
+    expected_aliases = {
+        "BELTHANGADI": "Dakshina Kannada",
+        "C.R.NAGAR": "Chamarajanagar",
+        "C.R.PATNA": "Hassan",
+        "DHARWAR": "Dharwad",
+        "GOWRIBIDNUR": "Chikkaballapura",
+        "HOOVINAHADAGALI": "Vijayanagara",
+        "HULIYAR": "Tumakuru",
+        "KARTAGI": "Koppal",
+        "MUNDAGOD": "Uttara Kannada",
+        "NANDAGAD": "Belagavi",
+        "PERIYAPATNA": "Mysuru",
+        "SANTHESARGUR": "Mysuru",
+        "SAVADATTI": "Belagavi",
+        "SORABHA": "Shivamogga",
+        "SULYA": "Dakshina Kannada",
+        "T.NARSIPUR": "Mysuru",
+    }
+    for mkt, dist in expected_aliases.items():
+        assert kmv.resolve_market_district(mkt) == dist
+
+
+def test_mandi_data_sync_with_live_today_and_yesterday_fallback():
+    """Verify mandi_data crop intelligence updates from today's rates or falls back per crop."""
+    import krishi_marata_vahini as kmv
+
+    today = kmv._today_ist_str()
+    dist_bundle = {
+        "data": [
+            {"market": "KOLAR", "commodity_en": "Tomato", "variety": "Hybrid", "min_price": 2000, "max_price": 2600, "modal_price": 2400, "report_date": today},
+            {"market": "GADAG", "commodity_en": "Onion", "variety": "Bellary", "min_price": 2900, "max_price": 3500, "modal_price": 3250, "report_date": "05/12/2026"},
+        ]
+    }
+
+    tomato_synced = mandi_data.sync_crop_with_live_krama(mandi_data.get_crop_data("tomato", live=False), dist_bundle=dist_bundle)
+    assert tomato_synced["today_modal"] == 2400
+    assert tomato_synced["live_is_today"] is True
+    assert tomato_synced["live_report_date"] == today
+
+    onion_synced = mandi_data.sync_crop_with_live_krama(mandi_data.get_crop_data("onion", live=False), dist_bundle=dist_bundle)
+    assert onion_synced["today_modal"] == 3250
+    assert onion_synced["live_is_today"] is False
+    assert onion_synced["live_report_date"] == "05/12/2026"
+

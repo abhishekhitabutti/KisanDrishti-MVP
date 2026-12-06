@@ -1,10 +1,610 @@
 {
-  "report_date": "05/12/2026",
-  "markets_count": 69,
-  "districts_count": 28,
-  "total_items": 550,
+  "report_date": "06/12/2026",
+  "latest_full_report_date": "05/12/2026",
+  "dates_covered": [
+    "06/12/2026",
+    "05/12/2026"
+  ],
+  "markets_count": 74,
+  "districts_count": 30,
+  "total_items": 589,
+  "today_items_count": 36,
+  "fallback_items_count": 553,
   "source": "https://www.krama.karnataka.gov.in/reports/DailyMar",
+  "fetched_at": "2026-12-06T14:38:56+05:30",
   "data": [
+    {
+      "district": "Vijayanagara",
+      "market": "HAGARI BOMMANA HALLI",
+      "commodity_en": "Bajra",
+      "commodity_kn": "ಸಜ್ಜೆ {Bajra}",
+      "variety": "Hybrid",
+      "grade": "Small",
+      "arrivals": 242,
+      "unit": "Quintal",
+      "min_price": 3200,
+      "max_price": 3200,
+      "modal_price": 3200,
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
+    },
+    {
+      "district": "Vijayanagara",
+      "market": "HAGARI BOMMANA HALLI",
+      "commodity_en": "Maize",
+      "commodity_kn": "ಮೆಕ್ಕೆಜೋಳ {Maize}",
+      "variety": "Hybrid/Local",
+      "grade": "Small",
+      "arrivals": 1628,
+      "unit": "Quintal",
+      "min_price": 2900,
+      "max_price": 3100,
+      "modal_price": 3000,
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
+    },
+    {
+      "district": "Vijayanagara",
+      "market": "HAGARI BOMMANA HALLI",
+      "commodity_en": "Navane",
+      "commodity_kn": "ನವಣೆ {Navane}",
+      "variety": "Navane Hybrid",
+      "grade": "Small",
+      "arrivals": 14,
+      "unit": "Quintal",
+      "min_price": 4600,
+      "max_price": 4600,
+      "modal_price": 4600,
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
+    },
+    {
+      "district": "Vijayanagara",
+      "market": "HAGARI BOMMANA HALLI",
+      "commodity_en": "Paddy",
+      "commodity_kn": "ಭತ್ತ {Paddy}",
+      "variety": "Sona Mahsuri",
+      "grade": "Small",
+      "arrivals": 700,
+      "unit": "Quintal",
+      "min_price": 3334,
+      "max_price": 4300,
+      "modal_price": 3600,
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
+    },
+    {
+      "district": "Vijayanagara",
+      "market": "HAGARI BOMMANA HALLI",
+      "commodity_en": "Ragi",
+      "commodity_kn": "ರಾಗಿ {Ragi}",
+      "variety": "Feeds (Poultry Quality)",
+      "grade": "Small",
+      "arrivals": 384,
+      "unit": "Quintal",
+      "min_price": 3100,
+      "max_price": 3100,
+      "modal_price": 3100,
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
+    },
+    {
+      "district": "Koppal",
+      "market": "KUSTAGI",
+      "commodity_en": "Bajra",
+      "commodity_kn": "ಸಜ್ಜೆ {Bajra}",
+      "variety": "Hybrid",
+      "grade": "Medium",
+      "arrivals": 1112,
+      "unit": "Quintal",
+      "min_price": 3000,
+      "max_price": 3200,
+      "modal_price": 3077,
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
+    },
+    {
+      "district": "Koppal",
+      "market": "KUSTAGI",
+      "commodity_en": "Cotton",
+      "commodity_kn": "ಹತ್ತಿ {Cotton}",
+      "variety": "Other",
+      "grade": "Medium",
+      "arrivals": 160,
+      "unit": "Quintal",
+      "min_price": 9200,
+      "max_price": 9200,
+      "modal_price": 9200,
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
+    },
+    {
+      "district": "Koppal",
+      "market": "KUSTAGI",
+      "commodity_en": "Maize",
+      "commodity_kn": "ಮೆಕ್ಕೆಜೋಳ {Maize}",
+      "variety": "Hybrid/Local",
+      "grade": "Medium",
+      "arrivals": 3210,
+      "unit": "Quintal",
+      "min_price": 3010,
+      "max_price": 3200,
+      "modal_price": 3113,
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
+    },
+    {
+      "district": "Koppal",
+      "market": "KUSTAGI",
+      "commodity_en": "Sunflower",
+      "commodity_kn": "ಸೂರ್ಯ ಕಾಂತಿ {Sunflower}",
+      "variety": "Hybrid",
+      "grade": "Medium",
+      "arrivals": 259,
+      "unit": "Quintal",
+      "min_price": 7800,
+      "max_price": 7800,
+      "modal_price": 7800,
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
+    },
+    {
+      "district": "Koppal",
+      "market": "KUSTAGI",
+      "commodity_en": "Tur",
+      "commodity_kn": "ತೊಗರಿ {Tur}",
+      "variety": "Red",
+      "grade": "Medium",
+      "arrivals": 1945,
+      "unit": "Quintal",
+      "min_price": 9000,
+      "max_price": 10000,
+      "modal_price": 9826,
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
+    },
+    {
+      "district": "Ramanagara",
+      "market": "RAMANAGARA",
+      "commodity_en": "Ash Gourd",
+      "commodity_kn": "ಬೂದುಕುಂಬಳ ಕಾಯಿ {Ash Gourd}",
+      "variety": "Ashgourd",
+      "grade": "Average",
+      "arrivals": 28,
+      "unit": "Numbers",
+      "min_price": 1600,
+      "max_price": 2400,
+      "modal_price": 2000,
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
+    },
+    {
+      "district": "Ramanagara",
+      "market": "RAMANAGARA",
+      "commodity_en": "Beans",
+      "commodity_kn": "ಹುರುಳಿಕಾಯಿ {Beans}",
+      "variety": "Beans (Whole)",
+      "grade": "Average",
+      "arrivals": 12,
+      "unit": "Quintal",
+      "min_price": 3000,
+      "max_price": 4500,
+      "modal_price": 4000,
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
+    },
+    {
+      "district": "Ramanagara",
+      "market": "RAMANAGARA",
+      "commodity_en": "Beetroot",
+      "commodity_kn": "ಬೀಟ್ರೂಟ್ {Beetroot}",
+      "variety": "Beetroot",
+      "grade": "Average",
+      "arrivals": 8,
+      "unit": "Quintal",
+      "min_price": 2000,
+      "max_price": 3000,
+      "modal_price": 2400,
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
+    },
+    {
+      "district": "Ramanagara",
+      "market": "RAMANAGARA",
+      "commodity_en": "Bitter Gourd",
+      "commodity_kn": "ಹಾಗಲಕಾಯಿ {Bitter Gourd}",
+      "variety": "Bitter Gourd",
+      "grade": "Average",
+      "arrivals": 7,
+      "unit": "Quintal",
+      "min_price": 3000,
+      "max_price": 4000,
+      "modal_price": 3600,
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
+    },
+    {
+      "district": "Ramanagara",
+      "market": "RAMANAGARA",
+      "commodity_en": "Bottle Gourd",
+      "commodity_kn": "ಸೋರೆಕಾಯಿ {Bottle Gourd}",
+      "variety": "Bottle Gourd",
+      "grade": "Average",
+      "arrivals": 10,
+      "unit": "Quintal",
+      "min_price": 1000,
+      "max_price": 1600,
+      "modal_price": 1400,
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
+    },
+    {
+      "district": "Ramanagara",
+      "market": "RAMANAGARA",
+      "commodity_en": "Brinjal",
+      "commodity_kn": "ಬದನೆಕಾಯಿ {Brinjal}",
+      "variety": "Brinjal",
+      "grade": "Average",
+      "arrivals": 13,
+      "unit": "Quintal",
+      "min_price": 2400,
+      "max_price": 4000,
+      "modal_price": 3200,
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
+    },
+    {
+      "district": "Ramanagara",
+      "market": "RAMANAGARA",
+      "commodity_en": "Brinjal",
+      "commodity_kn": "ಬದನೆಕಾಯಿ {Brinjal}",
+      "variety": "Round",
+      "grade": "Average",
+      "arrivals": 8,
+      "unit": "Quintal",
+      "min_price": 2000,
+      "max_price": 2800,
+      "modal_price": 2500,
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
+    },
+    {
+      "district": "Ramanagara",
+      "market": "RAMANAGARA",
+      "commodity_en": "Cabbage",
+      "commodity_kn": "ಎಲೆಕೋಸು {Cabbage}",
+      "variety": "Cabbage",
+      "grade": "Average",
+      "arrivals": 15,
+      "unit": "Quintal",
+      "min_price": 1000,
+      "max_price": 1600,
+      "modal_price": 1200,
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
+    },
+    {
+      "district": "Ramanagara",
+      "market": "RAMANAGARA",
+      "commodity_en": "Capsicum",
+      "commodity_kn": "ದಪ್ಪ ಮೆಣಸಿನಕಾಯಿ {Capsicum}",
+      "variety": "Capsicum",
+      "grade": "Average",
+      "arrivals": 8,
+      "unit": "Quintal",
+      "min_price": 3000,
+      "max_price": 5000,
+      "modal_price": 4400,
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
+    },
+    {
+      "district": "Ramanagara",
+      "market": "RAMANAGARA",
+      "commodity_en": "Carrot",
+      "commodity_kn": "ಕ್ಯಾರೆಟ್ {Carrot}",
+      "variety": "Carrot",
+      "grade": "Average",
+      "arrivals": 8,
+      "unit": "Quintal",
+      "min_price": 3000,
+      "max_price": 4000,
+      "modal_price": 3600,
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
+    },
+    {
+      "district": "Ramanagara",
+      "market": "RAMANAGARA",
+      "commodity_en": "Cauliflower",
+      "commodity_kn": "ಹೂಕೋಸು {Cauliflower}",
+      "variety": "Cauliflower",
+      "grade": "Average",
+      "arrivals": 15,
+      "unit": "Quintal",
+      "min_price": 2000,
+      "max_price": 3200,
+      "modal_price": 2400,
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
+    },
+    {
+      "district": "Ramanagara",
+      "market": "RAMANAGARA",
+      "commodity_en": "Chilly Capsicum",
+      "commodity_kn": "ಬಜ್ಜಿ ಮೆಣಸಿನಕಾಯಿ {Chilly Capsicum}",
+      "variety": "Chilly Capsicum",
+      "grade": "Average",
+      "arrivals": 7,
+      "unit": "Quintal",
+      "min_price": 4000,
+      "max_price": 6000,
+      "modal_price": 5000,
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
+    },
+    {
+      "district": "Ramanagara",
+      "market": "RAMANAGARA",
+      "commodity_en": "Cucumbar",
+      "commodity_kn": "ಸೌತೆಕಾಯಿ {Cucumbar}",
+      "variety": "Cucumbar",
+      "grade": "Average",
+      "arrivals": 36,
+      "unit": "Quintal",
+      "min_price": 1400,
+      "max_price": 1600,
+      "modal_price": 1500,
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
+    },
+    {
+      "district": "Ramanagara",
+      "market": "RAMANAGARA",
+      "commodity_en": "Drum Stick",
+      "commodity_kn": "ನುಗ್ಗೆಕಾಯಿ {Drum Stick}",
+      "variety": "Drumstick",
+      "grade": "Average",
+      "arrivals": 8,
+      "unit": "Quintal",
+      "min_price": 8000,
+      "max_price": 10000,
+      "modal_price": 9000,
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
+    },
+    {
+      "district": "Ramanagara",
+      "market": "RAMANAGARA",
+      "commodity_en": "Green Chilly",
+      "commodity_kn": "ಹಸಿರು ಮೆಣಸಿನಕಾಯಿ {Green Chilly}",
+      "variety": "Green Chilly",
+      "grade": "Average",
+      "arrivals": 10,
+      "unit": "Quintal",
+      "min_price": 3000,
+      "max_price": 5000,
+      "modal_price": 4000,
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
+    },
+    {
+      "district": "Ramanagara",
+      "market": "RAMANAGARA",
+      "commodity_en": "Green Ginger",
+      "commodity_kn": "ಹಸಿ ಶುಂಠಿ {Green Ginger}",
+      "variety": "Green Ginger",
+      "grade": "Average",
+      "arrivals": 10,
+      "unit": "Quintal",
+      "min_price": 4000,
+      "max_price": 6000,
+      "modal_price": 5000,
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
+    },
+    {
+      "district": "Ramanagara",
+      "market": "RAMANAGARA",
+      "commodity_en": "Knool Khol",
+      "commodity_kn": "ನವಿಲುಕೋಸು {Knool Khol}",
+      "variety": "Knool Khol",
+      "grade": "Average",
+      "arrivals": 14,
+      "unit": "Quintal",
+      "min_price": 1600,
+      "max_price": 2400,
+      "modal_price": 2000,
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
+    },
+    {
+      "district": "Ramanagara",
+      "market": "RAMANAGARA",
+      "commodity_en": "Ladies Finger",
+      "commodity_kn": "ಬೆಂಡೇಕಾಯಿ {Ladies Finger}",
+      "variety": "Ladies Finger",
+      "grade": "Average",
+      "arrivals": 8,
+      "unit": "Quintal",
+      "min_price": 3000,
+      "max_price": 4500,
+      "modal_price": 4000,
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
+    },
+    {
+      "district": "Ramanagara",
+      "market": "RAMANAGARA",
+      "commodity_en": "Peas Wet",
+      "commodity_kn": "ಹಸಿ ಬಟಾಣಿ {Peas Wet}",
+      "variety": "Peas Wet",
+      "grade": "Average",
+      "arrivals": 15,
+      "unit": "Quintal",
+      "min_price": 5000,
+      "max_price": 6000,
+      "modal_price": 5600,
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
+    },
+    {
+      "district": "Ramanagara",
+      "market": "RAMANAGARA",
+      "commodity_en": "Raddish",
+      "commodity_kn": "ಮುೂಲಂಗಿ {Raddish}",
+      "variety": "Raddish",
+      "grade": "Average",
+      "arrivals": 8,
+      "unit": "Quintal",
+      "min_price": 2000,
+      "max_price": 3000,
+      "modal_price": 2400,
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
+    },
+    {
+      "district": "Ramanagara",
+      "market": "RAMANAGARA",
+      "commodity_en": "Ridgeguard",
+      "commodity_kn": "ಹೀರೇಕಾಯಿ {Ridgeguard}",
+      "variety": "Ridgeguard",
+      "grade": "Average",
+      "arrivals": 10,
+      "unit": "Quintal",
+      "min_price": 2800,
+      "max_price": 3500,
+      "modal_price": 3000,
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
+    },
+    {
+      "district": "Ramanagara",
+      "market": "RAMANAGARA",
+      "commodity_en": "Seemebadanekai",
+      "commodity_kn": "ಸೀಮೆ ಬದನೆಕಾಯಿ {Seemebadanekai}",
+      "variety": "Seemebadanekai",
+      "grade": "Average",
+      "arrivals": 10,
+      "unit": "Quintal",
+      "min_price": 1600,
+      "max_price": 2400,
+      "modal_price": 2000,
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
+    },
+    {
+      "district": "Ramanagara",
+      "market": "RAMANAGARA",
+      "commodity_en": "Snakeguard",
+      "commodity_kn": "ಪಡವಲಕಾಯಿ {Snakeguard}",
+      "variety": "Snakeguard",
+      "grade": "Average",
+      "arrivals": 10,
+      "unit": "Quintal",
+      "min_price": 2000,
+      "max_price": 2500,
+      "modal_price": 2200,
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
+    },
+    {
+      "district": "Ramanagara",
+      "market": "RAMANAGARA",
+      "commodity_en": "Sweet Pumpkin",
+      "commodity_kn": "ಸಿಹಿ ಕುಂಬಳಕಾಯಿ {Sweet Pumpkin}",
+      "variety": "Sweet Pumpkin",
+      "grade": "Average",
+      "arrivals": 16,
+      "unit": "Quintal",
+      "min_price": 800,
+      "max_price": 1200,
+      "modal_price": 1000,
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
+    },
+    {
+      "district": "Ramanagara",
+      "market": "RAMANAGARA",
+      "commodity_en": "Thogarikai",
+      "commodity_kn": "ತೊಗರಿಕಾಯಿ {Thogarikai}",
+      "variety": "Thogarikai",
+      "grade": "Average",
+      "arrivals": 5,
+      "unit": "Quintal",
+      "min_price": 5000,
+      "max_price": 5500,
+      "modal_price": 5300,
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
+    },
+    {
+      "district": "Ramanagara",
+      "market": "RAMANAGARA",
+      "commodity_en": "Tomato",
+      "commodity_kn": "ಟೊಮ್ಯಾಟೊ {Tomato}",
+      "variety": "Tomato",
+      "grade": "Average",
+      "arrivals": 68,
+      "unit": "Quintal",
+      "min_price": 2000,
+      "max_price": 2800,
+      "modal_price": 2500,
+      "report_date": "06/12/2026",
+      "is_today": true,
+      "price_source": "today"
+    },
+    {
+      "district": "Dharwad",
+      "market": "ANNIGERI",
+      "commodity_en": "Cotton",
+      "commodity_kn": "ಹತ್ತಿ {Cotton}",
+      "variety": "BT",
+      "grade": "Medium",
+      "arrivals": 1926,
+      "unit": "Quintal",
+      "min_price": 9540,
+      "max_price": 9745,
+      "modal_price": 9650,
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
     {
       "district": "Bagalkote",
       "market": "BAGALKOT",
@@ -17,7 +617,9 @@
       "min_price": 2809,
       "max_price": 3400,
       "modal_price": 3062,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bagalkote",
@@ -31,7 +633,9 @@
       "min_price": 2800,
       "max_price": 3120,
       "modal_price": 3065,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bagalkote",
@@ -45,7 +649,9 @@
       "min_price": 6801,
       "max_price": 7800,
       "modal_price": 7218,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bagalkote",
@@ -59,7 +665,9 @@
       "min_price": 6500,
       "max_price": 10029,
       "modal_price": 9704,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Chikkaballapura",
@@ -73,7 +681,9 @@
       "min_price": 2000,
       "max_price": 3000,
       "modal_price": 2100,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Chikkaballapura",
@@ -87,7 +697,9 @@
       "min_price": 1000,
       "max_price": 1500,
       "modal_price": 1200,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Chikkaballapura",
@@ -101,7 +713,9 @@
       "min_price": 1000,
       "max_price": 1300,
       "modal_price": 1200,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Chikkaballapura",
@@ -115,7 +729,9 @@
       "min_price": 900,
       "max_price": 1300,
       "modal_price": 1000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Chikkaballapura",
@@ -129,7 +745,9 @@
       "min_price": 700,
       "max_price": 900,
       "modal_price": 800,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Chikkaballapura",
@@ -143,7 +761,9 @@
       "min_price": 2000,
       "max_price": 3000,
       "modal_price": 2300,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Chikkaballapura",
@@ -157,7 +777,9 @@
       "min_price": 2000,
       "max_price": 2500,
       "modal_price": 2200,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Chikkaballapura",
@@ -171,7 +793,9 @@
       "min_price": 1000,
       "max_price": 1500,
       "modal_price": 1300,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Chikkaballapura",
@@ -185,7 +809,9 @@
       "min_price": 800,
       "max_price": 1200,
       "modal_price": 1100,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Chikkaballapura",
@@ -199,7 +825,9 @@
       "min_price": 2000,
       "max_price": 3000,
       "modal_price": 2500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Chikkaballapura",
@@ -213,7 +841,9 @@
       "min_price": 1000,
       "max_price": 1500,
       "modal_price": 1100,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Chikkaballapura",
@@ -227,7 +857,9 @@
       "min_price": 1500,
       "max_price": 2500,
       "modal_price": 2000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Chikkaballapura",
@@ -241,7 +873,9 @@
       "min_price": 1000,
       "max_price": 2000,
       "modal_price": 1500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Chikkaballapura",
@@ -255,7 +889,9 @@
       "min_price": 1000,
       "max_price": 2000,
       "modal_price": 1500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Chikkaballapura",
@@ -269,7 +905,9 @@
       "min_price": 230,
       "max_price": 2100,
       "modal_price": 1300,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Ballari",
@@ -283,7 +921,9 @@
       "min_price": 3005,
       "max_price": 3572,
       "modal_price": 3248,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Ballari",
@@ -297,7 +937,9 @@
       "min_price": 7309,
       "max_price": 7879,
       "modal_price": 7527,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Ballari",
@@ -311,7 +953,9 @@
       "min_price": 7825,
       "max_price": 8270,
       "modal_price": 7893,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Ballari",
@@ -325,7 +969,9 @@
       "min_price": 2639,
       "max_price": 2639,
       "modal_price": 2639,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Ballari",
@@ -339,7 +985,9 @@
       "min_price": 2669,
       "max_price": 3172,
       "modal_price": 3028,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Ballari",
@@ -353,7 +1001,9 @@
       "min_price": 5338,
       "max_price": 5338,
       "modal_price": 5338,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Ballari",
@@ -367,7 +1017,9 @@
       "min_price": 5825,
       "max_price": 5825,
       "modal_price": 5825,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Ballari",
@@ -381,7 +1033,9 @@
       "min_price": 4300,
       "max_price": 7400,
       "modal_price": 6755,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Ballari",
@@ -395,7 +1049,9 @@
       "min_price": 9052,
       "max_price": 9999,
       "modal_price": 9627,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kolar",
@@ -409,7 +1065,9 @@
       "min_price": 1500,
       "max_price": 3000,
       "modal_price": 2300,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kolar",
@@ -423,7 +1081,9 @@
       "min_price": 1000,
       "max_price": 2000,
       "modal_price": 1500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kolar",
@@ -437,7 +1097,9 @@
       "min_price": 1300,
       "max_price": 2500,
       "modal_price": 2300,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kolar",
@@ -451,7 +1113,9 @@
       "min_price": 900,
       "max_price": 1600,
       "modal_price": 1000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kolar",
@@ -465,7 +1129,9 @@
       "min_price": 800,
       "max_price": 1500,
       "modal_price": 1000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kolar",
@@ -479,7 +1145,9 @@
       "min_price": 500,
       "max_price": 1000,
       "modal_price": 700,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kolar",
@@ -493,7 +1161,9 @@
       "min_price": 2000,
       "max_price": 2700,
       "modal_price": 2500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kolar",
@@ -507,7 +1177,9 @@
       "min_price": 1700,
       "max_price": 2600,
       "modal_price": 2200,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kolar",
@@ -521,7 +1193,9 @@
       "min_price": 400,
       "max_price": 1500,
       "modal_price": 1000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kolar",
@@ -535,7 +1209,9 @@
       "min_price": 2500,
       "max_price": 3500,
       "modal_price": 3000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kolar",
@@ -549,7 +1225,9 @@
       "min_price": 900,
       "max_price": 1300,
       "modal_price": 1000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kolar",
@@ -563,7 +1241,9 @@
       "min_price": 4000,
       "max_price": 5000,
       "modal_price": 4500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kolar",
@@ -577,7 +1257,9 @@
       "min_price": 15000,
       "max_price": 16300,
       "modal_price": 16000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kolar",
@@ -591,7 +1273,9 @@
       "min_price": 2000,
       "max_price": 2700,
       "modal_price": 2500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kolar",
@@ -605,7 +1289,9 @@
       "min_price": 4000,
       "max_price": 5300,
       "modal_price": 5000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kolar",
@@ -619,7 +1305,9 @@
       "min_price": 1300,
       "max_price": 2000,
       "modal_price": 1500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kolar",
@@ -633,7 +1321,9 @@
       "min_price": 1800,
       "max_price": 2300,
       "modal_price": 2000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kolar",
@@ -647,7 +1337,9 @@
       "min_price": 3500,
       "max_price": 4500,
       "modal_price": 4000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kolar",
@@ -661,7 +1353,9 @@
       "min_price": 1700,
       "max_price": 2500,
       "modal_price": 2000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kolar",
@@ -675,7 +1369,9 @@
       "min_price": 700,
       "max_price": 1200,
       "modal_price": 800,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kolar",
@@ -689,7 +1385,9 @@
       "min_price": 2300,
       "max_price": 2700,
       "modal_price": 2500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kolar",
@@ -703,7 +1401,9 @@
       "min_price": 300,
       "max_price": 1500,
       "modal_price": 1000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Dakshina Kannada",
@@ -717,7 +1417,9 @@
       "min_price": 18000,
       "max_price": 30000,
       "modal_price": 27500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Dakshina Kannada",
@@ -731,7 +1433,9 @@
       "min_price": 30000,
       "max_price": 35500,
       "modal_price": 31900,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Dakshina Kannada",
@@ -745,7 +1449,9 @@
       "min_price": 35500,
       "max_price": 54000,
       "modal_price": 43200,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Dakshina Kannada",
@@ -759,7 +1465,9 @@
       "min_price": 28000,
       "max_price": 33000,
       "modal_price": 32500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Dakshina Kannada",
@@ -773,7 +1481,9 @@
       "min_price": 70000,
       "max_price": 73900,
       "modal_price": 72000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Dakshina Kannada",
@@ -787,7 +1497,9 @@
       "min_price": 2000,
       "max_price": 3500,
       "modal_price": 2900,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bidar",
@@ -801,7 +1513,9 @@
       "min_price": 3712,
       "max_price": 3750,
       "modal_price": 3712,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bidar",
@@ -815,7 +1529,9 @@
       "min_price": 8450,
       "max_price": 8450,
       "modal_price": 8450,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bidar",
@@ -829,7 +1545,9 @@
       "min_price": 3600,
       "max_price": 4300,
       "modal_price": 3800,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bidar",
@@ -843,7 +1561,9 @@
       "min_price": 6700,
       "max_price": 7000,
       "modal_price": 6800,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bidar",
@@ -857,7 +1577,9 @@
       "min_price": 7550,
       "max_price": 7700,
       "modal_price": 7600,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bidar",
@@ -871,7 +1593,9 @@
       "min_price": 8800,
       "max_price": 9400,
       "modal_price": 9200,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bidar",
@@ -885,7 +1609,9 @@
       "min_price": 2550,
       "max_price": 3750,
       "modal_price": 2550,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bidar",
@@ -899,7 +1625,9 @@
       "min_price": 5300,
       "max_price": 5500,
       "modal_price": 5321,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Belagavi",
@@ -913,7 +1641,9 @@
       "min_price": 2500,
       "max_price": 3500,
       "modal_price": 3000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Belagavi",
@@ -927,7 +1657,9 @@
       "min_price": 3000,
       "max_price": 4000,
       "modal_price": 3500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Belagavi",
@@ -941,7 +1673,9 @@
       "min_price": 2500,
       "max_price": 3500,
       "modal_price": 3000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Belagavi",
@@ -955,7 +1689,9 @@
       "min_price": 2500,
       "max_price": 3500,
       "modal_price": 3000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Belagavi",
@@ -969,7 +1705,9 @@
       "min_price": 3500,
       "max_price": 4500,
       "modal_price": 4000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Belagavi",
@@ -983,7 +1721,9 @@
       "min_price": 2500,
       "max_price": 3500,
       "modal_price": 3000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Belagavi",
@@ -997,7 +1737,9 @@
       "min_price": 3500,
       "max_price": 4500,
       "modal_price": 4000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Belagavi",
@@ -1011,7 +1753,9 @@
       "min_price": 3000,
       "max_price": 4000,
       "modal_price": 3500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Belagavi",
@@ -1025,7 +1769,9 @@
       "min_price": 3000,
       "max_price": 4000,
       "modal_price": 3500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Belagavi",
@@ -1039,7 +1785,9 @@
       "min_price": 2000,
       "max_price": 5100,
       "modal_price": 4500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Belagavi",
@@ -1053,7 +1801,9 @@
       "min_price": 1500,
       "max_price": 2000,
       "modal_price": 1800,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Belagavi",
@@ -1067,7 +1817,9 @@
       "min_price": 1000,
       "max_price": 1500,
       "modal_price": 1200,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Belagavi",
@@ -1081,7 +1833,137 @@
       "min_price": 3000,
       "max_price": 4000,
       "modal_price": 3500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "district": "Hassan",
+      "market": "BELUR",
+      "commodity_en": "Cucumbar",
+      "commodity_kn": "ಸೌತೆಕಾಯಿ {Cucumbar}",
+      "variety": "Cucumbar",
+      "grade": "Medium",
+      "arrivals": 3,
+      "unit": "Quintal",
+      "min_price": 2000,
+      "max_price": 2000,
+      "modal_price": 2000,
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "district": "Hassan",
+      "market": "BELUR",
+      "commodity_en": "Green Chilly",
+      "commodity_kn": "ಹಸಿರು ಮೆಣಸಿನಕಾಯಿ {Green Chilly}",
+      "variety": "Green Chilly",
+      "grade": "Medium",
+      "arrivals": 11,
+      "unit": "Quintal",
+      "min_price": 3000,
+      "max_price": 3000,
+      "modal_price": 3000,
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "district": "Hassan",
+      "market": "BELUR",
+      "commodity_en": "Green Ginger",
+      "commodity_kn": "ಹಸಿ ಶುಂಠಿ {Green Ginger}",
+      "variety": "Green Ginger",
+      "grade": "Medium",
+      "arrivals": 1214,
+      "unit": "Quintal",
+      "min_price": 2200,
+      "max_price": 2500,
+      "modal_price": 2500,
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "district": "Hassan",
+      "market": "BELUR",
+      "commodity_en": "Maize",
+      "commodity_kn": "ಮೆಕ್ಕೆಜೋಳ {Maize}",
+      "variety": "Hybrid/Local",
+      "grade": "Medium",
+      "arrivals": 3677,
+      "unit": "Quintal",
+      "min_price": 2500,
+      "max_price": 3230,
+      "modal_price": 3230,
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "district": "Hassan",
+      "market": "BELUR",
+      "commodity_en": "Paddy",
+      "commodity_kn": "ಭತ್ತ {Paddy}",
+      "variety": "Paddy",
+      "grade": "Medium",
+      "arrivals": 120,
+      "unit": "Quintal",
+      "min_price": 4800,
+      "max_price": 4800,
+      "modal_price": 4800,
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "district": "Hassan",
+      "market": "BELUR",
+      "commodity_en": "Pepper",
+      "commodity_kn": "ಮೆಣಸು {Pepper}",
+      "variety": "Black Pepper",
+      "grade": "Medium",
+      "arrivals": 20,
+      "unit": "Quintal",
+      "min_price": 35000,
+      "max_price": 35000,
+      "modal_price": 35000,
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "district": "Hassan",
+      "market": "BELUR",
+      "commodity_en": "Rice",
+      "commodity_kn": "ಅಕ್ಕಿ {Rice}",
+      "variety": "Coarse",
+      "grade": "Medium",
+      "arrivals": 140,
+      "unit": "Quintal",
+      "min_price": 3130,
+      "max_price": 3130,
+      "modal_price": 3130,
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "district": "Hassan",
+      "market": "BELUR",
+      "commodity_en": "Tomato",
+      "commodity_kn": "ಟೊಮ್ಯಾಟೊ {Tomato}",
+      "variety": "Hybrid",
+      "grade": "Medium",
+      "arrivals": 7,
+      "unit": "Quintal",
+      "min_price": 1200,
+      "max_price": 1200,
+      "modal_price": 1200,
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1095,7 +1977,9 @@
       "min_price": 11000,
       "max_price": 12000,
       "modal_price": 11500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1109,7 +1993,9 @@
       "min_price": 9000,
       "max_price": 10000,
       "modal_price": 9500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1123,7 +2009,9 @@
       "min_price": 4000,
       "max_price": 4200,
       "modal_price": 4100,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1137,7 +2025,9 @@
       "min_price": 9400,
       "max_price": 10800,
       "modal_price": 10100,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1151,7 +2041,9 @@
       "min_price": 8800,
       "max_price": 9500,
       "modal_price": 9150,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1165,7 +2057,9 @@
       "min_price": 12500,
       "max_price": 16600,
       "modal_price": 14550,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1179,7 +2073,9 @@
       "min_price": 12000,
       "max_price": 13000,
       "modal_price": 12500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1193,7 +2089,9 @@
       "min_price": 8000,
       "max_price": 8200,
       "modal_price": 8100,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1207,7 +2105,9 @@
       "min_price": 20000,
       "max_price": 40000,
       "modal_price": 30000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1221,7 +2121,9 @@
       "min_price": 32000,
       "max_price": 36000,
       "modal_price": 34000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1235,7 +2137,9 @@
       "min_price": 20000,
       "max_price": 22000,
       "modal_price": 21000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1249,7 +2153,9 @@
       "min_price": 28000,
       "max_price": 39000,
       "modal_price": 33500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1263,7 +2169,9 @@
       "min_price": 7500,
       "max_price": 25000,
       "modal_price": 13000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1277,7 +2185,9 @@
       "min_price": 3000,
       "max_price": 4200,
       "modal_price": 3600,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1291,7 +2201,9 @@
       "min_price": 10500,
       "max_price": 11800,
       "modal_price": 11150,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1305,7 +2217,9 @@
       "min_price": 9000,
       "max_price": 12000,
       "modal_price": 10500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1319,7 +2233,9 @@
       "min_price": 4500,
       "max_price": 6000,
       "modal_price": 5250,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1333,7 +2249,9 @@
       "min_price": 15500,
       "max_price": 18500,
       "modal_price": 17000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1347,7 +2265,9 @@
       "min_price": 5800,
       "max_price": 6400,
       "modal_price": 6100,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1361,7 +2281,9 @@
       "min_price": 6200,
       "max_price": 6400,
       "modal_price": 6300,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1375,7 +2297,9 @@
       "min_price": 5200,
       "max_price": 5800,
       "modal_price": 5500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1389,7 +2313,9 @@
       "min_price": 3400,
       "max_price": 3600,
       "modal_price": 3500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1403,13 +2329,15 @@
       "min_price": 9500,
       "max_price": 14000,
       "modal_price": 11750,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
       "market": "BENGALURU",
       "commodity_en": "Moath",
-      "commodity_kn": "Moath",
+      "commodity_kn": "ಮೋತ್ {Moath}",
       "variety": "Moath (W)",
       "grade": "Medium",
       "arrivals": 3,
@@ -1417,7 +2345,9 @@
       "min_price": 10500,
       "max_price": 10800,
       "modal_price": 10650,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1431,7 +2361,9 @@
       "min_price": 11500,
       "max_price": 14000,
       "modal_price": 12750,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1445,7 +2377,9 @@
       "min_price": 6000,
       "max_price": 6500,
       "modal_price": 6250,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1459,7 +2393,9 @@
       "min_price": 1000,
       "max_price": 2000,
       "modal_price": 1500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1473,7 +2409,9 @@
       "min_price": 2000,
       "max_price": 3000,
       "modal_price": 2500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1487,7 +2425,9 @@
       "min_price": 3000,
       "max_price": 4000,
       "modal_price": 3500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1501,7 +2441,9 @@
       "min_price": 2000,
       "max_price": 4000,
       "modal_price": 3000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1515,7 +2457,9 @@
       "min_price": 2000,
       "max_price": 3600,
       "modal_price": 2800,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1529,7 +2473,9 @@
       "min_price": 800,
       "max_price": 2400,
       "modal_price": 1600,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1543,7 +2489,9 @@
       "min_price": 4500,
       "max_price": 4800,
       "modal_price": 4650,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1557,7 +2505,9 @@
       "min_price": 3300,
       "max_price": 3400,
       "modal_price": 3350,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1571,7 +2521,9 @@
       "min_price": 8500,
       "max_price": 9000,
       "modal_price": 8750,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1585,7 +2537,9 @@
       "min_price": 6200,
       "max_price": 6900,
       "modal_price": 6550,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1599,7 +2553,9 @@
       "min_price": 14000,
       "max_price": 18000,
       "modal_price": 16000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1613,7 +2569,9 @@
       "min_price": 12000,
       "max_price": 16000,
       "modal_price": 14000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1627,7 +2585,9 @@
       "min_price": 4800,
       "max_price": 5200,
       "modal_price": 5000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bidar",
@@ -1641,7 +2601,9 @@
       "min_price": 6489,
       "max_price": 7379,
       "modal_price": 6929,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bidar",
@@ -1655,7 +2617,9 @@
       "min_price": 5088,
       "max_price": 10029,
       "modal_price": 9633,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bidar",
@@ -1669,7 +2633,9 @@
       "min_price": 5611,
       "max_price": 9475,
       "modal_price": 8087,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bidar",
@@ -1683,7 +2649,9 @@
       "min_price": 3000,
       "max_price": 4000,
       "modal_price": 3500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bidar",
@@ -1697,7 +2665,9 @@
       "min_price": 6023,
       "max_price": 7583,
       "modal_price": 7490,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bidar",
@@ -1711,7 +2681,9 @@
       "min_price": 3000,
       "max_price": 9400,
       "modal_price": 9275,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bagalkote",
@@ -1725,7 +2697,9 @@
       "min_price": 2900,
       "max_price": 2900,
       "modal_price": 2900,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1739,7 +2713,9 @@
       "min_price": 2600,
       "max_price": 2900,
       "modal_price": 2800,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1753,7 +2729,9 @@
       "min_price": 11000,
       "max_price": 18000,
       "modal_price": 14000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1767,7 +2745,9 @@
       "min_price": 1000,
       "max_price": 8200,
       "modal_price": 4600,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1781,7 +2761,9 @@
       "min_price": 700,
       "max_price": 2800,
       "modal_price": 1750,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1795,7 +2777,9 @@
       "min_price": 1000,
       "max_price": 4200,
       "modal_price": 2600,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1809,7 +2793,9 @@
       "min_price": 600,
       "max_price": 2500,
       "modal_price": 1550,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1823,7 +2809,9 @@
       "min_price": 2200,
       "max_price": 2500,
       "modal_price": 2400,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1837,7 +2825,9 @@
       "min_price": 3500,
       "max_price": 4000,
       "modal_price": 3700,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1851,7 +2841,9 @@
       "min_price": 2400,
       "max_price": 2800,
       "modal_price": 2600,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1865,13 +2857,15 @@
       "min_price": 2300,
       "max_price": 2500,
       "modal_price": 2400,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
       "market": "BINNY MILL (F&V)",
       "commodity_en": "Borehannu",
-      "commodity_kn": "Borehannu",
+      "commodity_kn": "ಬೋರೆಹಣ್ಣು {Borehannu}",
       "variety": "Borehannu",
       "grade": "Average",
       "arrivals": 73,
@@ -1879,7 +2873,9 @@
       "min_price": 1000,
       "max_price": 2000,
       "modal_price": 1500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1893,7 +2889,9 @@
       "min_price": 2000,
       "max_price": 2300,
       "modal_price": 2200,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1907,7 +2905,9 @@
       "min_price": 2300,
       "max_price": 2600,
       "modal_price": 2500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1921,7 +2921,9 @@
       "min_price": 4500,
       "max_price": 5500,
       "modal_price": 5000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1935,7 +2937,9 @@
       "min_price": 1100,
       "max_price": 1300,
       "modal_price": 1200,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1949,7 +2953,9 @@
       "min_price": 2900,
       "max_price": 3100,
       "modal_price": 3000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1963,7 +2969,9 @@
       "min_price": 3300,
       "max_price": 3600,
       "modal_price": 3500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1977,7 +2985,9 @@
       "min_price": 2700,
       "max_price": 3100,
       "modal_price": 2900,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -1991,7 +3001,9 @@
       "min_price": 3300,
       "max_price": 3500,
       "modal_price": 3400,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -2005,7 +3017,9 @@
       "min_price": 2000,
       "max_price": 3000,
       "modal_price": 2500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -2019,7 +3033,9 @@
       "min_price": 1700,
       "max_price": 1900,
       "modal_price": 1800,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -2033,7 +3049,9 @@
       "min_price": 7500,
       "max_price": 8500,
       "modal_price": 8000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -2047,7 +3065,9 @@
       "min_price": 4000,
       "max_price": 6000,
       "modal_price": 5000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -2061,7 +3081,9 @@
       "min_price": 2000,
       "max_price": 4000,
       "modal_price": 3000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -2075,7 +3097,9 @@
       "min_price": 3200,
       "max_price": 3800,
       "modal_price": 3500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -2089,7 +3113,9 @@
       "min_price": 3500,
       "max_price": 4000,
       "modal_price": 3700,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -2103,7 +3129,9 @@
       "min_price": 11000,
       "max_price": 14000,
       "modal_price": 13000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -2117,7 +3145,9 @@
       "min_price": 2000,
       "max_price": 4000,
       "modal_price": 3000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -2131,7 +3161,9 @@
       "min_price": 1000,
       "max_price": 1400,
       "modal_price": 1200,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -2145,7 +3177,9 @@
       "min_price": 1800,
       "max_price": 2200,
       "modal_price": 2000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -2159,7 +3193,9 @@
       "min_price": 2700,
       "max_price": 3000,
       "modal_price": 2800,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -2173,7 +3209,9 @@
       "min_price": 3000,
       "max_price": 4000,
       "modal_price": 3600,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -2187,7 +3225,9 @@
       "min_price": 3200,
       "max_price": 4200,
       "modal_price": 3800,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -2201,7 +3241,9 @@
       "min_price": 800,
       "max_price": 1200,
       "modal_price": 1000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -2215,7 +3257,9 @@
       "min_price": 4000,
       "max_price": 5000,
       "modal_price": 4500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -2229,7 +3273,9 @@
       "min_price": 2000,
       "max_price": 4000,
       "modal_price": 3000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -2243,7 +3289,9 @@
       "min_price": 10000,
       "max_price": 16000,
       "modal_price": 12000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -2257,7 +3305,9 @@
       "min_price": 2200,
       "max_price": 2400,
       "modal_price": 2300,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -2271,7 +3321,9 @@
       "min_price": 2400,
       "max_price": 3000,
       "modal_price": 2800,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -2285,7 +3337,9 @@
       "min_price": 1500,
       "max_price": 2000,
       "modal_price": 1800,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -2299,7 +3353,9 @@
       "min_price": 2000,
       "max_price": 3000,
       "modal_price": 2500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -2313,7 +3369,9 @@
       "min_price": 1600,
       "max_price": 1800,
       "modal_price": 1700,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -2327,7 +3385,9 @@
       "min_price": 3700,
       "max_price": 3900,
       "modal_price": 3800,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -2341,7 +3401,9 @@
       "min_price": 3500,
       "max_price": 4000,
       "modal_price": 3700,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -2355,7 +3417,9 @@
       "min_price": 900,
       "max_price": 1100,
       "modal_price": 1000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -2369,7 +3433,9 @@
       "min_price": 3500,
       "max_price": 4000,
       "modal_price": 3700,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -2383,7 +3449,9 @@
       "min_price": 2600,
       "max_price": 2800,
       "modal_price": 2700,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -2397,7 +3465,9 @@
       "min_price": 2500,
       "max_price": 2800,
       "modal_price": 2600,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -2411,7 +3481,9 @@
       "min_price": 800,
       "max_price": 1200,
       "modal_price": 1000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Urban",
@@ -2425,7 +3497,281 @@
       "min_price": 1500,
       "max_price": 1800,
       "modal_price": 1700,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "district": "Chamarajanagar",
+      "market": "C.R.NAGAR",
+      "commodity_en": "Arecanut",
+      "commodity_kn": "ಅಡಿಕೆ {Arecanut}",
+      "variety": "Other",
+      "grade": "Average",
+      "arrivals": 48,
+      "unit": "Quintal",
+      "min_price": 20000,
+      "max_price": 20000,
+      "modal_price": 20000,
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "district": "Chamarajanagar",
+      "market": "C.R.NAGAR",
+      "commodity_en": "Beans",
+      "commodity_kn": "ಹುರುಳಿಕಾಯಿ {Beans}",
+      "variety": "Beans (Whole)",
+      "grade": "Average",
+      "arrivals": 30,
+      "unit": "Quintal",
+      "min_price": 2000,
+      "max_price": 3800,
+      "modal_price": 2900,
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "district": "Chamarajanagar",
+      "market": "C.R.NAGAR",
+      "commodity_en": "Beetroot",
+      "commodity_kn": "ಬೀಟ್ರೂಟ್ {Beetroot}",
+      "variety": "Beetroot",
+      "grade": "Average",
+      "arrivals": 10,
+      "unit": "Quintal",
+      "min_price": 1400,
+      "max_price": 2200,
+      "modal_price": 1800,
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "district": "Chamarajanagar",
+      "market": "C.R.NAGAR",
+      "commodity_en": "Brinjal",
+      "commodity_kn": "ಬದನೆಕಾಯಿ {Brinjal}",
+      "variety": "Other",
+      "grade": "Average",
+      "arrivals": 10,
+      "unit": "Quintal",
+      "min_price": 1200,
+      "max_price": 2000,
+      "modal_price": 1600,
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "district": "Chamarajanagar",
+      "market": "C.R.NAGAR",
+      "commodity_en": "Brinjal",
+      "commodity_kn": "ಬದನೆಕಾಯಿ {Brinjal}",
+      "variety": "Round/Long",
+      "grade": "Average",
+      "arrivals": 10,
+      "unit": "Quintal",
+      "min_price": 1600,
+      "max_price": 3000,
+      "modal_price": 2200,
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "district": "Chamarajanagar",
+      "market": "C.R.NAGAR",
+      "commodity_en": "Cabbage",
+      "commodity_kn": "ಎಲೆಕೋಸು {Cabbage}",
+      "variety": "Cabbage",
+      "grade": "Average",
+      "arrivals": 10,
+      "unit": "Quintal",
+      "min_price": 1000,
+      "max_price": 1400,
+      "modal_price": 1200,
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "district": "Chamarajanagar",
+      "market": "C.R.NAGAR",
+      "commodity_en": "Carrot",
+      "commodity_kn": "ಕ್ಯಾರೆಟ್ {Carrot}",
+      "variety": "Carrot",
+      "grade": "Average",
+      "arrivals": 35,
+      "unit": "Quintal",
+      "min_price": 2000,
+      "max_price": 2400,
+      "modal_price": 2200,
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "district": "Chamarajanagar",
+      "market": "C.R.NAGAR",
+      "commodity_en": "Coconut (Per 1000)",
+      "commodity_kn": "ತೆಂಗಿನಕಾಯಿ {Coconut (Per 1000)}",
+      "variety": "Coconut",
+      "grade": "Average",
+      "arrivals": 175430,
+      "unit": "Numbers",
+      "min_price": 15000,
+      "max_price": 24000,
+      "modal_price": 19000,
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "district": "Chamarajanagar",
+      "market": "C.R.NAGAR",
+      "commodity_en": "Copra",
+      "commodity_kn": "ಕೊಬ್ಬರಿ {Copra}",
+      "variety": "Copra",
+      "grade": "Average",
+      "arrivals": 53,
+      "unit": "Quintal",
+      "min_price": 24000,
+      "max_price": 24000,
+      "modal_price": 24000,
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "district": "Chamarajanagar",
+      "market": "C.R.NAGAR",
+      "commodity_en": "Cucumbar",
+      "commodity_kn": "ಸೌತೆಕಾಯಿ {Cucumbar}",
+      "variety": "Cucumbar",
+      "grade": "Average",
+      "arrivals": 12,
+      "unit": "Quintal",
+      "min_price": 1000,
+      "max_price": 2600,
+      "modal_price": 1800,
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "district": "Chamarajanagar",
+      "market": "C.R.NAGAR",
+      "commodity_en": "Green Chilly",
+      "commodity_kn": "ಹಸಿರು ಮೆಣಸಿನಕಾಯಿ {Green Chilly}",
+      "variety": "Green Chilly",
+      "grade": "Average",
+      "arrivals": 15,
+      "unit": "Quintal",
+      "min_price": 2800,
+      "max_price": 3400,
+      "modal_price": 3100,
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "district": "Chamarajanagar",
+      "market": "C.R.NAGAR",
+      "commodity_en": "Knool Khol",
+      "commodity_kn": "ನವಿಲುಕೋಸು {Knool Khol}",
+      "variety": "Knool Khol",
+      "grade": "Average",
+      "arrivals": 12,
+      "unit": "Quintal",
+      "min_price": 1800,
+      "max_price": 3600,
+      "modal_price": 2700,
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "district": "Chamarajanagar",
+      "market": "C.R.NAGAR",
+      "commodity_en": "Ladies Finger",
+      "commodity_kn": "ಬೆಂಡೇಕಾಯಿ {Ladies Finger}",
+      "variety": "Ladies Finger",
+      "grade": "Average",
+      "arrivals": 10,
+      "unit": "Quintal",
+      "min_price": 1500,
+      "max_price": 2600,
+      "modal_price": 2000,
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "district": "Chamarajanagar",
+      "market": "C.R.NAGAR",
+      "commodity_en": "Raddish",
+      "commodity_kn": "ಮುೂಲಂಗಿ {Raddish}",
+      "variety": "Raddish",
+      "grade": "Average",
+      "arrivals": 15,
+      "unit": "Quintal",
+      "min_price": 1600,
+      "max_price": 2400,
+      "modal_price": 2000,
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "district": "Chamarajanagar",
+      "market": "C.R.NAGAR",
+      "commodity_en": "Ridgeguard",
+      "commodity_kn": "ಹೀರೇಕಾಯಿ {Ridgeguard}",
+      "variety": "Ridgeguard",
+      "grade": "Average",
+      "arrivals": 10,
+      "unit": "Quintal",
+      "min_price": 1500,
+      "max_price": 3000,
+      "modal_price": 2100,
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "district": "Chamarajanagar",
+      "market": "C.R.NAGAR",
+      "commodity_en": "Tender Coconut",
+      "commodity_kn": "ಎಳನೀರು {Tender Coconut}",
+      "variety": "Tender Coconut",
+      "grade": "Average",
+      "arrivals": 70750,
+      "unit": "Thousands",
+      "min_price": 20000,
+      "max_price": 25000,
+      "modal_price": 20000,
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "district": "Chamarajanagar",
+      "market": "C.R.NAGAR",
+      "commodity_en": "Tomato",
+      "commodity_kn": "ಟೊಮ್ಯಾಟೊ {Tomato}",
+      "variety": "Tomato",
+      "grade": "Average",
+      "arrivals": 30,
+      "unit": "Quintal",
+      "min_price": 2800,
+      "max_price": 4000,
+      "modal_price": 3400,
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kalaburagi",
@@ -2439,7 +3785,9 @@
       "min_price": 10000,
       "max_price": 10200,
       "modal_price": 10100,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -2453,7 +3801,9 @@
       "min_price": 6000,
       "max_price": 10000,
       "modal_price": 8000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -2467,7 +3817,9 @@
       "min_price": 2100,
       "max_price": 6000,
       "modal_price": 4900,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -2481,7 +3833,9 @@
       "min_price": 1000,
       "max_price": 2600,
       "modal_price": 1700,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -2495,7 +3849,9 @@
       "min_price": 1000,
       "max_price": 3700,
       "modal_price": 2600,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -2509,7 +3865,9 @@
       "min_price": 800,
       "max_price": 2400,
       "modal_price": 1600,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -2523,7 +3881,9 @@
       "min_price": 1000,
       "max_price": 3200,
       "modal_price": 2100,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -2537,7 +3897,9 @@
       "min_price": 700,
       "max_price": 2500,
       "modal_price": 1800,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -2551,7 +3913,9 @@
       "min_price": 600,
       "max_price": 1000,
       "modal_price": 800,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -2565,7 +3929,9 @@
       "min_price": 1000,
       "max_price": 3200,
       "modal_price": 1900,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -2579,7 +3945,9 @@
       "min_price": 800,
       "max_price": 2400,
       "modal_price": 1600,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -2593,7 +3961,9 @@
       "min_price": 1400,
       "max_price": 5000,
       "modal_price": 3700,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -2607,7 +3977,9 @@
       "min_price": 1000,
       "max_price": 3500,
       "modal_price": 2400,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -2621,7 +3993,9 @@
       "min_price": 800,
       "max_price": 2200,
       "modal_price": 1400,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -2635,7 +4009,9 @@
       "min_price": 3000,
       "max_price": 4000,
       "modal_price": 3500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -2649,7 +4025,9 @@
       "min_price": 24000,
       "max_price": 24000,
       "modal_price": 24000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -2663,7 +4041,9 @@
       "min_price": 900,
       "max_price": 2700,
       "modal_price": 2000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -2677,7 +4057,9 @@
       "min_price": 1000,
       "max_price": 3200,
       "modal_price": 1900,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -2691,7 +4073,9 @@
       "min_price": 15324,
       "max_price": 15324,
       "modal_price": 15324,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -2705,7 +4089,9 @@
       "min_price": 13000,
       "max_price": 16000,
       "modal_price": 15000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -2719,7 +4105,9 @@
       "min_price": 1000,
       "max_price": 4000,
       "modal_price": 3300,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -2733,7 +4121,9 @@
       "min_price": 1000,
       "max_price": 3400,
       "modal_price": 2300,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -2747,7 +4137,9 @@
       "min_price": 4494,
       "max_price": 4494,
       "modal_price": 4494,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -2761,7 +4153,9 @@
       "min_price": 2000,
       "max_price": 3000,
       "modal_price": 2500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -2775,7 +4169,9 @@
       "min_price": 1000,
       "max_price": 3400,
       "modal_price": 2300,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -2789,7 +4185,9 @@
       "min_price": 1000,
       "max_price": 3000,
       "modal_price": 2000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -2803,7 +4201,9 @@
       "min_price": 1200,
       "max_price": 6000,
       "modal_price": 3000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -2817,7 +4217,9 @@
       "min_price": 3081,
       "max_price": 3222,
       "modal_price": 3167,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -2831,7 +4233,9 @@
       "min_price": 3000,
       "max_price": 4000,
       "modal_price": 3500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -2845,7 +4249,9 @@
       "min_price": 2500,
       "max_price": 4700,
       "modal_price": 3700,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -2859,7 +4265,9 @@
       "min_price": 3000,
       "max_price": 4000,
       "modal_price": 3500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -2873,7 +4281,9 @@
       "min_price": 2651,
       "max_price": 3999,
       "modal_price": 3458,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -2887,7 +4297,9 @@
       "min_price": 1000,
       "max_price": 2000,
       "modal_price": 1500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -2901,7 +4313,9 @@
       "min_price": 2000,
       "max_price": 3000,
       "modal_price": 2500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -2915,7 +4329,9 @@
       "min_price": 6000,
       "max_price": 8000,
       "modal_price": 7000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -2929,7 +4345,9 @@
       "min_price": 1000,
       "max_price": 2700,
       "modal_price": 1700,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -2943,7 +4361,9 @@
       "min_price": 800,
       "max_price": 3000,
       "modal_price": 1800,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -2957,7 +4377,9 @@
       "min_price": 2856,
       "max_price": 3393,
       "modal_price": 3244,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -2971,7 +4393,9 @@
       "min_price": 2950,
       "max_price": 5500,
       "modal_price": 4350,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -2985,7 +4409,9 @@
       "min_price": 1000,
       "max_price": 4000,
       "modal_price": 2800,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -2999,7 +4425,9 @@
       "min_price": 1000,
       "max_price": 3300,
       "modal_price": 2300,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -3013,7 +4441,9 @@
       "min_price": 1000,
       "max_price": 3600,
       "modal_price": 2300,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -3027,7 +4457,9 @@
       "min_price": 800,
       "max_price": 2100,
       "modal_price": 1200,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -3041,7 +4473,9 @@
       "min_price": 500,
       "max_price": 1100,
       "modal_price": 700,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -3055,7 +4489,9 @@
       "min_price": 1000,
       "max_price": 3800,
       "modal_price": 3000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -3069,7 +4505,9 @@
       "min_price": 1000,
       "max_price": 3700,
       "modal_price": 2400,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -3083,7 +4521,9 @@
       "min_price": 700,
       "max_price": 2300,
       "modal_price": 1000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -3097,7 +4537,9 @@
       "min_price": 1000,
       "max_price": 2000,
       "modal_price": 1500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Rural",
@@ -3111,7 +4553,9 @@
       "min_price": 2000,
       "max_price": 3000,
       "modal_price": 2600,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Rural",
@@ -3125,7 +4569,9 @@
       "min_price": 13798,
       "max_price": 13798,
       "modal_price": 13798,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Rural",
@@ -3139,7 +4585,9 @@
       "min_price": 2000,
       "max_price": 2600,
       "modal_price": 2300,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Rural",
@@ -3153,7 +4601,9 @@
       "min_price": 800,
       "max_price": 1000,
       "modal_price": 900,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Rural",
@@ -3167,7 +4617,9 @@
       "min_price": 2500,
       "max_price": 3200,
       "modal_price": 3000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Rural",
@@ -3181,7 +4633,9 @@
       "min_price": 1400,
       "max_price": 2000,
       "modal_price": 1700,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Rural",
@@ -3195,7 +4649,9 @@
       "min_price": 1400,
       "max_price": 2200,
       "modal_price": 1800,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Rural",
@@ -3209,7 +4665,9 @@
       "min_price": 4000,
       "max_price": 5000,
       "modal_price": 4600,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Rural",
@@ -3223,7 +4681,9 @@
       "min_price": 2000,
       "max_price": 2500,
       "modal_price": 2200,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Rural",
@@ -3237,7 +4697,9 @@
       "min_price": 2000,
       "max_price": 2600,
       "modal_price": 2300,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Rural",
@@ -3251,7 +4713,9 @@
       "min_price": 3260,
       "max_price": 3260,
       "modal_price": 3260,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Rural",
@@ -3265,7 +4729,9 @@
       "min_price": 4000,
       "max_price": 5000,
       "modal_price": 4500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Rural",
@@ -3279,7 +4745,9 @@
       "min_price": 61164,
       "max_price": 61164,
       "modal_price": 61164,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Rural",
@@ -3293,7 +4761,9 @@
       "min_price": 2000,
       "max_price": 2500,
       "modal_price": 2200,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Rural",
@@ -3307,7 +4777,9 @@
       "min_price": 1400,
       "max_price": 2000,
       "modal_price": 1700,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -3321,7 +4793,9 @@
       "min_price": 9050,
       "max_price": 15200,
       "modal_price": 12050,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -3335,7 +4809,9 @@
       "min_price": 4409,
       "max_price": 8829,
       "modal_price": 7579,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -3349,7 +4825,9 @@
       "min_price": 13341,
       "max_price": 16200,
       "modal_price": 15049,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -3363,7 +4841,9 @@
       "min_price": 6433,
       "max_price": 8121,
       "modal_price": 7670,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -3377,7 +4857,9 @@
       "min_price": 7318,
       "max_price": 7318,
       "modal_price": 7318,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -3391,7 +4873,9 @@
       "min_price": 8101,
       "max_price": 9301,
       "modal_price": 8272,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -3405,7 +4889,9 @@
       "min_price": 3124,
       "max_price": 3124,
       "modal_price": 3124,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -3419,7 +4905,9 @@
       "min_price": 7129,
       "max_price": 75509,
       "modal_price": 41477,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -3433,7 +4921,9 @@
       "min_price": 3424,
       "max_price": 9221,
       "modal_price": 8709,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -3447,7 +4937,9 @@
       "min_price": 4006,
       "max_price": 9270,
       "modal_price": 6685,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -3461,7 +4953,9 @@
       "min_price": 12348,
       "max_price": 12348,
       "modal_price": 12348,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -3475,7 +4969,9 @@
       "min_price": 2559,
       "max_price": 8579,
       "modal_price": 4291,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -3489,7 +4985,9 @@
       "min_price": 2609,
       "max_price": 3050,
       "modal_price": 2960,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -3503,7 +5001,9 @@
       "min_price": 5457,
       "max_price": 5457,
       "modal_price": 5457,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -3517,7 +5017,9 @@
       "min_price": 5269,
       "max_price": 5269,
       "modal_price": 5269,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -3531,7 +5033,9 @@
       "min_price": 500,
       "max_price": 3000,
       "modal_price": 2000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -3545,13 +5049,15 @@
       "min_price": 5889,
       "max_price": 6796,
       "modal_price": 6650,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
       "market": "GADAG",
       "commodity_en": "Sajje",
-      "commodity_kn": "Sajje",
+      "commodity_kn": "ಸಜ್ಜೆ {Sajje}",
       "variety": "Sajje",
       "grade": "Medium",
       "arrivals": 4,
@@ -3559,7 +5065,9 @@
       "min_price": 2517,
       "max_price": 3269,
       "modal_price": 2893,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -3573,7 +5081,9 @@
       "min_price": 6169,
       "max_price": 11179,
       "modal_price": 9346,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -3587,7 +5097,9 @@
       "min_price": 4609,
       "max_price": 7969,
       "modal_price": 7308,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -3601,7 +5113,9 @@
       "min_price": 6201,
       "max_price": 8739,
       "modal_price": 7968,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -3615,7 +5129,9 @@
       "min_price": 3969,
       "max_price": 6765,
       "modal_price": 5472,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Koppal",
@@ -3629,7 +5145,9 @@
       "min_price": 1907,
       "max_price": 1920,
       "modal_price": 1920,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Koppal",
@@ -3643,7 +5161,9 @@
       "min_price": 3803,
       "max_price": 4653,
       "modal_price": 4267,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Koppal",
@@ -3657,7 +5177,9 @@
       "min_price": 5400,
       "max_price": 5485,
       "modal_price": 5452,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Koppal",
@@ -3671,7 +5193,9 @@
       "min_price": 2400,
       "max_price": 3700,
       "modal_price": 3190,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Koppal",
@@ -3685,7 +5209,9 @@
       "min_price": 2900,
       "max_price": 3000,
       "modal_price": 2900,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Koppal",
@@ -3699,7 +5225,9 @@
       "min_price": 2750,
       "max_price": 6000,
       "modal_price": 3050,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Koppal",
@@ -3713,7 +5241,9 @@
       "min_price": 13300,
       "max_price": 13300,
       "modal_price": 13300,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Koppal",
@@ -3727,7 +5257,41 @@
       "min_price": 3950,
       "max_price": 3950,
       "modal_price": 3950,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "district": "Belagavi",
+      "market": "GOKAK",
+      "commodity_en": "Jaggery",
+      "commodity_kn": "ಬೆಲ್ಲ {Jaggery}",
+      "variety": "PENTI",
+      "grade": "Average",
+      "arrivals": 569,
+      "unit": "Quintal",
+      "min_price": 5728,
+      "max_price": 6056,
+      "modal_price": 5736,
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "district": "Belagavi",
+      "market": "GOKAK",
+      "commodity_en": "Maize",
+      "commodity_kn": "ಮೆಕ್ಕೆಜೋಳ {Maize}",
+      "variety": "Local",
+      "grade": "Average",
+      "arrivals": 587,
+      "unit": "Quintal",
+      "min_price": 2895,
+      "max_price": 3050,
+      "modal_price": 3020,
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kodagu",
@@ -3741,7 +5305,9 @@
       "min_price": 4000,
       "max_price": 4100,
       "modal_price": 4000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kodagu",
@@ -3755,7 +5321,9 @@
       "min_price": 2400,
       "max_price": 2900,
       "modal_price": 2800,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kodagu",
@@ -3769,7 +5337,9 @@
       "min_price": 50000,
       "max_price": 50000,
       "modal_price": 50000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Vijayanagara",
@@ -3783,7 +5353,9 @@
       "min_price": 2800,
       "max_price": 2800,
       "modal_price": 2800,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Vijayanagara",
@@ -3797,7 +5369,9 @@
       "min_price": 10600,
       "max_price": 10600,
       "modal_price": 10600,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Vijayanagara",
@@ -3811,7 +5385,9 @@
       "min_price": 3180,
       "max_price": 3700,
       "modal_price": 3460,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Vijayanagara",
@@ -3825,7 +5401,9 @@
       "min_price": 2850,
       "max_price": 3200,
       "modal_price": 3100,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Vijayanagara",
@@ -3839,7 +5417,9 @@
       "min_price": 3700,
       "max_price": 4200,
       "modal_price": 3800,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Vijayanagara",
@@ -3853,7 +5433,9 @@
       "min_price": 3000,
       "max_price": 3200,
       "modal_price": 3100,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Uttara Kannada",
@@ -3867,7 +5449,9 @@
       "min_price": 5000,
       "max_price": 5000,
       "modal_price": 5000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Uttara Kannada",
@@ -3881,7 +5465,9 @@
       "min_price": 2800,
       "max_price": 3000,
       "modal_price": 2800,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Uttara Kannada",
@@ -3895,7 +5481,9 @@
       "min_price": 2800,
       "max_price": 3000,
       "modal_price": 2800,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Haveri",
@@ -3909,7 +5497,9 @@
       "min_price": 2900,
       "max_price": 3100,
       "modal_price": 3000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Haveri",
@@ -3923,7 +5513,9 @@
       "min_price": 2650,
       "max_price": 3750,
       "modal_price": 2650,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Haveri",
@@ -3937,7 +5529,9 @@
       "min_price": 8989,
       "max_price": 9229,
       "modal_price": 9165,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Haveri",
@@ -3951,7 +5545,9 @@
       "min_price": 2650,
       "max_price": 3100,
       "modal_price": 3020,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Haveri",
@@ -3965,7 +5561,9 @@
       "min_price": 7100,
       "max_price": 7100,
       "modal_price": 7100,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Chitradurga",
@@ -3979,7 +5577,9 @@
       "min_price": 17600,
       "max_price": 26000,
       "modal_price": 19647,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Chitradurga",
@@ -3993,7 +5593,9 @@
       "min_price": 10900,
       "max_price": 14300,
       "modal_price": 12143,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Chitradurga",
@@ -4007,7 +5609,9 @@
       "min_price": 23000,
       "max_price": 40000,
       "modal_price": 26271,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Chitradurga",
@@ -4021,7 +5625,9 @@
       "min_price": 43999,
       "max_price": 45199,
       "modal_price": 44210,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Chitradurga",
@@ -4035,7 +5641,9 @@
       "min_price": 2950,
       "max_price": 3000,
       "modal_price": 2993,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -4049,7 +5657,9 @@
       "min_price": 1000,
       "max_price": 1200,
       "modal_price": 1100,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -4063,7 +5673,9 @@
       "min_price": 1000,
       "max_price": 1500,
       "modal_price": 1250,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -4077,7 +5689,9 @@
       "min_price": 2500,
       "max_price": 3000,
       "modal_price": 2800,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -4091,7 +5705,9 @@
       "min_price": 1000,
       "max_price": 1500,
       "modal_price": 1250,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -4105,7 +5721,9 @@
       "min_price": 500,
       "max_price": 600,
       "modal_price": 550,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -4119,7 +5737,9 @@
       "min_price": 1000,
       "max_price": 1500,
       "modal_price": 1250,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -4133,7 +5753,9 @@
       "min_price": 1500,
       "max_price": 2100,
       "modal_price": 1800,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -4147,7 +5769,9 @@
       "min_price": 1000,
       "max_price": 2500,
       "modal_price": 1750,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -4161,7 +5785,9 @@
       "min_price": 2000,
       "max_price": 4000,
       "modal_price": 3000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -4175,7 +5801,9 @@
       "min_price": 1800,
       "max_price": 2000,
       "modal_price": 1900,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -4189,7 +5817,9 @@
       "min_price": 3000,
       "max_price": 4000,
       "modal_price": 3500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -4203,7 +5833,9 @@
       "min_price": 2950,
       "max_price": 3280,
       "modal_price": 3115,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -4217,7 +5849,9 @@
       "min_price": 3100,
       "max_price": 3500,
       "modal_price": 3300,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -4231,7 +5865,9 @@
       "min_price": 200,
       "max_price": 300,
       "modal_price": 250,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Uttara Kannada",
@@ -4245,7 +5881,9 @@
       "min_price": 40000,
       "max_price": 42000,
       "modal_price": 41000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Uttara Kannada",
@@ -4259,7 +5897,9 @@
       "min_price": 35000,
       "max_price": 37000,
       "modal_price": 36000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Rural",
@@ -4273,7 +5913,9 @@
       "min_price": 1000,
       "max_price": 17000,
       "modal_price": 15000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Rural",
@@ -4287,7 +5929,9 @@
       "min_price": 2500,
       "max_price": 3500,
       "modal_price": 3000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Rural",
@@ -4301,7 +5945,9 @@
       "min_price": 1400,
       "max_price": 2200,
       "modal_price": 1800,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bengaluru Rural",
@@ -4315,7 +5961,9 @@
       "min_price": 5000,
       "max_price": 5500,
       "modal_price": 5200,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Dharwad",
@@ -4329,7 +5977,9 @@
       "min_price": 4659,
       "max_price": 10019,
       "modal_price": 7693,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Dharwad",
@@ -4343,7 +5993,9 @@
       "min_price": 2289,
       "max_price": 7961,
       "modal_price": 7273,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Dharwad",
@@ -4357,7 +6009,9 @@
       "min_price": 2589,
       "max_price": 9511,
       "modal_price": 7938,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Dharwad",
@@ -4371,7 +6025,9 @@
       "min_price": 1669,
       "max_price": 9159,
       "modal_price": 8367,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Dharwad",
@@ -4385,7 +6041,9 @@
       "min_price": 4209,
       "max_price": 4209,
       "modal_price": 4209,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Dharwad",
@@ -4399,7 +6057,9 @@
       "min_price": 2210,
       "max_price": 8000,
       "modal_price": 3791,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Dharwad",
@@ -4413,7 +6073,9 @@
       "min_price": 1617,
       "max_price": 3041,
       "modal_price": 2760,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Dharwad",
@@ -4427,7 +6089,9 @@
       "min_price": 500,
       "max_price": 5100,
       "modal_price": 4800,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Dharwad",
@@ -4441,7 +6105,9 @@
       "min_price": 1000,
       "max_price": 4600,
       "modal_price": 4200,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Dharwad",
@@ -4455,7 +6121,9 @@
       "min_price": 1200,
       "max_price": 1800,
       "modal_price": 1600,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Dharwad",
@@ -4469,13 +6137,15 @@
       "min_price": 6410,
       "max_price": 6729,
       "modal_price": 6500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Dharwad",
       "market": "HUBBALLI",
       "commodity_en": "Sajje",
-      "commodity_kn": "Sajje",
+      "commodity_kn": "ಸಜ್ಜೆ {Sajje}",
       "variety": "Sajje",
       "grade": "Average",
       "arrivals": 3,
@@ -4483,7 +6153,9 @@
       "min_price": 1809,
       "max_price": 1809,
       "modal_price": 1809,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Dharwad",
@@ -4497,7 +6169,9 @@
       "min_price": 5410,
       "max_price": 7630,
       "modal_price": 7516,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Dharwad",
@@ -4511,7 +6185,9 @@
       "min_price": 6959,
       "max_price": 7059,
       "modal_price": 6992,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Dharwad",
@@ -4525,7 +6201,9 @@
       "min_price": 2370,
       "max_price": 3469,
       "modal_price": 2825,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bidar",
@@ -4539,7 +6217,9 @@
       "min_price": 6000,
       "max_price": 8100,
       "modal_price": 7200,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bidar",
@@ -4553,7 +6233,9 @@
       "min_price": 7000,
       "max_price": 9400,
       "modal_price": 8100,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bagalkote",
@@ -4567,7 +6249,9 @@
       "min_price": 2800,
       "max_price": 2800,
       "modal_price": 2800,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bagalkote",
@@ -4581,7 +6265,9 @@
       "min_price": 18500,
       "max_price": 59000,
       "modal_price": 25000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bagalkote",
@@ -4595,7 +6281,9 @@
       "min_price": 4800,
       "max_price": 4800,
       "modal_price": 4800,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bagalkote",
@@ -4609,7 +6297,9 @@
       "min_price": 7800,
       "max_price": 7800,
       "modal_price": 7800,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bagalkote",
@@ -4623,7 +6313,9 @@
       "min_price": 9500,
       "max_price": 10200,
       "modal_price": 9800,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Davanagere",
@@ -4637,7 +6329,41 @@
       "min_price": 2700,
       "max_price": 2700,
       "modal_price": 2700,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "district": "Kalaburagi",
+      "market": "JEVARGI",
+      "commodity_en": "Bengalgram",
+      "commodity_kn": "ಕಡಲೆಕಾಳು {Bengalgram}",
+      "variety": "Average(Whole)",
+      "grade": "FAQ",
+      "arrivals": 150,
+      "unit": "Quintal",
+      "min_price": 5500,
+      "max_price": 5500,
+      "modal_price": 5500,
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
+    },
+    {
+      "district": "Kalaburagi",
+      "market": "JEVARGI",
+      "commodity_en": "Cotton",
+      "commodity_kn": "ಹತ್ತಿ {Cotton}",
+      "variety": "BT",
+      "grade": "FAQ",
+      "arrivals": 4549,
+      "unit": "Quintal",
+      "min_price": 8800,
+      "max_price": 9100,
+      "modal_price": 8853,
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Mandya",
@@ -4651,7 +6377,9 @@
       "min_price": 10000,
       "max_price": 10000,
       "modal_price": 10000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Mandya",
@@ -4665,7 +6393,9 @@
       "min_price": 10000,
       "max_price": 40000,
       "modal_price": 21000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Chikkamagaluru",
@@ -4679,7 +6409,9 @@
       "min_price": 2775,
       "max_price": 2775,
       "modal_price": 2775,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Chikkamagaluru",
@@ -4693,7 +6425,9 @@
       "min_price": 2082,
       "max_price": 2082,
       "modal_price": 2082,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Chikkamagaluru",
@@ -4707,7 +6441,9 @@
       "min_price": 2082,
       "max_price": 2082,
       "modal_price": 2082,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Chikkamagaluru",
@@ -4721,7 +6457,9 @@
       "min_price": 2776,
       "max_price": 2776,
       "modal_price": 2776,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Chikkamagaluru",
@@ -4735,7 +6473,9 @@
       "min_price": 2776,
       "max_price": 2776,
       "modal_price": 2776,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Chikkamagaluru",
@@ -4749,7 +6489,9 @@
       "min_price": 2775,
       "max_price": 3330,
       "modal_price": 2775,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Chikkamagaluru",
@@ -4763,7 +6505,9 @@
       "min_price": 2082,
       "max_price": 2082,
       "modal_price": 2082,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Chikkamagaluru",
@@ -4777,7 +6521,9 @@
       "min_price": 2378,
       "max_price": 2378,
       "modal_price": 2378,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Chikkamagaluru",
@@ -4791,7 +6537,9 @@
       "min_price": 1851,
       "max_price": 2378,
       "modal_price": 1851,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kalaburagi",
@@ -4805,7 +6553,9 @@
       "min_price": 6000,
       "max_price": 8000,
       "modal_price": 7000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kalaburagi",
@@ -4819,7 +6569,9 @@
       "min_price": 3500,
       "max_price": 4000,
       "modal_price": 3750,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kalaburagi",
@@ -4833,7 +6585,9 @@
       "min_price": 2500,
       "max_price": 3000,
       "modal_price": 2750,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kalaburagi",
@@ -4847,7 +6601,9 @@
       "min_price": 6000,
       "max_price": 7800,
       "modal_price": 7400,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kalaburagi",
@@ -4861,7 +6617,9 @@
       "min_price": 3000,
       "max_price": 4000,
       "modal_price": 3500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kalaburagi",
@@ -4875,7 +6633,9 @@
       "min_price": 6000,
       "max_price": 9400,
       "modal_price": 9000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kalaburagi",
@@ -4889,7 +6649,9 @@
       "min_price": 1500,
       "max_price": 2000,
       "modal_price": 1750,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kalaburagi",
@@ -4903,7 +6665,9 @@
       "min_price": 3000,
       "max_price": 3500,
       "modal_price": 3250,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kalaburagi",
@@ -4917,7 +6681,9 @@
       "min_price": 3500,
       "max_price": 4000,
       "modal_price": 3750,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kalaburagi",
@@ -4931,7 +6697,9 @@
       "min_price": 3500,
       "max_price": 4000,
       "modal_price": 3750,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kalaburagi",
@@ -4945,7 +6713,9 @@
       "min_price": 1500,
       "max_price": 2000,
       "modal_price": 1750,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kalaburagi",
@@ -4959,7 +6729,9 @@
       "min_price": 2000,
       "max_price": 4000,
       "modal_price": 3000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kalaburagi",
@@ -4973,7 +6745,9 @@
       "min_price": 7600,
       "max_price": 9650,
       "modal_price": 8625,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kalaburagi",
@@ -4987,7 +6761,9 @@
       "min_price": 2500,
       "max_price": 3500,
       "modal_price": 3000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kalaburagi",
@@ -5001,7 +6777,9 @@
       "min_price": 7000,
       "max_price": 8000,
       "modal_price": 7500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kalaburagi",
@@ -5015,7 +6793,9 @@
       "min_price": 800,
       "max_price": 1400,
       "modal_price": 1100,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kalaburagi",
@@ -5029,7 +6809,9 @@
       "min_price": 3500,
       "max_price": 4500,
       "modal_price": 4000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kalaburagi",
@@ -5043,7 +6825,9 @@
       "min_price": 3000,
       "max_price": 8000,
       "modal_price": 5500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kalaburagi",
@@ -5057,7 +6841,9 @@
       "min_price": 6000,
       "max_price": 7800,
       "modal_price": 7400,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kalaburagi",
@@ -5071,7 +6857,9 @@
       "min_price": 2000,
       "max_price": 3000,
       "modal_price": 2500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kalaburagi",
@@ -5085,7 +6873,9 @@
       "min_price": 3500,
       "max_price": 7600,
       "modal_price": 5500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kalaburagi",
@@ -5099,7 +6889,9 @@
       "min_price": 1500,
       "max_price": 2000,
       "modal_price": 1750,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kalaburagi",
@@ -5113,7 +6905,9 @@
       "min_price": 3500,
       "max_price": 4000,
       "modal_price": 3750,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kalaburagi",
@@ -5127,7 +6921,9 @@
       "min_price": 1000,
       "max_price": 1800,
       "modal_price": 1400,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kalaburagi",
@@ -5141,7 +6937,9 @@
       "min_price": 1000,
       "max_price": 4500,
       "modal_price": 2750,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kalaburagi",
@@ -5155,7 +6953,9 @@
       "min_price": 4000,
       "max_price": 5000,
       "modal_price": 4500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kalaburagi",
@@ -5169,7 +6969,9 @@
       "min_price": 2000,
       "max_price": 2500,
       "modal_price": 2250,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kalaburagi",
@@ -5183,7 +6985,9 @@
       "min_price": 2000,
       "max_price": 4000,
       "modal_price": 3000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kalaburagi",
@@ -5197,7 +7001,9 @@
       "min_price": 2000,
       "max_price": 4000,
       "modal_price": 3000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kalaburagi",
@@ -5211,7 +7017,9 @@
       "min_price": 750,
       "max_price": 1400,
       "modal_price": 1100,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kalaburagi",
@@ -5225,7 +7033,9 @@
       "min_price": 20,
       "max_price": 40,
       "modal_price": 30,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kalaburagi",
@@ -5239,7 +7049,9 @@
       "min_price": 3000,
       "max_price": 4000,
       "modal_price": 3500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kalaburagi",
@@ -5253,7 +7065,9 @@
       "min_price": 6200,
       "max_price": 6800,
       "modal_price": 6500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kalaburagi",
@@ -5267,7 +7081,9 @@
       "min_price": 12000,
       "max_price": 15000,
       "modal_price": 14000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kalaburagi",
@@ -5281,7 +7097,9 @@
       "min_price": 6000,
       "max_price": 7600,
       "modal_price": 7200,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kalaburagi",
@@ -5295,7 +7113,9 @@
       "min_price": 6000,
       "max_price": 7000,
       "modal_price": 6500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kalaburagi",
@@ -5309,7 +7129,9 @@
       "min_price": 2000,
       "max_price": 3000,
       "modal_price": 2500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kalaburagi",
@@ -5323,7 +7145,9 @@
       "min_price": 500,
       "max_price": 1250,
       "modal_price": 875,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kalaburagi",
@@ -5337,7 +7161,9 @@
       "min_price": 8000,
       "max_price": 10650,
       "modal_price": 10100,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kalaburagi",
@@ -5351,7 +7177,9 @@
       "min_price": 2000,
       "max_price": 4000,
       "modal_price": 3000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kalaburagi",
@@ -5365,7 +7193,9 @@
       "min_price": 2400,
       "max_price": 3300,
       "modal_price": 3000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Ballari",
@@ -5379,7 +7209,9 @@
       "min_price": 3000,
       "max_price": 3350,
       "modal_price": 3175,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Ballari",
@@ -5393,7 +7225,9 @@
       "min_price": 3000,
       "max_price": 3000,
       "modal_price": 3000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Ballari",
@@ -5407,7 +7241,9 @@
       "min_price": 5300,
       "max_price": 5300,
       "modal_price": 5300,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Koppal",
@@ -5421,7 +7257,9 @@
       "min_price": 9045,
       "max_price": 9503,
       "modal_price": 9400,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Koppal",
@@ -5435,7 +7273,9 @@
       "min_price": 3960,
       "max_price": 3960,
       "modal_price": 3960,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Vijayanagara",
@@ -5449,7 +7289,9 @@
       "min_price": 5559,
       "max_price": 5559,
       "modal_price": 5559,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Vijayanagara",
@@ -5463,7 +7305,9 @@
       "min_price": 1706,
       "max_price": 2869,
       "modal_price": 2287,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Vijayanagara",
@@ -5477,7 +7321,9 @@
       "min_price": 2859,
       "max_price": 3209,
       "modal_price": 3126,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Vijayanagara",
@@ -5491,7 +7337,9 @@
       "min_price": 2424,
       "max_price": 3489,
       "modal_price": 3186,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Vijayanagara",
@@ -5505,7 +7353,9 @@
       "min_price": 8555,
       "max_price": 8570,
       "modal_price": 8565,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Belagavi",
@@ -5519,7 +7369,9 @@
       "min_price": 4900,
       "max_price": 5100,
       "modal_price": 5000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Uttara Kannada",
@@ -5533,7 +7385,9 @@
       "min_price": 34706,
       "max_price": 35043,
       "modal_price": 34900,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Uttara Kannada",
@@ -5547,7 +7401,9 @@
       "min_price": 33803,
       "max_price": 33803,
       "modal_price": 33803,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Uttara Kannada",
@@ -5561,7 +7417,9 @@
       "min_price": 2100,
       "max_price": 2100,
       "modal_price": 2100,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Udupi",
@@ -5575,7 +7433,9 @@
       "min_price": 36000,
       "max_price": 46500,
       "modal_price": 45500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Udupi",
@@ -5589,7 +7449,9 @@
       "min_price": 25000,
       "max_price": 35500,
       "modal_price": 32500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Udupi",
@@ -5603,7 +7465,9 @@
       "min_price": 6000,
       "max_price": 8000,
       "modal_price": 7000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Udupi",
@@ -5617,21 +7481,9 @@
       "min_price": 21000,
       "max_price": 23000,
       "modal_price": 22000,
-      "report_date": "05/12/2026"
-    },
-    {
-      "district": "Koppal",
-      "market": "KUSTAGI",
-      "commodity_en": "Bajra",
-      "commodity_kn": "ಸಜ್ಜೆ {Bajra}",
-      "variety": "Hybrid",
-      "grade": "Medium",
-      "arrivals": 2563,
-      "unit": "Quintal",
-      "min_price": 3050,
-      "max_price": 3180,
-      "modal_price": 3050,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Koppal",
@@ -5645,7 +7497,9 @@
       "min_price": 10400,
       "max_price": 10400,
       "modal_price": 10400,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Koppal",
@@ -5659,35 +7513,9 @@
       "min_price": 16100,
       "max_price": 16100,
       "modal_price": 16100,
-      "report_date": "05/12/2026"
-    },
-    {
-      "district": "Koppal",
-      "market": "KUSTAGI",
-      "commodity_en": "Maize",
-      "commodity_kn": "ಮೆಕ್ಕೆಜೋಳ {Maize}",
-      "variety": "Hybrid/Local",
-      "grade": "Medium",
-      "arrivals": 2713,
-      "unit": "Quintal",
-      "min_price": 3070,
-      "max_price": 3160,
-      "modal_price": 3117,
-      "report_date": "05/12/2026"
-    },
-    {
-      "district": "Koppal",
-      "market": "KUSTAGI",
-      "commodity_en": "Tur",
-      "commodity_kn": "ತೊಗರಿ {Tur}",
-      "variety": "Red",
-      "grade": "Medium",
-      "arrivals": 200,
-      "unit": "Quintal",
-      "min_price": 10000,
-      "max_price": 10000,
-      "modal_price": 10000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -5701,7 +7529,9 @@
       "min_price": 7468,
       "max_price": 10680,
       "modal_price": 10465,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -5715,7 +7545,9 @@
       "min_price": 6019,
       "max_price": 7662,
       "modal_price": 7290,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -5729,7 +7561,9 @@
       "min_price": 4519,
       "max_price": 8769,
       "modal_price": 6862,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -5743,7 +7577,9 @@
       "min_price": 6419,
       "max_price": 8359,
       "modal_price": 7471,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -5757,7 +7593,9 @@
       "min_price": 4089,
       "max_price": 7099,
       "modal_price": 4859,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -5771,7 +7609,9 @@
       "min_price": 3939,
       "max_price": 8599,
       "modal_price": 5818,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -5785,7 +7625,9 @@
       "min_price": 2855,
       "max_price": 2870,
       "modal_price": 2862,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -5799,7 +7641,9 @@
       "min_price": 6690,
       "max_price": 6711,
       "modal_price": 6704,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -5813,7 +7657,9 @@
       "min_price": 7010,
       "max_price": 7010,
       "modal_price": 7010,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -5827,7 +7673,9 @@
       "min_price": 6689,
       "max_price": 6689,
       "modal_price": 6689,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -5841,7 +7689,9 @@
       "min_price": 4460,
       "max_price": 8388,
       "modal_price": 7439,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Raichur",
@@ -5855,7 +7705,9 @@
       "min_price": 3490,
       "max_price": 3490,
       "modal_price": 3490,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Raichur",
@@ -5869,7 +7721,9 @@
       "min_price": 9200,
       "max_price": 9200,
       "modal_price": 9200,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Raichur",
@@ -5883,7 +7737,9 @@
       "min_price": 5000,
       "max_price": 5000,
       "modal_price": 5000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Raichur",
@@ -5897,7 +7753,9 @@
       "min_price": 9700,
       "max_price": 10200,
       "modal_price": 10100,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Tumakuru",
@@ -5911,7 +7769,9 @@
       "min_price": 14500,
       "max_price": 16000,
       "modal_price": 15000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kodagu",
@@ -5925,7 +7785,9 @@
       "min_price": 4500,
       "max_price": 5000,
       "modal_price": 5000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kodagu",
@@ -5939,7 +7801,9 @@
       "min_price": 45101,
       "max_price": 45101,
       "modal_price": 45101,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kolar",
@@ -5953,7 +7817,9 @@
       "min_price": 2500,
       "max_price": 3500,
       "modal_price": 3000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kolar",
@@ -5967,7 +7833,9 @@
       "min_price": 18000,
       "max_price": 25000,
       "modal_price": 20000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Mandya",
@@ -5981,7 +7849,9 @@
       "min_price": 4500,
       "max_price": 5160,
       "modal_price": 4860,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Mandya",
@@ -5995,7 +7865,9 @@
       "min_price": 4300,
       "max_price": 4700,
       "modal_price": 4500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Mandya",
@@ -6009,7 +7881,9 @@
       "min_price": 4500,
       "max_price": 4920,
       "modal_price": 4780,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Mandya",
@@ -6023,7 +7897,9 @@
       "min_price": 4600,
       "max_price": 5050,
       "modal_price": 5050,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Mandya",
@@ -6037,7 +7913,9 @@
       "min_price": 2000,
       "max_price": 2300,
       "modal_price": 2200,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Mandya",
@@ -6051,7 +7929,9 @@
       "min_price": 2811,
       "max_price": 2826,
       "modal_price": 2825,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Mandya",
@@ -6065,7 +7945,9 @@
       "min_price": 15000,
       "max_price": 44000,
       "modal_price": 25000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Raichur",
@@ -6079,13 +7961,15 @@
       "min_price": 3800,
       "max_price": 3800,
       "modal_price": 3800,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bagalkote",
       "market": "MUDHOL",
       "commodity_en": "Barley",
-      "commodity_kn": "Barley",
+      "commodity_kn": "ಬಾರ್ಲಿ {Barley}",
       "variety": "Local",
       "grade": "Small",
       "arrivals": 45,
@@ -6093,7 +7977,9 @@
       "min_price": 6200,
       "max_price": 6200,
       "modal_price": 6200,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Bagalkote",
@@ -6107,7 +7993,9 @@
       "min_price": 2930,
       "max_price": 2930,
       "modal_price": 2930,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -6121,7 +8009,9 @@
       "min_price": 6412,
       "max_price": 6412,
       "modal_price": 6412,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -6135,7 +8025,9 @@
       "min_price": 2937,
       "max_price": 2937,
       "modal_price": 2937,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -6149,7 +8041,9 @@
       "min_price": 3612,
       "max_price": 9690,
       "modal_price": 6585,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -6163,7 +8057,9 @@
       "min_price": 2880,
       "max_price": 3132,
       "modal_price": 3055,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -6177,7 +8073,9 @@
       "min_price": 6226,
       "max_price": 7422,
       "modal_price": 7223,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -6191,7 +8089,9 @@
       "min_price": 7789,
       "max_price": 7989,
       "modal_price": 7924,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Mysuru",
@@ -6205,7 +8105,9 @@
       "min_price": 16660,
       "max_price": 16660,
       "modal_price": 16660,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Mysuru",
@@ -6219,7 +8121,9 @@
       "min_price": 8370,
       "max_price": 8370,
       "modal_price": 8370,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Mysuru",
@@ -6233,7 +8137,9 @@
       "min_price": 7550,
       "max_price": 7550,
       "modal_price": 7550,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Mysuru",
@@ -6247,7 +8153,9 @@
       "min_price": 4460,
       "max_price": 4460,
       "modal_price": 4460,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Mysuru",
@@ -6261,7 +8169,9 @@
       "min_price": 5760,
       "max_price": 6000,
       "modal_price": 6000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Mysuru",
@@ -6275,7 +8185,9 @@
       "min_price": 17125,
       "max_price": 17125,
       "modal_price": 17125,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Mysuru",
@@ -6289,7 +8201,9 @@
       "min_price": 2500,
       "max_price": 2500,
       "modal_price": 2500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Mysuru",
@@ -6303,7 +8217,9 @@
       "min_price": 3700,
       "max_price": 4666,
       "modal_price": 4166,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Mysuru",
@@ -6317,7 +8233,9 @@
       "min_price": 3700,
       "max_price": 6666,
       "modal_price": 4166,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Mysuru",
@@ -6331,7 +8249,9 @@
       "min_price": 2380,
       "max_price": 3333,
       "modal_price": 2777,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Mysuru",
@@ -6345,7 +8265,9 @@
       "min_price": 3700,
       "max_price": 4666,
       "modal_price": 4166,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Mysuru",
@@ -6359,7 +8281,9 @@
       "min_price": 3703,
       "max_price": 6666,
       "modal_price": 4166,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Mysuru",
@@ -6373,7 +8297,9 @@
       "min_price": 3700,
       "max_price": 4666,
       "modal_price": 4166,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Mandya",
@@ -6387,7 +8313,9 @@
       "min_price": 22000,
       "max_price": 24000,
       "modal_price": 23000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Dakshina Kannada",
@@ -6401,7 +8329,9 @@
       "min_price": 20000,
       "max_price": 30500,
       "modal_price": 28500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Dakshina Kannada",
@@ -6415,7 +8345,9 @@
       "min_price": 28000,
       "max_price": 35000,
       "modal_price": 32000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Dakshina Kannada",
@@ -6429,7 +8361,9 @@
       "min_price": 45000,
       "max_price": 55000,
       "modal_price": 48000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Dakshina Kannada",
@@ -6443,7 +8377,9 @@
       "min_price": 35000,
       "max_price": 73500,
       "modal_price": 72000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Raichur",
@@ -6457,7 +8393,9 @@
       "min_price": 5339,
       "max_price": 5339,
       "modal_price": 5339,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Raichur",
@@ -6471,7 +8409,9 @@
       "min_price": 8000,
       "max_price": 9650,
       "modal_price": 9471,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Raichur",
@@ -6485,7 +8425,9 @@
       "min_price": 7000,
       "max_price": 7000,
       "modal_price": 7000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Raichur",
@@ -6499,7 +8441,9 @@
       "min_price": 7325,
       "max_price": 8285,
       "modal_price": 8285,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Raichur",
@@ -6513,7 +8457,9 @@
       "min_price": 2389,
       "max_price": 2459,
       "modal_price": 2459,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Raichur",
@@ -6527,7 +8473,9 @@
       "min_price": 2335,
       "max_price": 3796,
       "modal_price": 3489,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Raichur",
@@ -6541,7 +8489,9 @@
       "min_price": 6405,
       "max_price": 6405,
       "modal_price": 6405,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Raichur",
@@ -6555,343 +8505,9 @@
       "min_price": 8206,
       "max_price": 10209,
       "modal_price": 9799,
-      "report_date": "05/12/2026"
-    },
-    {
-      "district": "Ramanagara",
-      "market": "RAMANAGARA",
-      "commodity_en": "Beans",
-      "commodity_kn": "ಹುರುಳಿಕಾಯಿ {Beans}",
-      "variety": "Beans (Whole)",
-      "grade": "Average",
-      "arrivals": 15,
-      "unit": "Quintal",
-      "min_price": 3000,
-      "max_price": 4500,
-      "modal_price": 4000,
-      "report_date": "05/12/2026"
-    },
-    {
-      "district": "Ramanagara",
-      "market": "RAMANAGARA",
-      "commodity_en": "Beetroot",
-      "commodity_kn": "ಬೀಟ್ರೂಟ್ {Beetroot}",
-      "variety": "Beetroot",
-      "grade": "Average",
-      "arrivals": 8,
-      "unit": "Quintal",
-      "min_price": 2400,
-      "max_price": 3000,
-      "modal_price": 2800,
-      "report_date": "05/12/2026"
-    },
-    {
-      "district": "Ramanagara",
-      "market": "RAMANAGARA",
-      "commodity_en": "Bitter Gourd",
-      "commodity_kn": "ಹಾಗಲಕಾಯಿ {Bitter Gourd}",
-      "variety": "Bitter Gourd",
-      "grade": "Average",
-      "arrivals": 9,
-      "unit": "Quintal",
-      "min_price": 3200,
-      "max_price": 4000,
-      "modal_price": 3600,
-      "report_date": "05/12/2026"
-    },
-    {
-      "district": "Ramanagara",
-      "market": "RAMANAGARA",
-      "commodity_en": "Bottle Gourd",
-      "commodity_kn": "ಸೋರೆಕಾಯಿ {Bottle Gourd}",
-      "variety": "Bottle Gourd",
-      "grade": "Average",
-      "arrivals": 10,
-      "unit": "Quintal",
-      "min_price": 1000,
-      "max_price": 1500,
-      "modal_price": 1200,
-      "report_date": "05/12/2026"
-    },
-    {
-      "district": "Ramanagara",
-      "market": "RAMANAGARA",
-      "commodity_en": "Brinjal",
-      "commodity_kn": "ಬದನೆಕಾಯಿ {Brinjal}",
-      "variety": "Brinjal",
-      "grade": "Average",
-      "arrivals": 16,
-      "unit": "Quintal",
-      "min_price": 3000,
-      "max_price": 4400,
-      "modal_price": 4000,
-      "report_date": "05/12/2026"
-    },
-    {
-      "district": "Ramanagara",
-      "market": "RAMANAGARA",
-      "commodity_en": "Brinjal",
-      "commodity_kn": "ಬದನೆಕಾಯಿ {Brinjal}",
-      "variety": "Round",
-      "grade": "Average",
-      "arrivals": 8,
-      "unit": "Quintal",
-      "min_price": 1600,
-      "max_price": 2500,
-      "modal_price": 2000,
-      "report_date": "05/12/2026"
-    },
-    {
-      "district": "Ramanagara",
-      "market": "RAMANAGARA",
-      "commodity_en": "Cabbage",
-      "commodity_kn": "ಎಲೆಕೋಸು {Cabbage}",
-      "variety": "Cabbage",
-      "grade": "Average",
-      "arrivals": 18,
-      "unit": "Quintal",
-      "min_price": 1200,
-      "max_price": 1600,
-      "modal_price": 1400,
-      "report_date": "05/12/2026"
-    },
-    {
-      "district": "Ramanagara",
-      "market": "RAMANAGARA",
-      "commodity_en": "Capsicum",
-      "commodity_kn": "ದಪ್ಪ ಮೆಣಸಿನಕಾಯಿ {Capsicum}",
-      "variety": "Capsicum",
-      "grade": "Average",
-      "arrivals": 8,
-      "unit": "Quintal",
-      "min_price": 4000,
-      "max_price": 5000,
-      "modal_price": 4400,
-      "report_date": "05/12/2026"
-    },
-    {
-      "district": "Ramanagara",
-      "market": "RAMANAGARA",
-      "commodity_en": "Carrot",
-      "commodity_kn": "ಕ್ಯಾರೆಟ್ {Carrot}",
-      "variety": "Carrot",
-      "grade": "Average",
-      "arrivals": 8,
-      "unit": "Quintal",
-      "min_price": 3000,
-      "max_price": 4000,
-      "modal_price": 3600,
-      "report_date": "05/12/2026"
-    },
-    {
-      "district": "Ramanagara",
-      "market": "RAMANAGARA",
-      "commodity_en": "Cauliflower",
-      "commodity_kn": "ಹೂಕೋಸು {Cauliflower}",
-      "variety": "Cauliflower",
-      "grade": "Average",
-      "arrivals": 18,
-      "unit": "Quintal",
-      "min_price": 2000,
-      "max_price": 3200,
-      "modal_price": 2800,
-      "report_date": "05/12/2026"
-    },
-    {
-      "district": "Ramanagara",
-      "market": "RAMANAGARA",
-      "commodity_en": "Chilly Capsicum",
-      "commodity_kn": "ಬಜ್ಜಿ ಮೆಣಸಿನಕಾಯಿ {Chilly Capsicum}",
-      "variety": "Chilly Capsicum",
-      "grade": "Average",
-      "arrivals": 7,
-      "unit": "Quintal",
-      "min_price": 5000,
-      "max_price": 6500,
-      "modal_price": 6000,
-      "report_date": "05/12/2026"
-    },
-    {
-      "district": "Ramanagara",
-      "market": "RAMANAGARA",
-      "commodity_en": "Cucumbar",
-      "commodity_kn": "ಸೌತೆಕಾಯಿ {Cucumbar}",
-      "variety": "Cucumbar",
-      "grade": "Average",
-      "arrivals": 44,
-      "unit": "Quintal",
-      "min_price": 1200,
-      "max_price": 1600,
-      "modal_price": 1400,
-      "report_date": "05/12/2026"
-    },
-    {
-      "district": "Ramanagara",
-      "market": "RAMANAGARA",
-      "commodity_en": "Drum Stick",
-      "commodity_kn": "ನುಗ್ಗೆಕಾಯಿ {Drum Stick}",
-      "variety": "Drumstick",
-      "grade": "Average",
-      "arrivals": 10,
-      "unit": "Quintal",
-      "min_price": 8000,
-      "max_price": 12000,
-      "modal_price": 10000,
-      "report_date": "05/12/2026"
-    },
-    {
-      "district": "Ramanagara",
-      "market": "RAMANAGARA",
-      "commodity_en": "Green Chilly",
-      "commodity_kn": "ಹಸಿರು ಮೆಣಸಿನಕಾಯಿ {Green Chilly}",
-      "variety": "Green Chilly",
-      "grade": "Average",
-      "arrivals": 13,
-      "unit": "Quintal",
-      "min_price": 3000,
-      "max_price": 5000,
-      "modal_price": 4400,
-      "report_date": "05/12/2026"
-    },
-    {
-      "district": "Ramanagara",
-      "market": "RAMANAGARA",
-      "commodity_en": "Green Ginger",
-      "commodity_kn": "ಹಸಿ ಶುಂಠಿ {Green Ginger}",
-      "variety": "Green Ginger",
-      "grade": "Average",
-      "arrivals": 10,
-      "unit": "Quintal",
-      "min_price": 4400,
-      "max_price": 8000,
-      "modal_price": 7000,
-      "report_date": "05/12/2026"
-    },
-    {
-      "district": "Ramanagara",
-      "market": "RAMANAGARA",
-      "commodity_en": "Knool Khol",
-      "commodity_kn": "ನವಿಲುಕೋಸು {Knool Khol}",
-      "variety": "Knool Khol",
-      "grade": "Average",
-      "arrivals": 15,
-      "unit": "Quintal",
-      "min_price": 1600,
-      "max_price": 2400,
-      "modal_price": 2000,
-      "report_date": "05/12/2026"
-    },
-    {
-      "district": "Ramanagara",
-      "market": "RAMANAGARA",
-      "commodity_en": "Ladies Finger",
-      "commodity_kn": "ಬೆಂಡೇಕಾಯಿ {Ladies Finger}",
-      "variety": "Ladies Finger",
-      "grade": "Average",
-      "arrivals": 8,
-      "unit": "Quintal",
-      "min_price": 3000,
-      "max_price": 4500,
-      "modal_price": 4000,
-      "report_date": "05/12/2026"
-    },
-    {
-      "district": "Ramanagara",
-      "market": "RAMANAGARA",
-      "commodity_en": "Peas Wet",
-      "commodity_kn": "ಹಸಿ ಬಟಾಣಿ {Peas Wet}",
-      "variety": "Peas Wet",
-      "grade": "Average",
-      "arrivals": 12,
-      "unit": "Quintal",
-      "min_price": 5500,
-      "max_price": 8000,
-      "modal_price": 6500,
-      "report_date": "05/12/2026"
-    },
-    {
-      "district": "Ramanagara",
-      "market": "RAMANAGARA",
-      "commodity_en": "Raddish",
-      "commodity_kn": "ಮುೂಲಂಗಿ {Raddish}",
-      "variety": "Raddish",
-      "grade": "Average",
-      "arrivals": 16,
-      "unit": "Quintal",
-      "min_price": 1600,
-      "max_price": 2400,
-      "modal_price": 2000,
-      "report_date": "05/12/2026"
-    },
-    {
-      "district": "Ramanagara",
-      "market": "RAMANAGARA",
-      "commodity_en": "Ridgeguard",
-      "commodity_kn": "ಹೀರೇಕಾಯಿ {Ridgeguard}",
-      "variety": "Ridgeguard",
-      "grade": "Average",
-      "arrivals": 12,
-      "unit": "Quintal",
-      "min_price": 2400,
-      "max_price": 3500,
-      "modal_price": 3000,
-      "report_date": "05/12/2026"
-    },
-    {
-      "district": "Ramanagara",
-      "market": "RAMANAGARA",
-      "commodity_en": "Seemebadanekai",
-      "commodity_kn": "ಸೀಮೆ ಬದನೆಕಾಯಿ {Seemebadanekai}",
-      "variety": "Seemebadanekai",
-      "grade": "Average",
-      "arrivals": 10,
-      "unit": "Quintal",
-      "min_price": 2000,
-      "max_price": 2500,
-      "modal_price": 2300,
-      "report_date": "05/12/2026"
-    },
-    {
-      "district": "Ramanagara",
-      "market": "RAMANAGARA",
-      "commodity_en": "Snakeguard",
-      "commodity_kn": "ಪಡವಲಕಾಯಿ {Snakeguard}",
-      "variety": "Snakeguard",
-      "grade": "Average",
-      "arrivals": 10,
-      "unit": "Quintal",
-      "min_price": 1600,
-      "max_price": 2400,
-      "modal_price": 2000,
-      "report_date": "05/12/2026"
-    },
-    {
-      "district": "Ramanagara",
-      "market": "RAMANAGARA",
-      "commodity_en": "Thogarikai",
-      "commodity_kn": "ತೊಗರಿಕಾಯಿ {Thogarikai}",
-      "variety": "Thogarikai",
-      "grade": "Average",
-      "arrivals": 5,
-      "unit": "Quintal",
-      "min_price": 5000,
-      "max_price": 5500,
-      "modal_price": 5200,
-      "report_date": "05/12/2026"
-    },
-    {
-      "district": "Ramanagara",
-      "market": "RAMANAGARA",
-      "commodity_en": "Tomato",
-      "commodity_kn": "ಟೊಮ್ಯಾಟೊ {Tomato}",
-      "variety": "Tomato",
-      "grade": "Average",
-      "arrivals": 74,
-      "unit": "Quintal",
-      "min_price": 2000,
-      "max_price": 3000,
-      "modal_price": 2500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Belagavi",
@@ -6905,7 +8521,9 @@
       "min_price": 8800,
       "max_price": 9000,
       "modal_price": 8900,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Belagavi",
@@ -6919,7 +8537,9 @@
       "min_price": 3800,
       "max_price": 7800,
       "modal_price": 6600,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Belagavi",
@@ -6933,7 +8553,9 @@
       "min_price": 3059,
       "max_price": 3119,
       "modal_price": 3098,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Belagavi",
@@ -6947,7 +8569,9 @@
       "min_price": 8409,
       "max_price": 8409,
       "modal_price": 8409,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Haveri",
@@ -6961,7 +8585,9 @@
       "min_price": 3050,
       "max_price": 3250,
       "modal_price": 3150,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Haveri",
@@ -6975,7 +8601,9 @@
       "min_price": 3648,
       "max_price": 4000,
       "modal_price": 3824,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Haveri",
@@ -6989,7 +8617,9 @@
       "min_price": 600,
       "max_price": 1700,
       "modal_price": 1200,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -7003,7 +8633,9 @@
       "min_price": 3060,
       "max_price": 3060,
       "modal_price": 3060,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -7017,7 +8649,9 @@
       "min_price": 8700,
       "max_price": 8700,
       "modal_price": 8700,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -7031,7 +8665,9 @@
       "min_price": 17000,
       "max_price": 17400,
       "modal_price": 17200,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -7045,7 +8681,9 @@
       "min_price": 2800,
       "max_price": 3140,
       "modal_price": 3109,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Gadag",
@@ -7059,7 +8697,9 @@
       "min_price": 8860,
       "max_price": 9402,
       "modal_price": 9232,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Shivamogga",
@@ -7073,7 +8713,9 @@
       "min_price": 20530,
       "max_price": 41834,
       "modal_price": 22896,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Shivamogga",
@@ -7087,7 +8729,9 @@
       "min_price": 2900,
       "max_price": 3100,
       "modal_price": 3047,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Shivamogga",
@@ -7101,7 +8745,9 @@
       "min_price": 3550,
       "max_price": 3950,
       "modal_price": 3627,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Raichur",
@@ -7115,7 +8761,9 @@
       "min_price": 8800,
       "max_price": 9425,
       "modal_price": 9000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Raichur",
@@ -7129,7 +8777,9 @@
       "min_price": 3100,
       "max_price": 3150,
       "modal_price": 3100,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Raichur",
@@ -7143,7 +8793,9 @@
       "min_price": 2800,
       "max_price": 2800,
       "modal_price": 2800,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Raichur",
@@ -7157,7 +8809,9 @@
       "min_price": 2850,
       "max_price": 4510,
       "modal_price": 3710,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Uttara Kannada",
@@ -7171,7 +8825,9 @@
       "min_price": 33219,
       "max_price": 36699,
       "modal_price": 35537,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Uttara Kannada",
@@ -7185,7 +8841,9 @@
       "min_price": 19786,
       "max_price": 27319,
       "modal_price": 25214,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Uttara Kannada",
@@ -7199,7 +8857,9 @@
       "min_price": 35349,
       "max_price": 41690,
       "modal_price": 38946,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Uttara Kannada",
@@ -7213,7 +8873,9 @@
       "min_price": 13199,
       "max_price": 28399,
       "modal_price": 23039,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Uttara Kannada",
@@ -7227,7 +8889,9 @@
       "min_price": 38500,
       "max_price": 42460,
       "modal_price": 39972,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Uttara Kannada",
@@ -7241,7 +8905,9 @@
       "min_price": 4602,
       "max_price": 5921,
       "modal_price": 4850,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Uttara Kannada",
@@ -7255,7 +8921,9 @@
       "min_price": 71899,
       "max_price": 73389,
       "modal_price": 72592,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kodagu",
@@ -7269,7 +8937,9 @@
       "min_price": 1500,
       "max_price": 1666,
       "modal_price": 1500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kodagu",
@@ -7283,7 +8953,9 @@
       "min_price": 40000,
       "max_price": 40000,
       "modal_price": 40000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kodagu",
@@ -7297,7 +8969,9 @@
       "min_price": 3200,
       "max_price": 3200,
       "modal_price": 3200,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Kolar",
@@ -7311,7 +8985,9 @@
       "min_price": 800,
       "max_price": 1666,
       "modal_price": 867,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Vijayapura",
@@ -7325,7 +9001,9 @@
       "min_price": 5009,
       "max_price": 9719,
       "modal_price": 9554,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Vijayapura",
@@ -7339,7 +9017,9 @@
       "min_price": 8561,
       "max_price": 10311,
       "modal_price": 9958,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Shivamogga",
@@ -7353,7 +9033,9 @@
       "min_price": 40009,
       "max_price": 53599,
       "modal_price": 52419,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Shivamogga",
@@ -7367,7 +9049,9 @@
       "min_price": 36699,
       "max_price": 44719,
       "modal_price": 43711,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Shivamogga",
@@ -7381,7 +9065,9 @@
       "min_price": 24299,
       "max_price": 32011,
       "modal_price": 30199,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Shivamogga",
@@ -7395,7 +9081,9 @@
       "min_price": 36699,
       "max_price": 45219,
       "modal_price": 44399,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Shivamogga",
@@ -7409,7 +9097,9 @@
       "min_price": 53199,
       "max_price": 86300,
       "modal_price": 71499,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Udupi",
@@ -7423,7 +9113,9 @@
       "min_price": 1400,
       "max_price": 5000,
       "modal_price": 2200,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Udupi",
@@ -7437,7 +9129,9 @@
       "min_price": 3000,
       "max_price": 3200,
       "modal_price": 3100,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Udupi",
@@ -7451,7 +9145,9 @@
       "min_price": 1100,
       "max_price": 1300,
       "modal_price": 1200,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Udupi",
@@ -7465,7 +9161,9 @@
       "min_price": 2800,
       "max_price": 3000,
       "modal_price": 2900,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Vijayapura",
@@ -7479,7 +9177,9 @@
       "min_price": 2947,
       "max_price": 2947,
       "modal_price": 2947,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Vijayapura",
@@ -7493,7 +9193,9 @@
       "min_price": 6682,
       "max_price": 6682,
       "modal_price": 6682,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Vijayapura",
@@ -7507,7 +9209,9 @@
       "min_price": 7082,
       "max_price": 9744,
       "modal_price": 9493,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Vijayapura",
@@ -7521,7 +9225,9 @@
       "min_price": 1500,
       "max_price": 38200,
       "modal_price": 24500,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Vijayapura",
@@ -7535,7 +9241,9 @@
       "min_price": 2733,
       "max_price": 3059,
       "modal_price": 2873,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Vijayapura",
@@ -7549,7 +9257,9 @@
       "min_price": 7288,
       "max_price": 7288,
       "modal_price": 7288,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Vijayapura",
@@ -7563,7 +9273,9 @@
       "min_price": 2946,
       "max_price": 9800,
       "modal_price": 9662,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Vijayapura",
@@ -7577,7 +9289,9 @@
       "min_price": 3456,
       "max_price": 3760,
       "modal_price": 3608,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Mysuru",
@@ -7591,7 +9305,9 @@
       "min_price": 1383,
       "max_price": 1383,
       "modal_price": 1383,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Mysuru",
@@ -7605,7 +9321,9 @@
       "min_price": 20000,
       "max_price": 20000,
       "modal_price": 20000,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Mysuru",
@@ -7619,7 +9337,9 @@
       "min_price": 1383,
       "max_price": 1383,
       "modal_price": 1383,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Mysuru",
@@ -7633,7 +9353,9 @@
       "min_price": 16200,
       "max_price": 16200,
       "modal_price": 16200,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Mysuru",
@@ -7647,7 +9369,9 @@
       "min_price": 2000,
       "max_price": 2500,
       "modal_price": 2200,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Mysuru",
@@ -7661,7 +9385,9 @@
       "min_price": 2800,
       "max_price": 2800,
       "modal_price": 2800,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Mysuru",
@@ -7675,7 +9401,9 @@
       "min_price": 1660,
       "max_price": 1660,
       "modal_price": 1660,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Uttara Kannada",
@@ -7689,7 +9417,9 @@
       "min_price": 3448,
       "max_price": 3448,
       "modal_price": 3448,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     },
     {
       "district": "Uttara Kannada",
@@ -7703,7 +9433,9 @@
       "min_price": 2750,
       "max_price": 2750,
       "modal_price": 2750,
-      "report_date": "05/12/2026"
+      "report_date": "05/12/2026",
+      "is_today": false,
+      "price_source": "last_report"
     }
   ]
 }

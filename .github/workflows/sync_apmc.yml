@@ -1,0 +1,44 @@
+name: Sync Daily Karnataka APMC Prices
+
+on:
+  schedule:
+    # Runs 3 times daily in IST morning (10:00 AM), afternoon (2:00 PM), and evening (7:00 PM)
+    - cron: '30 4,8,13 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-apmc:
+    name: Update Daily KRAMA APMC Caches
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install minimal HTTP dependency
+        run: pip install requests urllib3
+
+      - name: Sync Krishi Marata Vahini APMC Rates
+        run: python scripts/sync_apmc.py
+
+      - name: Commit updated APMC caches if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add krama_daily_cache.json krama_market_daily_cache.json
+          if git diff --cached --quiet; then
+            echo "No APMC price changes to commit."
+          else
+            git commit -m "chore: daily Karnataka APMC mandi price update [skip ci]"
+            git push
+          fi
