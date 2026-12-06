@@ -1361,6 +1361,173 @@ div.st-key-kn_home_tiles div[data-testid="stVerticalBlockBorderWrapper"] > div:f
   animation: knGrowPulse 0.9s ease-in-out infinite;
 }
 
+/* Universal Interactive Micro-Animations (Clicks, Searches, Tabs, Dropdowns, Sliders) */
+@keyframes knPopReveal {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes knSearchLens {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  45% { transform: scale(1.16) rotate(-10deg); }
+  75% { transform: scale(1.08) rotate(8deg); }
+}
+@keyframes knPulseHalo {
+  0% { box-shadow: 0 0 0 0 rgba(46, 125, 50, 0.32); }
+  100% { box-shadow: 0 0 0 10px rgba(46, 125, 50, 0); }
+}
+
+/* Click press & glow on all buttons, links, and sidebar controls */
+.stButton > button:active,
+.stDownloadButton > button:active,
+[data-testid="stLinkButton"] > a:active,
+[data-testid="stPageLink-NavLink"]:active,
+[data-testid="stSidebarNavLink"]:active,
+div.st-key-kd_side_home_pill a:active {
+  transform: scale(0.965) !important;
+  box-shadow: 0 0 0 5px rgba(46, 125, 50, 0.22) !important;
+  transition: transform 80ms ease, box-shadow 180ms ease !important;
+}
+.stButton > button:focus-visible,
+[data-testid="stPageLink-NavLink"]:focus-visible {
+  outline: 3px solid var(--sky-blue) !important;
+  outline-offset: 2px !important;
+}
+
+/* Home tile tactile press & smooth transition */
+div.st-key-kn_home_tiles div[data-testid="stVerticalBlockBorderWrapper"] > div:active {
+  transform: scale(0.985) !important;
+  transition: transform 90ms ease !important;
+}
+
+/* Search bars & text inputs: smooth glow expansion on typing/searching */
+div[data-baseweb="input"] > div,
+div[data-baseweb="select"] > div {
+  transition: border-color 180ms ease, box-shadow 200ms ease, transform 180ms ease !important;
+}
+div[data-baseweb="input"] > div:focus-within,
+div[data-baseweb="select"] > div:focus-within {
+  border-color: var(--leaf-green) !important;
+  box-shadow: 0 0 0 4px rgba(41, 182, 246, 0.22) !important;
+  transform: translateY(-1px);
+}
+div[data-baseweb="select"] svg {
+  transition: transform 200ms ease !important;
+}
+div[data-baseweb="select"] [aria-expanded="true"] svg {
+  transform: rotate(180deg) !important;
+}
+
+/* Dropdown popovers & search result items */
+div[data-baseweb="popover"],
+ul[role="listbox"] {
+  animation: knPopReveal 170ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+  transform-origin: top center;
+}
+li[role="option"] {
+  transition: background-color 140ms ease, padding-left 140ms ease !important;
+}
+li[role="option"]:hover {
+  padding-left: 18px !important;
+}
+
+/* Tabs & tab panel transitions */
+button[data-baseweb="tab"] {
+  transition: transform 150ms ease, background-color 180ms ease, color 180ms ease !important;
+}
+button[data-baseweb="tab"]:active {
+  transform: scale(0.96) !important;
+}
+div[role="tabpanel"] {
+  animation: kdFadeSlideUp 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Expanders, checkboxes, radios, sliders, number steppers */
+details[data-testid="stExpander"] {
+  transition: box-shadow 200ms ease, border-color 200ms ease !important;
+}
+details[data-testid="stExpander"] summary {
+  transition: background-color 160ms ease !important;
+}
+details[data-testid="stExpander"] summary:active {
+  transform: scale(0.99);
+}
+details[data-testid="stExpander"][open] > div {
+  animation: kdFadeSlideUp 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+[data-testid="stCheckbox"] label,
+[data-testid="stRadio"] label {
+  transition: transform 130ms ease, background-color 150ms ease !important;
+}
+[data-testid="stCheckbox"] label:active,
+[data-testid="stRadio"] label:active {
+  transform: scale(0.97) !important;
+}
+[data-testid="stSlider"] [role="slider"] {
+  transition: transform 150ms ease, box-shadow 150ms ease !important;
+}
+[data-testid="stSlider"] [role="slider"]:hover,
+[data-testid="stSlider"] [role="slider"]:active {
+  transform: scale(1.22) !important;
+  box-shadow: 0 0 0 6px rgba(46, 125, 50, 0.24) !important;
+}
+button[data-testid="stNumberInputStepDown"],
+button[data-testid="stNumberInputStepUp"] {
+  transition: transform 100ms ease, background-color 150ms ease !important;
+}
+button[data-testid="stNumberInputStepDown"]:active,
+button[data-testid="stNumberInputStepUp"]:active {
+  transform: scale(0.88) !important;
+}
+
+/* Upload dropzone, alerts, tables, weather cards, search pill */
+[data-testid="stFileUploaderDropzone"] {
+  transition: border-color 200ms ease, background-color 200ms ease, transform 200ms ease !important;
+}
+[data-testid="stFileUploaderDropzone"]:hover {
+  border-color: var(--leaf-green) !important;
+  transform: translateY(-2px);
+}
+[data-testid="stAlert"],
+.kn-diag-card,
+.kn-rx-slip,
+.kn-wx-hero,
+.kn-wx-precaution,
+.kn-verdict-box {
+  animation: kdFadeSlideUp 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.kn-wx-day {
+  transition: transform 200ms ease, box-shadow 200ms ease !important;
+  animation: kdFadeSlideUp 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.kn-wx-day:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: var(--kd-shadow-md);
+}
+[data-testid="stTable"] tbody tr {
+  transition: background-color 140ms ease;
+}
+[data-testid="stTable"] tbody tr:hover td {
+  background-color: #E8F5E9 !important;
+}
+.kn-search-hit-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--kd-primary-light);
+  color: var(--kd-primary);
+  border: 1.5px solid var(--leaf-green);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  margin: 6px 0 10px 0;
+  animation: kdFadeSlideUp 240ms ease, knPulseHalo 650ms ease-out 1;
+}
+.kn-search-lens {
+  display: inline-block;
+  animation: knSearchLens 1.1s ease-in-out 1;
+}
+
 /* Universal Copyright Footer */
 .kn-global-footer {
   margin-top: 24px;
@@ -1426,6 +1593,17 @@ def render_footer(developer_name="Abhishek Hitabutti"):
         footer_text = f"© 2026 {developer_name}. All rights reserved."
     st.markdown(
         f'<div class="kn-global-footer">{escape(footer_text)}</div>',
+        unsafe_allow_html=True,
+    )
+
+
+def render_search_badge(label_text: str):
+    """Animated pill badge highlighting live search & filter results."""
+    st.markdown(
+        f'<div class="kn-search-hit-badge" aria-live="polite">'
+        f'<span class="kn-search-lens" aria-hidden="true">🔍</span>'
+        f'<span>{escape(label_text)}</span>'
+        f'</div>',
         unsafe_allow_html=True,
     )
 

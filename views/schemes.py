@@ -295,6 +295,7 @@ with tab1:
     ticks = [st.checkbox(d, key=f"{s['slug']}_doc_{i}") for i, d in enumerate(s["documents"])]
     if all(ticks):
         success_msg = "ಎಲ್ಲ ದಾಖಲೆಗಳು ಸಿದ್ಧವಾಗಿವೆ. ನೀವು ಈಗ ಸುಲಭವಾಗಿ ಅರ್ಜಿ ಸಲ್ಲಿಸಬಹುದು." if is_kn else "All documents ready. You can go and apply."
+        ui.render_success_check(success_msg)
         st.success(f"✅ {success_msg}")
 
     steps_title = "ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ಹಂತಗಳು" if is_kn else "How to apply"

@@ -18,7 +18,7 @@ st.set_page_config(
     page_icon="🌾",
     initial_sidebar_state="expanded"
 )
-if not hasattr(ui, "apply_styles") or not hasattr(ui, "render_footer"):
+if not hasattr(ui, "apply_styles") or not hasattr(ui, "render_footer") or not hasattr(ui, "render_search_badge"):
     import importlib
     try:
         ui = importlib.reload(ui)

@@ -208,13 +208,12 @@ with tab_krama:
         data_list=krama_data
     ) if kmv else []
 
-    st.markdown(
-        f"**📊 {len(filtered_krama)} " +
-        (f"ಕೃಷಿ ಉತ್ಪನ್ನ ತಳಿಗಳ ದರ ಲಭ್ಯವಿದೆ (ದಿನಾಂಕ: {rep_date} · {mkts_count} ಎಪಿಎಂಸಿಗಳು):"
-         if is_kn else
-         f"Crop Varieties Found (Date: {rep_date} · {mkts_count} APMC Yards):") +
-        "**"
+    res_lbl = (
+        f"{len(filtered_krama)} ಕೃಷಿ ಉತ್ಪನ್ನ ತಳಿಗಳ ದರ ಲಭ್ಯವಿದೆ ({rep_date} · {mkts_count} ಎಪಿಎಂಸಿಗಳು)"
+        if is_kn else
+        f"{len(filtered_krama)} Crop Varieties Found ({rep_date} · {mkts_count} APMC Yards)"
     )
+    ui.render_search_badge(res_lbl)
 
     if not filtered_krama:
         st.warning(

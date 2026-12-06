@@ -214,7 +214,9 @@ if advice:
     if advice["inputs"] != values:
         st.info(t("You changed the values. Press the button again to update the advice."))
     best, best_p = advice["top"][0]
-    st.success(t("Best match: {crop} ({conf} confidence)", crop=best.upper() if i18n.current_lang() == "en" else i18n.crop(best), conf=f"{best_p:.0%}"))
+    best_msg = t("Best match: {crop} ({conf} confidence)", crop=best.upper() if i18n.current_lang() == "en" else i18n.crop(best), conf=f"{best_p:.0%}")
+    ui.render_success_check(best_msg)
+    st.success(best_msg)
     st.dataframe(
         pd.DataFrame({
             t("Rank"): [1, 2, 3],
