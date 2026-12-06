@@ -119,7 +119,7 @@ def generate_leaflet_map_html(
         body {{ margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }}
         #map {{ height: 470px; width: 100%; border-radius: 12px; }}
         .leaflet-popup-content-wrapper {{ border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.25); }}
-        .popup-box {{ padding: 4px; font-size: 13px; line-height: 1.4; }}
+        .popup-box {{ padding: 4px; font-size: 13px; line-height: 1.4; color: #1B1B1B; }}
         .popup-title {{ font-weight: bold; font-size: 14px; margin-bottom: 4px; }}
         .badge-tag {{ display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: bold; color: #fff; }}
         .nav-btn {{ display: inline-block; margin-top: 6px; padding: 5px 10px; border-radius: 4px; color: #fff; text-decoration: none; font-weight: bold; font-size: 12px; }}
@@ -267,11 +267,9 @@ except Exception:
     pass
 
 # --- LOCATION MODE SELECTION ---
-st.subheader(
-    "📍 1. ಜಮೀನಿನ ಸ್ಥಳ ಆಯ್ಕೆ ವಿಧಾನ {Choose Location Method}"
-    if is_kn
-    else "📍 1. Choose Location Input Method"
-)
+bw_step_slot = st.empty()
+bw_step_slot.progress(50, text=i18n.t("Step 1: Choose Location Mode"))
+st.subheader(i18n.t("Step 1: Choose Location Mode"))
 
 mode_labels = {
     "gps": "📡 ಮೊಬೈಲ್ ಲೈವ್ ಜಿಪಿಎಸ್ {Real-Time Mobile GPS}" if is_kn else "📡 Real-Time Mobile GPS (Farmer On-Site)",
@@ -537,6 +535,7 @@ with c_farm:
     )
 
 if is_ready_to_analyze:
+    bw_step_slot.progress(100, text=i18n.t("Step 3: Results & Borewell Map"))
     # --- RUN HYDROGEOLOGICAL & BOREWELL CALCULATION ---
     res = borewell_model.calculate_borewell_feasibility(
         district=detected_district,
@@ -635,6 +634,9 @@ if is_ready_to_analyze:
                         f"Depth to water: **{wris_live['water_depth_m']}m** ({wris_live['dataTime']})"
                     )
                 )
+
+    # --- A5: WATER-DROP CIRCULAR PROBABILITY GAUGE ---
+    ui.render_water_gauge(res["final_prob"], i18n.t("Estimated Water Success"))
 
     # --- 4 KEY STATS ROW ---
     col_m1, col_m2, col_m3, col_m4 = st.columns(4)
@@ -864,10 +866,4 @@ if is_ready_to_analyze:
 
 # --- FEEDBACK & FOOTER ---
 ui.feedback_box()
-st.markdown("---")
-footer_str = (
-    "© 2026 ಅಭಿಷೇಕ್ ಹಿಟಬುತ್ತಿ. ಎಲ್ಲ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ."
-    if is_kn
-    else "© 2026 Abhishek Hitabutti. All rights reserved."
-)
-st.caption(footer_str)
+ui.render_footer("Abhishek Hitabutti")

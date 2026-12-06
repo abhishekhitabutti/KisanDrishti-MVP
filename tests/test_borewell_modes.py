@@ -233,3 +233,15 @@ def test_backend_borewell_advisory_handler():
     assert len(resp.candidate_points) == 3
     assert resp.final_prob >= 18
 
+
+def test_calculate_borewell_feasibility_without_prepassed_isro_data():
+    res = borewell_model.calculate_borewell_feasibility(
+        district="Belagavi",
+        custom_lat=15.85,
+        custom_lon=74.50,
+        location_mode="coords",
+        use_isro_bhuvan=False,
+    )
+    assert res["district"] == "Belagavi"
+    assert len(res["exact_points"]) == 3
+

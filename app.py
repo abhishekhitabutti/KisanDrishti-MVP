@@ -13,19 +13,18 @@ import i18n
 import ui
 from i18n import t
 
-logo_file = Path(ROOT_DIR) / "images" / "krushinudi_logo.jpg"
 st.set_page_config(
     page_title="KrushiNudi",
-    page_icon=str(logo_file) if logo_file.exists() else "🌾",
+    page_icon="🌾",
     initial_sidebar_state="expanded"
 )
-ui.inject_css()
-
-if logo_file.exists():
+if not hasattr(ui, "apply_styles") or not hasattr(ui, "render_footer"):
+    import importlib
     try:
-        st.logo(str(logo_file), icon_image=str(logo_file))
+        ui = importlib.reload(ui)
     except Exception:
         pass
+(ui.apply_styles if hasattr(ui, "apply_styles") else ui.inject_css)()
 
 
 # Security Gate: Completely DEACTIVATED.
@@ -66,8 +65,13 @@ page = st.navigation(pages)
 
 if page.url_path != "":
     is_kn_nav = (i18n.current_lang() == "kn")
-    home_back_lbl = "← ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ {Home}" if is_kn_nav else "← Back to Home"
+    home_back_lbl = "← ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ (Back to Home)" if is_kn_nav else "← Back to Home"
     home_pill_lbl = "← ಮುಖಪುಟ" if is_kn_nav else "← Home"
+    with st.container():
+        try:
+            st.page_link("views/home.py", label=home_back_lbl, icon="🏠")
+        except Exception:
+            pass
     with st.sidebar:
         try:
             st.page_link("views/home.py", label=home_back_lbl, icon="🏠", width="stretch")

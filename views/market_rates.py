@@ -20,6 +20,7 @@ if str(ROOT_DIR) not in sys.path:
 
 import pandas as pd
 import streamlit as st
+import streamlit.components.v1 as components
 
 from districts import DISTRICTS, DISTRICTS_KN
 import i18n
@@ -194,7 +195,7 @@ with tab_krama:
         sel_krama_sort = st.selectbox(
             "ವಿಂಗಡಿಸಿ {Sort By}:" if is_kn else "Sort By:",
             list(sort_opts.keys()),
-            format_func=lambda k: sort_opts[k],
+            format_func=lambda k: sort_opts.get(k, str(k)),
             key="krama_sort_by"
         )
 
@@ -412,7 +413,7 @@ with tab_district:
         sel_dist_sort = st.selectbox(
             "ವಿಂಗಡಿಸಿ {Sort}:" if is_kn else "Sort By:",
             list(dist_sort_opts.keys()),
-            format_func=lambda k: dist_sort_opts[k],
+            format_func=lambda k: dist_sort_opts.get(k, str(k)),
             key="dist_apmc_sort",
         )
 
@@ -549,7 +550,37 @@ with tab_rates:
         with st.container(border=True):
             trend_icon = "📈" if crop_data["trend"] == "up" else ("📉" if crop_data["trend"] == "down" else "⚖️")
             st.markdown(f"**{trend_icon} " + ("ಇಂದಿನ ಸರಾಸರಿ ದರ {Modal}" if is_kn else "Today's Modal Rate") + "**")
-            st.markdown(f"<div class='kn-price-primary'>₹{crop_data['today_modal']:,}</div>", unsafe_allow_html=True)
+            if crop_data["trend"] == "up":
+                dir_badge = f"<span class='kn-trend-up'>▲ {escape(i18n.t('Rose'))}</span>"
+            elif crop_data["trend"] == "down":
+                dir_badge = f"<span class='kn-trend-down'>▼ {escape(i18n.t('Fell'))}</span>"
+            else:
+                dir_badge = f"<span class='kn-amber-badge'>● {escape(i18n.t('Steady'))}</span>"
+            st.markdown(f"<div class='kn-price-primary'>₹{crop_data['today_modal']:,}</div> {dir_badge}", unsafe_allow_html=True)
+            cu_val_clr = "#86EFAC" if ui.current_theme() == "dark" else "#1B5E20"
+            cu_unit_clr = "#CBE4D1" if ui.current_theme() == "dark" else "#4E342E"
+            components.html(
+                f"""
+                <div style="font-family:'Poppins',sans-serif;font-weight:800;font-size:16px;color:{cu_val_clr};">
+                  <span id="cu">₹0</span> <small style="font-weight:600;color:{cu_unit_clr};">{crop_data['unit']}</small>
+                </div>
+                <script>
+                  (function(){{
+                    var el=document.getElementById('cu'), target={int(crop_data['today_modal'])};
+                    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){{ el.textContent='₹'+target.toLocaleString(); return; }}
+                    var start=null, dur=800;
+                    function step(ts){{
+                      if(!start) start=ts;
+                      var p=Math.min(1,(ts-start)/dur);
+                      el.textContent='₹'+Math.round(target*p).toLocaleString();
+                      if(p<1) requestAnimationFrame(step);
+                    }}
+                    requestAnimationFrame(step);
+                  }})();
+                </script>
+                """,
+                height=34,
+            )
             st.caption(f"{crop_data['unit']} · {crop_data['pct_change']} " + ("ಹಿಂದಿನ ವಾರಕ್ಕಿಂತ" if is_kn else "vs last week"))
 
     with k2:
@@ -558,7 +589,7 @@ with tab_rates:
             st.markdown(f"<div class='kn-price-muted'>₹{crop_data['avg_30d']:,}</div>", unsafe_allow_html=True)
             diff_avg = crop_data['today_modal'] - crop_data['avg_30d']
             diff_sign = "+" if diff_avg >= 0 else ""
-            diff_color = "#2E7D32" if diff_avg >= 0 else "#C62828"
+            diff_color = "var(--kd-primary)" if diff_avg >= 0 else "var(--kd-red-text)"
             st.markdown(f"<span style='color:{diff_color}; font-size:0.82rem; font-weight:600;'>{diff_sign}₹{diff_avg:,} " + ("ಸರಾಸರಿಗಿಂತ" if is_kn else "vs average") + "</span>", unsafe_allow_html=True)
 
     with k3:
@@ -570,7 +601,7 @@ with tab_rates:
             if msp_val > 0:
                 diff_msp = crop_data['today_modal'] - msp_val
                 sign_msp = "+" if diff_msp >= 0 else ""
-                col_msp = "#2E7D32" if diff_msp >= 0 else "#C62828"
+                col_msp = "var(--kd-primary)" if diff_msp >= 0 else "var(--kd-red-text)"
                 lbl_msp = "MSP ಗಿಂತ ಹೆಚ್ಚು" if diff_msp >= 0 else "MSP ಗಿಂತ ಕಡಿಮೆ!"
                 st.markdown(f"<span style='color:{col_msp}; font-size:0.82rem; font-weight:600;'>{sign_msp}₹{abs(diff_msp):,} {lbl_msp}</span>", unsafe_allow_html=True)
             else:
@@ -594,8 +625,8 @@ with tab_rates:
     msp_val = crop_data["msp"] if crop_data["msp"] > 0 else None
 
     msp_pill = f"""
-        <span style="background:#E3F2FD; color:#1565C0; border:1px solid #BBDEFB; padding:3px 10px; border-radius:14px; display:inline-flex; align-items:center; gap:6px;">
-            <span style="display:inline-block; width:10px; height:10px; background:#1565C0; border-radius:50%;"></span>
+        <span style="background:var(--kd-surface-blue); color:var(--kd-blue-text); border:1px solid var(--kd-border); padding:3px 10px; border-radius:14px; display:inline-flex; align-items:center; gap:6px;">
+            <span style="display:inline-block; width:10px; height:10px; background:#0284C7; border-radius:50%;"></span>
             {col_msp_lbl}: <b>₹{msp_val:,}</b>
         </span>
     """ if msp_val else ""
@@ -603,15 +634,15 @@ with tab_rates:
     st.markdown(
         f"""
         <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; font-size:0.83rem; font-weight:600;">
-            <span style="background:#E8F5E9; color:#1B5E20; border:1px solid #C8E6C9; padding:3px 10px; border-radius:14px; display:inline-flex; align-items:center; gap:6px;">
+            <span style="background:var(--kd-primary-light); color:var(--kd-primary); border:1px solid var(--kd-border); padding:3px 10px; border-radius:14px; display:inline-flex; align-items:center; gap:6px;">
                 <span style="display:inline-block; width:10px; height:10px; background:#2E7D32; border-radius:50%;"></span>
                 {col_act_lbl} (ಹಸಿರು ಗೆರೆ)
             </span>
-            <span style="background:#FFF3E0; color:#E65100; border:1px solid #FFE0B2; padding:3px 10px; border-radius:14px; display:inline-flex; align-items:center; gap:6px;">
+            <span style="background:var(--kd-surface-amber); color:var(--kd-text); border:1px solid var(--kd-amber-border); padding:3px 10px; border-radius:14px; display:inline-flex; align-items:center; gap:6px;">
                 <span style="display:inline-block; width:10px; height:10px; background:#E65100; border-radius:50%;"></span>
                 {col_fc_lbl} (ಕಿತ್ತಳೆ ಗೆರೆ)
             </span>
-            <span style="background:#ECEFF1; color:#37474F; border:1px solid #CFD8DC; padding:3px 10px; border-radius:14px; display:inline-flex; align-items:center; gap:6px;">
+            <span style="background:var(--kd-pill-bg); color:var(--kd-pill-text); border:1px solid var(--kd-border); padding:3px 10px; border-radius:14px; display:inline-flex; align-items:center; gap:6px;">
                 <span style="display:inline-block; width:10px; height:10px; background:#78909C; border-radius:50%;"></span>
                 {col_avg_lbl}: <b>₹{avg_val:,}</b>
             </span>
@@ -993,5 +1024,5 @@ with tab_guide:
                 "⚠️ **e-NAM Guarantee:** Transparent electronic bids ensure payment settles within 24 hours into your bank."
             )
 
-st.markdown("---")
-st.caption("© 2026 KrushiNudi · Abhishek Hitabutti. APMC Mandi Rates & Farmer Selling Hub. All rights reserved.")
+ui.feedback_box()
+ui.render_footer("Abhishek Hitabutti")

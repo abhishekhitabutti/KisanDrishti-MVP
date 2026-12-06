@@ -3,9 +3,12 @@ Live forecast from Open-Meteo with automated agricultural hazard flags.
 Fully localized in pure Kannada and English.
 """
 import json
+import ssl
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from html import escape
 import sys
 from pathlib import Path
 
@@ -190,8 +193,18 @@ def fetch_forecast(lat, lon):
         "forecast_days": 7,
     }
     url = "https://api.open-meteo.com/v1/forecast?" + urllib.parse.urlencode(params)
-    with urllib.request.urlopen(url, timeout=15) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(url, timeout=15) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.URLError as err:
+        reason = getattr(err, "reason", None)
+        if isinstance(reason, ssl.SSLError) or "CERTIFICATE_VERIFY_FAILED" in str(err):
+            import certifi
+            ctx = ssl.create_default_context(cafile=certifi.where())
+            with urllib.request.urlopen(url, timeout=15, context=ctx) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+        else:
+            raise
     daily = pd.DataFrame(data["daily"]).rename(columns={
         "time": "date", "temperature_2m_max": "tmax", "temperature_2m_min": "tmin",
         "precipitation_sum": "rain", "wind_gusts_10m_max": "gust"})
@@ -282,7 +295,7 @@ if daily is not None:
                         📍 {district_display}, Karnataka
                     </div>
                     <div style="display: flex; align-items: center; gap: 14px;">
-                        <span style="font-size: 3rem;">{weather_icon}</span>
+                        <span class="kn-wx-float" style="font-size: 3rem;">{weather_icon}</span>
                         <div>
                             <span class="kn-wx-hero-temp">{tmax0}°C</span>
                             <div style="font-size: 1rem; font-weight: 600; color: var(--kd-primary); margin-top: 2px;">{condition}</div>
@@ -345,7 +358,7 @@ if daily is not None:
                 <div class="kn-wx-day {'kn-wx-day--rain' if d_rain >= 2.5 else 'kn-wx-day--clear'}" style="margin-bottom: 12px;">
                     <div class="kn-wx-day-title">{d_day}</div>
                     <div class="kn-wx-day-meta" style="margin-bottom: 4px;">{d_date}</div>
-                    <div style="font-size: 1.6rem; margin: 2px 0;">{d_icon}</div>
+                    <div class="kn-wx-float" style="font-size: 1.6rem; margin: 2px 0;">{d_icon}</div>
                     <div class="kn-wx-day-temp">{d_tmax}°</div>
                     <div class="kn-wx-day-meta">{d_tmin}°</div>
                     <div style="font-size: 0.72rem; color: {'var(--kd-red-text)' if d_rain >= 2.5 else 'var(--kd-primary-mid)'}; font-weight: 700; margin-top: 4px;">
@@ -360,8 +373,19 @@ if daily is not None:
 
     st.subheader("ಮುಂದಿನ 3 ದಿನಗಳ ಮುನ್ಸೂಚನೆ" if is_kn else "Next 3 days")
     if found:
+        severe_keys = {"Heavy rain", "Strong wind", "Heat"}
         for hazard, days in found.items():
             h_name = HAZARD_NAMES_KN.get(hazard, hazard) if is_kn else hazard
+            if hazard in severe_keys:
+                st.markdown(
+                    f'<div class="kn-severe-alert">🚨 {escape(h_name)}: {escape(", ".join(days))}</div>',
+                    unsafe_allow_html=True,
+                )
+            else:
+                st.markdown(
+                    f'<span class="kn-amber-badge">⚠️ {escape(h_name)}: {escape(", ".join(days))}</span>',
+                    unsafe_allow_html=True,
+                )
             st.warning(f"⚠️ **{h_name}**: {', '.join(days)}")
     else:
         st.success("ಮುಂದಿನ 3 ದಿನಗಳಲ್ಲಿ ಯಾವುದೇ ಗಂಭೀರ ಹವಾಮಾನ ಅಪಾಯವಿಲ್ಲ." if is_kn else "No major weather hazard in the next 3 days in this forecast.")
@@ -440,5 +464,4 @@ else:
     )
 
 ui.feedback_box()
-st.markdown("---")
-st.caption("© 2026 ಅಭಿಷೇಕ್ ಹಿಟಬುತ್ತಿ. ಕೃಷಿನುಡಿ {KrushiNudi} · ಸ್ಮಾರ್ಟ್ ಕೃಷಿ ಸಲಹೆಗಾರ {Smart Farm Advisory}. ಎಲ್ಲ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ." if is_kn else "© 2026 Abhishek Hitabutti. All rights reserved. Copying or reuse of this app without permission is prohibited.")
+ui.render_footer("Abhishek Hitabutti")

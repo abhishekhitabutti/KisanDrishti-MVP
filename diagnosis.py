@@ -159,8 +159,18 @@ def _post_json(url, payload, headers):
         headers={"content-type": "application/json", **headers},
     )
     try:
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            return json.loads(resp.read().decode("utf-8"))
+        try:
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.URLError as err:
+            import ssl
+            reason = getattr(err, "reason", None)
+            if isinstance(reason, ssl.SSLError) or "CERTIFICATE_VERIFY_FAILED" in str(err):
+                import certifi
+                ctx = ssl.create_default_context(cafile=certifi.where())
+                with urllib.request.urlopen(req, timeout=10, context=ctx) as resp:
+                    return json.loads(resp.read().decode("utf-8"))
+            raise
     except urllib.error.HTTPError as exc:
         if exc.code in (401, 403):
             raise AnalysisError("Photo analysis is not set up correctly (the access key was rejected).") from exc

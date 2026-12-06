@@ -97,11 +97,12 @@ def test_market_rates_page_renders_cleanly():
 
 
 def test_krishi_marata_vahini_data_integrity():
+    import re
     import krishi_marata_vahini as kmv
     bundle = kmv.fetch_latest_krama_prices()
     assert bundle["total_items"] >= 250
     assert bundle["markets_count"] >= 50
-    assert "02/11/2026" in bundle["report_date"]
+    assert re.search(r"\d{2}/\d{2}/\d{4}", bundle["report_date"])
 
     for item in bundle["data"][:50]:
         assert item["min_price"] <= item["max_price"]

@@ -3,6 +3,8 @@
 Forecast data comes from Open-Meteo (free, no key). The thresholds are simple rules, not IMD limits.
 """
 import json
+import ssl
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -20,8 +22,18 @@ def fetch_daily(lat, lon):
     url = "https://api.open-meteo.com/v1/forecast?" + urllib.parse.urlencode(params)
     req = urllib.request.Request(url, headers={"User-Agent": "KisanDrishti/1.0 (Agriculture MVP)"})
     try:
-        with urllib.request.urlopen(req, timeout=5) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
+        try:
+            with urllib.request.urlopen(req, timeout=5) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+        except urllib.error.URLError as err:
+            reason = getattr(err, "reason", None)
+            if isinstance(reason, ssl.SSLError) or "CERTIFICATE_VERIFY_FAILED" in str(err):
+                import certifi
+                ctx = ssl.create_default_context(cafile=certifi.where())
+                with urllib.request.urlopen(req, timeout=5, context=ctx) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+            else:
+                raise
         daily = pd.DataFrame(data["daily"]).rename(columns={"precipitation_sum": "rain", "wind_gusts_10m_max": "gust"})
         return daily
     except Exception:

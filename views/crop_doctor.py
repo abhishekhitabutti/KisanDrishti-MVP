@@ -535,6 +535,7 @@ with tab_photo:
     uploaded_files = []
     camera = None
     if source == "upload":
+        st.markdown(f"#### 📤 {t('Upload photo of crop')}")
         uploaded_files = st.file_uploader(
             "ಬೆಳೆಯ ಫೋಟೋಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ (ಹಲವು ಫೋಟೋಗಳನ್ನು ಒಟ್ಟಿಗೆ ಆಯ್ಕೆಮಾಡಬಹುದು) {Upload photos}"
             if is_kn else
@@ -549,6 +550,7 @@ with tab_photo:
             "📸 **Note:** Photos only (JPG, PNG, WEBP). Video uploads are strictly prohibited. You can upload multiple photos showing leaf close-up, underside, and whole plant."
         )
     else:
+        st.markdown(f"#### 📷 {t('Take photo')}")
         camera = st.camera_input(t("Take a photo now"))
         st.caption(t("The webcam option may use the front camera. On a phone, the first option is usually better."))
 
@@ -594,6 +596,7 @@ with tab_photo:
     if st.button(t("Analyse photo"), type="primary"):
         if not photos_to_show:
             st.warning(t("Please add a photo first."))
+            ui.render_error_box(t("Please add a photo first."))
         elif st.session_state["doctor_count"] >= MAX_PER_SESSION:
             st.warning(t("You have reached the limit of photos for this visit. Please come back later or visit your KVK."))
         else:
@@ -602,6 +605,9 @@ with tab_photo:
                 if hasattr(p, "seek"):
                     p.seek(0)
                 raw_bytes_list.append(p.getvalue())
+            scan_slot = st.empty()
+            with scan_slot:
+                ui.render_scanning_overlay(t("Analysing your crop..."))
             result = None
             if api_key:
                 try:
@@ -613,6 +619,7 @@ with tab_photo:
             if not result:
                 with st.spinner("ಬೆಳೆ ರೋಗ ಲಕ್ಷಣಗಳು ಮತ್ತು ತೀವ್ರತೆಯ ಮಟ್ಟ ವಿಶ್ಲೇಷಿಸಲಾಗುತ್ತಿದೆ..." if is_kn else "Analyzing plant symptoms, lesion patterns & severity..."):
                     result = diagnosis.analyze_visual(raw_bytes_list, crop_hint, KB, language=i18n.current_lang())
+            scan_slot.empty()
 
             if result:
                 st.session_state["doctor"] = {"result": result, "district": district}
@@ -727,10 +734,4 @@ with tab_browse:
         st.info(t("The guidance library could not be loaded."))
 
 ui.feedback_box()
-st.markdown("---")
-footer_str = (
-    "© 2026 ಅಭಿಷೇಕ್ ಹಿಟಬುತ್ತಿ. ಎಲ್ಲ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ. ಅನುಮತಿ ಇಲ್ಲದೆ ಈ ಆ್ಯಪ್ ಅನ್ನು ನಕಲು ಮಾಡುವುದು ಅಥವಾ ಮರುಬಳಕೆ ಮಾಡುವುದು ನಿಷಿದ್ಧ."
-    if is_kn else
-    "© 2026 Abhishek Hitabutti. All rights reserved. Copying or reuse of this app without permission is prohibited."
-)
-st.caption(footer_str)
+ui.render_footer("Abhishek Hitabutti")

@@ -321,11 +321,5 @@ with tab_safety:
 
 # --- FEEDBACK & FOOTER ---
 ui.feedback_box()
-st.markdown("---")
-footer_text = (
-    "© 2026 ಅಭಿಷೇಕ್ ಹಿಟಬುತ್ತಿ. ಎಲ್ಲಾ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ. ಅನುಮತಿಯಿಲ್ಲದೆ ಈ ಅಪ್ಲಿಕೇಶನ್ ಅನ್ನು ನಕಲಿಸುವುದು ಅಥವಾ ಮರುಬಳಕೆ ಮಾಡುವುದನ್ನು ನಿಷೇಧಿಸಲಾಗಿದೆ."
-    if is_kn else
-    "© 2026 Abhishek Hitabutti. All rights reserved. Copying or reuse of this app without permission is prohibited."
-)
-st.caption(footer_text)
+ui.render_footer("Abhishek Hitabutti")
 

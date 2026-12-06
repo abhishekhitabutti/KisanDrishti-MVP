@@ -38,7 +38,7 @@ def bullets(items):
 
 def render_item(item, is_kn_mode):
     with st.expander(item["title"]):
-        st.write(item["summary"])
+        st.markdown(f'<div class="kn-timeline-step">{item["summary"]}</div>', unsafe_allow_html=True)
         st.markdown("**" + ("ಹಂತಗಳು:" if is_kn_mode else "Steps") + "**")
         bullets(item["steps"])
         if item.get("cautions"):
@@ -77,11 +77,16 @@ def germination_calculator(is_kn_mode):
     display_message = kn_verdicts.get(level, message) if is_kn_mode else message
     
     if level == "error":
+        ui.render_error_box(display_message)
         st.warning(display_message)
     elif sprouted > 0:
         metric_label = "ಮೊಳಕೆ ಪ್ರಮಾಣ" if is_kn_mode else "Germination"
         st.metric(metric_label, f"{pct:.0f}%")
-        (st.success if level in ("good", "ok") else st.warning)(display_message)
+        if level in ("good", "ok"):
+            ui.render_success_check(display_message)
+            st.success(display_message)
+        else:
+            st.warning(display_message)
         
     caption_note = (
         "ಮಿತಿಗಳು ಧಾನ್ಯ ಮತ್ತು ಬೇಳೆಕಾಳು ಬೀಜಗಳ ಕೃಷಿ ಸಂಶೋಧನಾ ಮಾನದಂಡಗಳನ್ನು ಅನುಸರಿಸುತ್ತವೆ. ಇತರ ಬೆಳೆಗಳಿಗೆ ಇದು ಬದಲಾಗಬಹುದು, ಆದ್ದರಿಂದ ನಿಮ್ಮ ಕೃಷಿ ವಿಜ್ಞಾನ ಕೇಂದ್ರವನ್ನು {KVK} ಸಂಪರ್ಕಿಸಿ."
@@ -103,16 +108,18 @@ for tab, stage in zip(tabs, stages_list):
                 st.markdown(
                     "- **ಹವಾಮಾನ ಮುನ್ನೆಚ್ಚರಿಕೆಗಳು:** 7 ದಿನಗಳ ಮುನ್ಸೂಚನೆ ಮತ್ತು ಕೆಟ್ಟ ಹವಾಮಾನ ಬರುವ ಮುನ್ನ ಮುನ್ನೆಚ್ಚರಿಕೆ ಕ್ರಮಗಳು.\n"
                     "- **ಬೆಳೆ ವೈದ್ಯ:** ರೋಗಪೀಡಿತ ಗಿಡ, ಕೀಟ ಅಥವಾ ಕಳೆಯ ಫೋಟೋ ತೆಗೆದು ಚಿಕಿತ್ಸಾ ಸಲಹೆ ಪಡೆಯಿರಿ.\n"
-                    "- **ಮಂಡಿ ಧಾರಣೆ:** ಶೀಘ್ರದಲ್ಲೇ ಬರಲಿದೆ."
+                    f"- **ಮಂಡಿ ಧಾರಣೆ:** {i18n.t('Check daily APMC rates and 14-day price trends directly on the Market Rates page.')}"
                 )
+                ui.page_link("views/market_rates.py", i18n.t("Mandi Prices"), "📈")
                 st.info("ಪ್ರತಿ ಕೆಲವು ದಿನಗಳಿಗೊಮ್ಮೆ ನಿಮ್ಮ ಜಮೀನನ್ನು ಪರಿಶೀಲಿಸಿ. ಸಮಸ್ಯೆಯನ್ನು ಆರಂಭದಲ್ಲೇ ಗುರುತಿಸಿದರೆ ನಿಭಾಯಿಸುವುದು ತುಂಬಾ ಸುಲಭ.")
             else:
                 st.write("While the crop grows, use these pages:")
                 st.markdown(
                     "- **Weather precautions:** 7-day forecasts and what to do before bad weather. Open it from the menu.\n"
                     "- **Crop Doctor:** photograph a sick plant, pest or weed. Open it from the menu.\n"
-                    "- **Mandi prices:** coming soon."
+                    f"- **Mandi prices:** {i18n.t('Check daily APMC rates and 14-day price trends directly on the Market Rates page.')}"
                 )
+                ui.page_link("views/market_rates.py", i18n.t("Mandi Prices"), "📈")
                 st.info("Check your field every few days. Catching a problem early makes it much easier to deal with.")
                 
         for item in items_dict.get(stage, []):
@@ -140,6 +147,7 @@ disclaimer_note = (
 st.caption(disclaimer_note)
 
 ui.feedback_box()
+ui.render_footer("Abhishek Hitabutti")
 st.markdown("---")
 footer_text = (
     "© 2026 ಅಭಿಷೇಕ್ ಹಿಟಬುತ್ತಿ. ಎಲ್ಲ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ. ಅನುಮತಿ ಇಲ್ಲದೆ ಈ ಆ್ಯಪ್ ಅನ್ನು ನಕಲು ಮಾಡುವುದು ಅಥವಾ ಮರುಬಳಕೆ ಮಾಡುವುದು ನಿಷಿದ್ಧ."

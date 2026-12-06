@@ -332,6 +332,5 @@ with st.container(border=True):
 
 # Attribution & Feedback
 ui.feedback_box()
-st.markdown("---")
-st.caption("© 2026 Abhishek Hitabutti | KrushiNudi Crop Advisor")
+ui.render_footer("Abhishek Hitabutti")
 

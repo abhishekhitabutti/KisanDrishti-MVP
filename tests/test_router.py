@@ -80,24 +80,17 @@ def test_back_to_home_appears_only_on_subpages():
     assert any("ಮುಖಪುಟ" in lbl for lbl in kn_links)
 
 
-def test_day_and_night_dark_mode_toggle():
+def test_app_always_stays_in_day_mode():
+    import ui
+
     at = AppTest.from_file(ROUTER, default_timeout=60).run()
     assert not at.exception
-    assert at.session_state["theme_mode"] if "theme_mode" in at.session_state else "light" == "light"
-
-    # Toggle Night / Dark mode from top header
-    at.button(key="theme_toggle_top").click().run()
-    assert not at.exception
-    assert at.session_state["theme_mode"] == "dark"
+    assert not any(b.key == "theme_toggle_top" for b in at.button)
+    assert not any(r.key == "theme_radio" for r in at.radio)
+    assert ui.current_theme() == "light"
     md_text = " ".join(m.value for m in at.markdown)
-    assert "#0B120E" in md_text
+    assert "#0B120E" not in md_text
 
-    # Switch to a subpage while in Night mode
     at = at.switch_page("views/borewell.py").run()
     assert not at.exception
-    assert at.session_state["theme_mode"] == "dark"
-
-    # Toggle back to Day / Light mode
-    at.button(key="theme_toggle_top").click().run()
-    assert not at.exception
-    assert at.session_state["theme_mode"] == "light"
+    assert "#0B120E" not in " ".join(m.value for m in at.markdown)
