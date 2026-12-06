@@ -67,11 +67,6 @@ if page.url_path != "":
     is_kn_nav = (i18n.current_lang() == "kn")
     home_back_lbl = "← ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ (Back to Home)" if is_kn_nav else "← Back to Home"
     home_pill_lbl = "← ಮುಖಪುಟ" if is_kn_nav else "← Home"
-    with st.container():
-        try:
-            st.page_link("views/home.py", label=home_back_lbl, icon="🏠")
-        except Exception:
-            pass
     with st.sidebar:
         try:
             st.page_link("views/home.py", label=home_back_lbl, icon="🏠", width="stretch")

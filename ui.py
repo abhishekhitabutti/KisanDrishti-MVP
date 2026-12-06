@@ -826,35 +826,39 @@ div[data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) p
 /* Unobtrusive Floating Side Back-to-Home Pill (only rendered on sub-pages) */
 div.st-key-kd_side_home_pill {
   position: fixed !important;
-  left: 14px !important;
-  bottom: 16px !important;
+  left: 12px !important;
+  bottom: 14px !important;
   width: auto !important;
+  max-width: fit-content !important;
   z-index: 999 !important;
   margin: 0 !important;
+  pointer-events: none !important;
 }
 div.st-key-kd_side_home_pill a {
   display: inline-flex !important;
   align-items: center !important;
   gap: 5px !important;
-  background: rgba(255, 255, 255, 0.92) !important;
+  background: rgba(255, 255, 255, 0.88) !important;
   backdrop-filter: blur(6px) !important;
   color: #1B5E20 !important;
-  border: 1px solid #C8E6C9 !important;
+  border: 1.5px solid #A5D6A7 !important;
   border-radius: 999px !important;
   padding: 5px 12px !important;
+  min-height: 32px !important;
   font-size: 0.8rem !important;
   font-weight: 700 !important;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1) !important;
-  opacity: 0.85 !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12) !important;
+  opacity: 0.78 !important;
   transition: all 0.18s ease !important;
   width: auto !important;
+  pointer-events: auto !important;
 }
 div.st-key-kd_side_home_pill a:hover {
   background: #E8F5E9 !important;
   border-color: #2E7D32 !important;
   opacity: 1 !important;
   transform: translateY(-1px) !important;
-  box-shadow: 0 4px 12px rgba(27, 94, 32, 0.18) !important;
+  box-shadow: 0 4px 12px rgba(27, 94, 32, 0.2) !important;
 }
 
 /* Theme-aware semantic card classes for inline HTML panels */
